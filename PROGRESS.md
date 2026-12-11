@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **9**
+- Completed: **10**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **185**
-- Overall completion: **4.62%**
+- Planned: **184**
+- Overall completion: **5.13%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-009 — Implement light and dark themes**
-- Current active story: **UI-010 — Implement ThemeProvider and theme/visual-style hooks; Claymorphism default**
-- Next eligible after UI-010 completion: **UI-011 — Configure Tailwind CSS v4 and compiled CSS distribution**
+- Last completed story: **UI-010 — Implement ThemeProvider and theme/visual-style hooks; Claymorphism default**
+- Current active story: **UI-011 — Configure Tailwind CSS v4 and compiled CSS distribution**
+- Next eligible after UI-011 completion: **UI-012 — Implement styling, variant and visual-style resolution utilities**
 
 ## Story summary
 
@@ -32,7 +32,8 @@
 | UI-007 | Establish package architecture, public API and visual-style conventions    | Completed |
 | UI-008 | Define foundational brand, semantic and visual-style design tokens         | Completed |
 | UI-009 | Implement light and dark themes                                            | Completed |
-| UI-010 | Implement ThemeProvider and theme/visual-style hooks; Claymorphism default | Verified  |
+| UI-010 | Implement ThemeProvider and theme/visual-style hooks; Claymorphism default | Completed |
+| UI-011 | Configure Tailwind CSS v4 and compiled CSS distribution                    | Verified  |
 
 ---
 
@@ -530,14 +531,29 @@ The owner merged [PR #8](https://github.com/RittickDatta/rittick-sdk/pull/8) int
 
 ## UI-010 — Implement ThemeProvider and theme/visual-style hooks; Claymorphism default
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+The owner merged [PR #9](https://github.com/RittickDatta/rittick-sdk/pull/9) into `main` at
+`6e911c81750efbdfdf3315ab8ffbfa77685cd068`. Its tree matches implementation
+`ecb59c60e21515eff11825412159f126afdc74cc`.
 
 - Exported `ThemeProvider`, `useTheme`, and `useVisualStyle` from the public ESM root. Claymorphism
   is the default, and nested providers inherit independent token and preference layers.
 - Explicit modes and system mode have deterministic SSR behavior. Tests cover system preference
   changes, hydration, and listener cleanup. A packed consumer verified the public API in
   native Node ESM and resolved its types in NodeNext and Bundler modes.
-- Completion becomes effective once the owner merges the story PR and the merge is confirmed.
+
+## UI-011 — Configure Tailwind CSS v4 and compiled CSS distribution
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+- The UI build and prepack compile and export `@rittick/ui/styles.css`, with a declaration for
+  TypeScript side-effect imports. Tailwind CSS v4 is a development tool.
+- The packed stylesheet retains a scoped base rule and omits global Preflight. A clean Vite
+  consumer imported it without Tailwind and verified scoped styles and unchanged unrelated
+  elements in headless Edge.
+- Completion becomes effective when the owner merges the story PR into `main` and the merge
+  is confirmed.
 
 ## Implementation boundaries
 
@@ -563,19 +579,19 @@ The completed foundation provides:
 - Foundational brand, semantic, and visual-style token defaults.
 - Internal light and dark semantic palettes.
 - Public ThemeProvider and hooks with visual-style precedence and system mode.
+- Tailwind CSS v4 build and compiled CSS distribution.
 
 Not yet implemented:
 
 - React UI components.
 - Runtime theme modes and six visual-style systems.
-- Compiled CSS.
 - Full React consumer applications.
 - Authentication package.
 - CI and publishing workflows.
 
 ## Next story
 
-**UI-011 — Configure Tailwind CSS v4 and compiled CSS distribution**, after UI-010 is merged
-and verified.
+**UI-012 — Implement styling, variant and visual-style resolution utilities**, after UI-011 is
+merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.
