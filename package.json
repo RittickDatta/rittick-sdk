@@ -20,6 +20,7 @@
     "build-storybook": "storybook build --config-dir packages/ui/.storybook --output-dir .storybook-out --disable-telemetry",
     "build": "npm run build --workspace=@rittick/ui",
     "check:package": "node scripts/check-ui-package.mjs",
+    "check:consumer": "node scripts/check-ui-react-consumer.mjs",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix --max-warnings 0",
     "format": "prettier . --write",

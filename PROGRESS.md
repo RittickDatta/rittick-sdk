@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **13**
+- Completed: **14**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **181**
-- Overall completion: **6.67%**
+- Planned: **180**
+- Overall completion: **7.18%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-013 — Define responsive, accessibility and reduced-motion foundations**
-- Current active story: **UI-014 — Create component documentation and visual-style showcase template**
-- Next eligible after UI-014 completion: **UI-015 — Validate package in a clean React consumer application**
+- Last completed story: **UI-014 — Create component documentation and visual-style showcase template**
+- Current active story: **UI-015 — Validate package in a clean React consumer application**
+- Next eligible after UI-015 completion: **UI-015A — Implement six visual-style token systems and component appearance recipes**
 
 ## Story summary
 
@@ -36,7 +36,8 @@
 | UI-011 | Configure Tailwind CSS v4 and compiled CSS distribution                    | Completed |
 | UI-012 | Implement styling, variant and visual-style resolution utilities           | Completed |
 | UI-013 | Define responsive, accessibility and reduced-motion foundations            | Completed |
-| UI-014 | Create component documentation and visual-style showcase template          | Verified  |
+| UI-014 | Create component documentation and visual-style showcase template          | Completed |
+| UI-015 | Validate package in a clean React consumer application                     | Verified  |
 
 ---
 
@@ -588,12 +589,25 @@ The owner merged [PR #12](https://github.com/RittickDatta/rittick-sdk/pull/12) i
 
 ## UI-014 — Create component documentation and visual-style showcase template
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) into `main` at
+`ac2c3e727bc63aa0af13c5bf9927f0c1d9df5caa`. Its tree matches the verified implementation
+`08b0f4e0296547a68aa1cbdf524491fa04026cc7`.
 
 - Added a reusable component documentation template and a Storybook comparison template.
   Light and Dark stories demonstrate the same fixture under all six style scopes.
 - Template tests verify both modes and independent style contexts. The Storybook catalog
   discovers both stories, and the UI tarball remains unchanged.
+
+## UI-015 — Validate package in a clean React consumer application
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+- Added a repeatable check that packs the UI library and installs it in a React 19 and Vite app
+  outside the workspace.
+- The clean consumer verified public imports and declarations, shared React peers, theme
+  switching, nested style selection, the scoped CSS, keyboard focus, and 320px reflow.
 - Completion becomes effective after the owner merges the story PR and the merge is confirmed.
 
 ## Implementation boundaries
@@ -624,18 +638,19 @@ The completed foundation provides:
 - Internal class, variant, and visual-style recipe utilities.
 - Responsive, keyboard-focus, target-size, and reduced-motion CSS foundations.
 - Component documentation and light/dark visual-style comparison templates.
+- Standalone packed React consumer check.
 
 Not yet implemented:
 
 - React UI components.
 - Runtime theme modes and six visual-style systems.
-- Full React consumer applications.
+- Full React component-suite and SSR consumer validation.
 - Authentication package.
 - CI and publishing workflows.
 
 ## Next story
 
-**UI-015 — Validate package in a clean React consumer application**, after UI-014 is merged
-and verified.
+**UI-015A — Implement six visual-style token systems and component appearance recipes**, after
+UI-015 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

@@ -539,6 +539,20 @@ gallery follow in UI-015A and UI-015C.
 The Markdown template, Storybook helper, and stories are development artifacts. The public
 JavaScript and CSS exports and the packed UI contents are unchanged.
 
+### Standalone React consumer verification — UI-015
+
+`npm run check:consumer` builds a UI tarball and installs that exact archive into a temporary
+React 19 and Vite app outside the workspace. The fixture lives in
+`scripts/fixtures/ui-react-consumer` and uses the public ESM and CSS paths. Strict TypeScript
+checks both Bundler and NodeNext resolution. The browser check runs the production build and
+exercises theme switching, nested visual styles, keyboard focus, 320px reflow, and CSS isolation.
+The installed package and app resolve the same React peers, and the fixture has no Tailwind.
+
+Use an installed Playwright Chromium browser, install it with
+`npm run check:consumer -- --install-browser`, or set `RITTICK_BROWSER_CHANNEL=msedge` for an
+existing Edge installation. The check reports the archive hash and retains its temporary
+directory when a check fails. It removes the directory after success.
+
 ## Toolchain baseline
 
 ### UI test tooling
@@ -606,7 +620,7 @@ the approved toolchain.
   - Cyberpunk.
   - Neubrutalism.
 - Component documentation.
-- Full React and SSR consumer applications.
+- Full React component-suite and SSR consumer validation.
 
 ### Authentication package
 
