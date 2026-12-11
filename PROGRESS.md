@@ -4,10 +4,10 @@
 
 - Original master roadmap: **195 stories**; no story ID revisions.
 - Completed: **4**
-- Verified (awaiting completion): **0**
+- Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **191**
+- Planned: **190**
 - Overall completion: **2.05%**
 
 ## Current project status
@@ -16,8 +16,8 @@
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
 - Last completed story: **UI-004 — Configure ESLint and Prettier**
-- Current active story: None.
-- Next eligible story: **UI-005 — Configure Vitest and React Testing Library**
+- Current active story: **UI-005 — Configure Vitest and React Testing Library**
+- Next eligible after UI-005 completion: **UI-006 — Configure Storybook**
 
 ## Story summary
 
@@ -27,7 +27,7 @@
 | UI-002 | Configure strict TypeScript                 | Completed |
 | UI-003 | Configure library build and package exports | Completed |
 | UI-004 | Configure ESLint and Prettier               | Completed |
-| UI-005 | Configure Vitest and React Testing Library  | Planned   |
+| UI-005 | Configure Vitest and React Testing Library  | Verified  |
 
 ---
 
@@ -450,11 +450,21 @@ The supplied local evidence establishes the intended linting and formatting beha
 
 No known functional blocker remains.
 
-The completion documentation SHA will be recorded in a subsequent checkpoint.
+The completion documentation was published on `main` as `5ece913f52109096bae1d186d0cdf27fb8ac89eb` and verified against live GitHub `main`.
 
-**Final lifecycle status: Completed upon publication of this checkpoint.**
+**Final lifecycle status: Completed.**
 
 ---
+
+## UI-005 — Configure Vitest and React Testing Library
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+- UI-001 through UI-004 prerequisites verified. UI-004 merged through PR #3 and its completion checkpoint is published.
+- Added a strict TypeScript UI test harness using Vitest, jsdom, React Testing Library, jest-dom, explicit cleanup, and V8 coverage.
+- Two tests verify React rendering, click-driven state updates, accessible queries and matchers, and DOM cleanup.
+- Workspace, lint, typecheck, build, package validation, and packed file list checks passed. See `DEVELOPMENT_PROGRESS.md` for commands and limitations.
+- Completion becomes effective after the owner merges the verified story PR into `main` and that merge is confirmed. The completed count remains four until then.
 
 ## Implementation boundaries
 
@@ -475,10 +485,10 @@ The completed foundation provides:
 - Prettier formatting.
 - EditorConfig conventions.
 - Git line-ending normalization policy.
+- UI test harness for Vitest and React Testing Library.
 
 Not yet implemented:
 
-- Vitest and React Testing Library.
 - React UI components.
 - Theme tokens and six visual styles.
 - Compiled CSS.
@@ -489,8 +499,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-005 — Configure Vitest and React Testing Library**
-
-Begin from the latest main after the UI-004 completion documentation is committed and verified.
+**UI-006 — Configure Storybook**, after UI-005 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.
