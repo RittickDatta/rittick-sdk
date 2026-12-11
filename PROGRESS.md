@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **11**
+- Completed: **12**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **183**
-- Overall completion: **5.64%**
+- Planned: **182**
+- Overall completion: **6.15%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-011 — Configure Tailwind CSS v4 and compiled CSS distribution**
-- Current active story: **UI-012 — Implement styling, variant and visual-style resolution utilities**
-- Next eligible after UI-012 completion: **UI-013 — Define responsive, accessibility and reduced-motion foundations**
+- Last completed story: **UI-012 — Implement styling, variant and visual-style resolution utilities**
+- Current active story: **UI-013 — Define responsive, accessibility and reduced-motion foundations**
+- Next eligible after UI-013 completion: **UI-014 — Create component documentation and visual-style showcase template**
 
 ## Story summary
 
@@ -34,7 +34,8 @@
 | UI-009 | Implement light and dark themes                                            | Completed |
 | UI-010 | Implement ThemeProvider and theme/visual-style hooks; Claymorphism default | Completed |
 | UI-011 | Configure Tailwind CSS v4 and compiled CSS distribution                    | Completed |
-| UI-012 | Implement styling, variant and visual-style resolution utilities           | Verified  |
+| UI-012 | Implement styling, variant and visual-style resolution utilities           | Completed |
+| UI-013 | Define responsive, accessibility and reduced-motion foundations            | Verified  |
 
 ---
 
@@ -560,13 +561,26 @@ The owner merged [PR #10](https://github.com/RittickDatta/rittick-sdk/pull/10) i
 
 ## UI-012 — Implement styling, variant and visual-style resolution utilities
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+The owner merged [PR #11](https://github.com/RittickDatta/rittick-sdk/pull/11) into `main` at
+`a21bc035f4c76b83eca21ed93ee60e70636a841e`. The merged tree matches implementation
+`f4c09dc0b66953b2f20195c2b22c6218518d6992`.
 
 - Added internal class merging, typed variants, and recipe selection based on the existing
   visual-style precedence. A missing recipe uses the component's Claymorphism recipe.
 - Six new tests cover class conflicts, default and compound variants, provider inheritance,
   component overrides, and recipe fallback. The public ESM and CSS export paths are unchanged.
-- Completion becomes effective when the owner merges the story PR and the merge is confirmed.
+
+## UI-013 — Define responsive, accessibility and reduced-motion foundations
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+- Added opt-in responsive gutters, keyboard focus and forced-colors rules, minimum target
+  size, and system or explicit reduced-motion handling.
+- A packed Vite consumer verified those rules in headless Edge, including nested motion preferences
+  and isolation from unrelated styles. The package check verifies the compiled rule scopes.
+- Completion becomes effective after the owner merges the story PR and the merge is confirmed.
 
 ## Implementation boundaries
 
@@ -594,6 +608,7 @@ The completed foundation provides:
 - Public ThemeProvider and hooks with visual-style precedence and system mode.
 - Tailwind CSS v4 build and compiled CSS distribution.
 - Internal class, variant, and visual-style recipe utilities.
+- Responsive, keyboard-focus, target-size, and reduced-motion CSS foundations.
 
 Not yet implemented:
 
@@ -605,7 +620,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-013 — Define responsive, accessibility and reduced-motion foundations**, after UI-012 is
+**UI-014 — Create component documentation and visual-style showcase template**, after UI-013 is
 merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

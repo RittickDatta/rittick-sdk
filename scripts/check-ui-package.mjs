@@ -84,13 +84,35 @@ assert.equal(import.meta.resolve("@rittick/ui/styles.css"), cssUrl.href);
 const stylesheet = readFileSync(cssUrl, "utf8")
   .replace(/\/\*[\s\S]*?\*\//gu, "")
   .trim();
-const scope = stylesheet.match(
-  /^@layer\s+rittick-base\s*\{\s*\[data-rittick-theme\]\s*\{([^{}]+)\}\s*\}$/u,
+assert.doesNotMatch(stylesheet, /@(?:import|apply|theme|variant)\b/u);
+const selectors = new Set(
+  [...stylesheet.matchAll(/([^{}]+)\{/gu)]
+    .map(([, selector]) => selector.trim().replace(/["']/gu, ""))
+    .filter((selector) => !selector.startsWith("@")),
 );
-assert.ok(scope, "Compiled CSS must contain only the scoped base rule");
+assert.deepEqual(
+  selectors,
+  new Set([
+    "[data-rittick-theme]",
+    "[data-rittick-container]",
+    "[data-rittick-focus]:focus-visible",
+    "[data-rittick-target]",
+    "[data-rittick-motion-preference=reduce]",
+    "[data-rittick-motion-preference=full]",
+    "[data-rittick-motion]",
+  ]),
+  "Compiled CSS must contain only opt-in library selectors",
+);
+
+const scope = stylesheet.match(/\[data-rittick-theme\]\s*\{([^{}]+)\}/u);
+assert.ok(scope, "Compiled CSS must retain the scoped base rule");
 assert.match(scope[1], /background-color:\s*var\(--rittick-background,/u);
 assert.match(scope[1], /font-family:\s*var\(--rittick-font-family,/u);
 assert.match(scope[1], /(?:^|;)\s*color:\s*var\(--rittick-foreground,/u);
+assert.match(stylesheet, /@media\s*\(min-width:\s*40rem\)/u);
+assert.match(stylesheet, /@media\s*\(min-width:\s*64rem\)/u);
+assert.match(stylesheet, /@media\s*\(forced-colors:\s*active\)/u);
+assert.match(stylesheet, /@media\s*\(prefers-reduced-motion:\s*reduce\)/u);
 
 const sourceMap = JSON.parse(readFileSync(new URL("dist/index.js.map", packageRoot), "utf8"));
 

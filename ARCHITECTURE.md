@@ -461,8 +461,7 @@ The provider is controlled through its props and supplies React context without 
   `matchMedia`, system mode stays light. Explicit modes render deterministically and do not
   subscribe. The provider leaves preference persistence to the application.
 
-The provider establishes the React theme contract. UI-013 covers accessibility foundations, and
-UI-015B covers portal integration.
+The provider establishes the React theme contract. UI-015B covers portal integration.
 
 ### Tailwind CSS and stylesheet distribution — UI-011
 
@@ -496,6 +495,34 @@ It leaves the theme's visual style, colors, and preferences intact.
 
 These utilities are internal. Their class strings are inputs to future component styles.
 The compiled stylesheet still supplies the scoped base rule.
+
+### Responsive and accessibility foundations — UI-013
+
+The compiled CSS provides opt-in foundations. Keep responsive styles mobile-first with
+`sm` at 40rem, `md` at 48rem, `lg` at 64rem, `xl` at 80rem, and `2xl` at 96rem.
+`data-rittick-container` gives a layout box logical inline padding of 1rem, increasing to
+1.5rem at `sm` and 2rem at `lg`. Component layouts must reflow at 320 CSS pixels of available
+width without two-dimensional scrolling except where the content requires it.
+[WCAG reflow](https://www.w3.org/TR/WCAG22/#reflow)
+
+- Prefer native elements and keyboard behavior. Give controls accessible names, keep focus
+  order consistent with reading order, and expose state and errors through semantics and
+  visible cues alongside color. Apply `data-rittick-focus` to keyboard-focusable controls
+  for a visible `:focus-visible` outline. The outline uses `--rittick-focus` or the system
+  `Highlight` color, and switches to `Highlight` in forced-colors mode.
+- Apply `data-rittick-target` to a control with a layout box for at least 24 CSS pixels in both
+  logical axes. Maintain usable target spacing and avoid clipping the focus outline.
+  [WCAG focus visible](https://www.w3.org/TR/WCAG22/#focus-visible) ·
+  [WCAG target size](https://www.w3.org/TR/WCAG22/#target-size-minimum)
+- Apply `data-rittick-motion` to elements with optional motion. Configure durations and delays
+  through `--rittick-motion-duration` and `--rittick-motion-delay`. By default, the OS
+  reduced-motion preference sets animation and transition durations and delays to zero.
+  Set `data-rittick-motion-preference="reduce"` or `"full"` on a scope to reflect an explicit
+  `useTheme().reducedMotion` preference. Omit the attribute when the theme preference is
+  undefined. Preserve meaningful state changes when motion is suppressed.
+
+Component stories remain responsible for their accessibility and interaction tests. The
+foundation layer leaves unrelated DOM and consumer stylesheet rules alone.
 
 ## Toolchain baseline
 
