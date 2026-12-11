@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **7**
+- Completed: **8**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **187**
-- Overall completion: **3.59%**
+- Planned: **186**
+- Overall completion: **4.10%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-007 — Establish package architecture, public API and visual-style conventions**
-- Current active story: **UI-008 — Define foundational brand, semantic and visual-style design tokens**
-- Next eligible after UI-008 completion: **UI-009 — Implement light and dark themes**
+- Last completed story: **UI-008 — Define foundational brand, semantic and visual-style design tokens**
+- Current active story: **UI-009 — Implement light and dark themes**
+- Next eligible after UI-009 completion: **UI-010 — Implement ThemeProvider and theme/visual-style hooks; Claymorphism default**
 
 ## Story summary
 
@@ -30,7 +30,8 @@
 | UI-005 | Configure Vitest and React Testing Library                              | Completed |
 | UI-006 | Configure Storybook                                                     | Completed |
 | UI-007 | Establish package architecture, public API and visual-style conventions | Completed |
-| UI-008 | Define foundational brand, semantic and visual-style design tokens      | Verified  |
+| UI-008 | Define foundational brand, semantic and visual-style design tokens      | Completed |
+| UI-009 | Implement light and dark themes                                         | Verified  |
 
 ---
 
@@ -501,15 +502,28 @@ The owner merged [PR #6](https://github.com/RittickDatta/rittick-sdk/pull/6) int
 
 ## UI-008 — Define foundational brand, semantic and visual-style design tokens
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+The owner merged [PR #7](https://github.com/RittickDatta/rittick-sdk/pull/7) into `main` at
+`1db65d69dddb01bdd6672dfe961ba03d1f705f74`. Its tree matches the verified implementation
+`5ab20bc7d28b3c78ab7e7129e9a6877ffa40661a`.
 
 - Added independent typed defaults for brand identity, semantic color roles, and the foundational
   visual appearance. The default visual tokens are a Claymorphism baseline.
 - Three token tests and both existing React tests passed. The build emits the internal token
   module and its declarations. The package check verifies the existing root export and rejects
   deep imports into the token module.
-- Completion becomes effective after the owner merges the story PR into `main` and the merge
-  is confirmed.
+
+## UI-009 — Implement light and dark themes
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+- Defined complete light and dark semantic palettes. Light preserves the foundational colors,
+  and both modes use the same semantic roles independently of the brand and visual-style layers.
+- Three Node tests cover palette mapping, luminance direction, and token-pair contrast. The build
+  emits the palette module and its declarations. The export map keeps the palettes internal.
+- Completion becomes effective once the owner merges the story PR into `main` and the merge is
+  confirmed.
 
 ## Implementation boundaries
 
@@ -533,6 +547,7 @@ The completed foundation provides:
 - UI test harness for Vitest and React Testing Library.
 - React/Vite Storybook with a tooling story and static build.
 - Foundational brand, semantic, and visual-style token defaults.
+- Internal light and dark semantic palettes.
 
 Not yet implemented:
 
@@ -545,6 +560,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-009 — Implement light and dark themes**, after UI-008 is merged and verified.
+**UI-010 — Implement ThemeProvider and theme/visual-style hooks; Claymorphism default**, after
+UI-009 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

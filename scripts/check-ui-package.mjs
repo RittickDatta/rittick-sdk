@@ -45,7 +45,14 @@ const actualFiles = readdirSync(fileURLToPath(distDirectory)).sort();
 
 assert.deepEqual(actualFiles, expectedFiles, "Unexpected files in the UI-003 build output");
 const themeFiles = readdirSync(fileURLToPath(new URL("theme/", distDirectory))).sort();
-assert.deepEqual(themeFiles, ["tokens.d.ts", "tokens.js", "tokens.js.map"]);
+assert.deepEqual(themeFiles, [
+  "color-modes.d.ts",
+  "color-modes.js",
+  "color-modes.js.map",
+  "tokens.d.ts",
+  "tokens.js",
+  "tokens.js.map",
+]);
 
 for (const target of [manifest.exports["."].types, manifest.exports["."].import]) {
   assert.ok(existsSync(new URL(target, packageRoot)), `Missing package export: ${target}`);
@@ -64,6 +71,9 @@ await assert.rejects(import("@rittick/ui/dist/index.js"), {
   code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
 });
 await assert.rejects(import("@rittick/ui/dist/theme/tokens.js"), {
+  code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+});
+await assert.rejects(import("@rittick/ui/dist/theme/color-modes.js"), {
   code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
 });
 

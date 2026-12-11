@@ -423,9 +423,26 @@ and motion. The appearance baseline uses the rounded, raised treatment of the de
 Claymorphism style.
 
 The build emits the internal token module and declarations. The root entry point and export map
-keep those definitions private while later theme stories build on them. UI-009 adds light and
-dark themes, UI-010 adds runtime theming, UI-011 adds the stylesheet, and UI-015A adds the six
-style systems and component recipes.
+keep those definitions private. UI-010 adds runtime theming, UI-011 adds the stylesheet, and
+UI-015A adds the six style systems and component recipes.
+
+### Light and dark themes — UI-009
+
+`packages/ui/src/theme/color-modes.ts` maps the resolved modes `light` and `dark` to complete
+semantic palettes. The light palette reuses UI-008's defaults. The dark palette provides
+corresponding foreground, background, surface, border, focus, muted, and status colors. Brand
+and visual-style tokens remain independent of this lookup.
+
+The module runs in Node without a DOM and keeps theme selection and persistence outside the
+palette definitions. The public export map still exposes the package root. Runtime theme
+selection, system-preference handling, and scoped CSS are deferred to the relevant theming
+and stylesheet stories.
+
+Node tests check both palettes for at least 4.5:1 contrast for text roles and 3:1 for the border
+and focus colors against both the background and the surface. These checks establish the
+contrast of the token pairs. Rendered component accessibility remains a separate gate.
+[WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) ·
+[WCAG non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
 
 ## Toolchain baseline
 
@@ -434,7 +451,7 @@ style systems and component recipes.
 - Root-level Vitest configuration discovers UI tests under `packages/ui/test`.
 - jsdom provides the DOM environment. React Testing Library renders fixtures, with jest-dom matchers and explicit cleanup after each test.
 - `npm test` runs once, `npm run test:watch` watches for changes, and `npm run test:coverage` runs with V8 coverage.
-- Coverage measures UI source with ADR-010 thresholds of 80% for lines and branches. Declarations, tests, and stories are excluded. The internal token module is covered by the token tests.
+- Coverage measures UI source with ADR-010 thresholds of 80% for lines and branches. Declarations, tests, and stories are excluded. Tests cover the internal token and color-mode modules.
 - The root typecheck includes the test suite and Vitest configuration through a separate strict TypeScript project. The production build and package allowlist exclude the test tooling.
 
 ### Package runtime compatibility
@@ -493,7 +510,7 @@ the approved toolchain.
   - Glassmorphism.
   - Cyberpunk.
   - Neubrutalism.
-- Light, dark, and system themes.
+- System mode and runtime theme selection.
 - ThemeProvider and visual-style inheritance.
 - Tailwind CSS v4 build integration.
 - Compiled stylesheet at `@rittick/ui/styles.css`.
