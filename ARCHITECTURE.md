@@ -389,8 +389,8 @@ React DOM 19 as peers, and keep UI independent of authentication and server-only
   modules, recipe names, utility classes, and implementation DOM stay private. Avoid wildcard
   exports and public examples that rely on deep imports.
 - Consumers will explicitly import the compiled `@rittick/ui/styles.css` entry point after
-  UI-011 lands. Package CSS retains side-effect metadata. The current build ships only the empty
-  ESM root entry point and its build artifacts.
+  UI-011 lands. Package CSS retains side-effect metadata. The current package export map exposes
+  the empty ESM root entry point and its declaration target.
 
 #### Visual styles and themes
 
@@ -409,9 +409,23 @@ React DOM 19 as peers, and keep UI independent of authentication and server-only
   with preference persistence controlled by consumers. Preserve keyboard operation, visible
   focus, contrast, reduced motion, and forced colors across supported styles.
 
-Token values, runtime theme APIs, the stylesheet, and built-in recipes enter through their own
-roadmap stories. New features must test the applicable package, theme, and accessibility
-contracts under [ADR-010](docs/adr/ADR-010-testing-security-release-gates.md).
+Runtime theme APIs, the stylesheet, and built-in recipes enter through their own roadmap
+stories. New features must test the applicable package, theme, and accessibility contracts
+under [ADR-010](docs/adr/ADR-010-testing-security-release-gates.md).
+
+### Foundational design tokens — UI-008
+
+`packages/ui/src/theme/tokens.ts` defines three independent, read-only TypeScript contracts
+and one default value for each. `BrandTokens` covers identity colors and font stacks.
+`SemanticTokens` covers foreground, backgrounds, surface, border, focus, muted, and status
+colors. `VisualStyleTokens` covers elevation, shadow, border width, radius, blur, texture,
+and motion. The appearance baseline uses the rounded, raised treatment of the default
+Claymorphism style.
+
+The build emits the internal token module and declarations. The root entry point and export map
+keep those definitions private while later theme stories build on them. UI-009 adds light and
+dark themes, UI-010 adds runtime theming, UI-011 adds the stylesheet, and UI-015A adds the six
+style systems and component recipes.
 
 ## Toolchain baseline
 
@@ -420,7 +434,7 @@ contracts under [ADR-010](docs/adr/ADR-010-testing-security-release-gates.md).
 - Root-level Vitest configuration discovers UI tests under `packages/ui/test`.
 - jsdom provides the DOM environment. React Testing Library renders fixtures, with jest-dom matchers and explicit cleanup after each test.
 - `npm test` runs once, `npm run test:watch` watches for changes, and `npm run test:coverage` runs with V8 coverage.
-- Coverage measures UI source with ADR-010 thresholds of 80% for lines and branches. Declarations, tests, and stories are excluded. The bootstrap entry point has no executable lines or branches.
+- Coverage measures UI source with ADR-010 thresholds of 80% for lines and branches. Declarations, tests, and stories are excluded. The internal token module is covered by the token tests.
 - The root typecheck includes the test suite and Vitest configuration through a separate strict TypeScript project. The production build and package allowlist exclude the test tooling.
 
 ### Package runtime compatibility
@@ -472,7 +486,6 @@ the approved toolchain.
 
 - React 19 component library.
 - Radix-based accessible primitives.
-- Brand, semantic, and visual-style tokens.
 - Six visual styles:
   - Claymorphism (default).
   - Neumorphism.
