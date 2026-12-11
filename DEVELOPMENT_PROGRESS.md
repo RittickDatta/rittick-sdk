@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **4**
+- Completed: **5**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **190**
-- Overall completion: **2.05%**
+- Planned: **189**
+- Overall completion: **2.56%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-004`
-- Current active story: `UI-005` (verified, awaiting merge)
-- Next eligible after UI-005 completion: `UI-006`
-- Latest verified merge: `82f8aeaefca2c577c862150bd09c731e5ce93a2f`
+- Last completed story: `UI-005`
+- Current active story: `UI-006` (verified, awaiting merge)
+- Next eligible after UI-006 completion: `UI-007`
+- Latest verified merge: `39b5cfc6d59194725530070b9880f80cc1fb788e`
 
 ---
 
@@ -1139,7 +1139,12 @@ master roadmap completion count.
 
 ## UI-005 — Configure Vitest and React Testing Library
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+[PR #4](https://github.com/RittickDatta/rittick-sdk/pull/4) merged implementation
+`cbb44f7a396f69550285b632a74279c9f82a1385` into `main` at
+`39b5cfc6d59194725530070b9880f80cc1fb788e`. After a fast-forward of local `main`, the merged
+tree matched the verified implementation, and `npm test` and `npm run check:workspace` passed.
 
 The story starts from `a7749ebccd7e358c3a9780cc9e7432bc1d54c3c0` on branch
 `5/rittick-sdk/ui/configure-vitest-and-react-testing-library`. The local checkout was clean and
@@ -1183,5 +1188,43 @@ Resume validation on the story branch with `npm ci`, `npm test`, `npm run test:c
 `npm run build`, and `npm run check:package`. The implementation commit is identified by the
 story PR and branch history. Apply review corrections to the same branch and PR.
 
-Completion becomes effective after the owner merges the verified PR into `main` and the merge
-is confirmed. The next eligible story after that confirmation is UI-006.
+The confirmed merge made UI-006 eligible and brought the completed count to five.
+
+## UI-006 — Configure Storybook
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+Branch `6/rittick-sdk/ui/configure-storybook` starts at
+`39b5cfc6d59194725530070b9880f80cc1fb788e` after verifying UI-005's merged PR and synchronizing
+`main` with a fast-forward-only update. The story PR and branch history identify the implementation
+commit.
+
+### Implementation and acceptance
+
+- `package.json` and `package-lock.json` pin `storybook` and `@storybook/react-vite` at 11.0.4
+  as development dependencies, using the existing Vite 8.4.2 and React 19.3.1 installation.
+- `packages/ui/.storybook/main.ts` configures React/Vite discovery for UI TSX stories.
+  `packages/ui/src/storybook.stories.tsx` exercises the preview with a tooling fixture, and
+  `packages/ui/tsconfig.storybook.json` adds story and configuration checks to the root typecheck.
+- `npm run storybook -- --smoke-test --ci --exact-port` and `npm run build-storybook` passed on
+  Node 22.13.0 and 24.16.0 with npm 10.9.2. The static index included
+  `development-storybook--preview`, and a headless Edge check rendered the expected story from
+  the locally served static build.
+
+### Regression and recovery
+
+- `npm ci`, `npm test` (two tests), `npm run test:coverage`, `npm run lint`,
+  `npm run check:workspace`, `npm run typecheck`, `npm run build`, and
+  `npm run check:package` passed on both Node versions. `npm run format:check` and
+  `git diff --check` passed.
+- `npm pack --workspace=@rittick/ui --json` produced the same four files and SHA-1
+  `2a34411f026837344197cf8fc33b00afb912fd8b` as UI-005. A clean consumer installed the
+  tarball and imported `@rittick/ui` using native Node ESM.
+- Vite reported a chunk-size warning for the static Storybook preview. The warning concerns
+  the catalog output. Coverage still has zero executable production lines and branches.
+  Automatic prop extraction remains disabled. The browser check covered one Edge preview.
+  CI and the ADR-010 accessibility, visual, SSR, and release matrices were outside this story's scope.
+
+Resume from the feature branch and run `npm ci` followed by the acceptance and regression
+commands above. Apply review changes to the same story PR. Completion becomes effective once
+the owner merges the verified PR and the merge is confirmed. UI-007 is next after confirmation.

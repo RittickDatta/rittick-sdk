@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "."
+  },
+  "include": [".storybook/main.ts", "src/**/*.stories.tsx"],
+  "exclude": ["dist", "node_modules"]
+}
