@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **10**
+- Completed: **11**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **184**
-- Overall completion: **5.13%**
+- Planned: **183**
+- Overall completion: **5.64%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-010`
-- Current active story: `UI-011` (verified, awaiting merge)
-- Next eligible after UI-011 completion: `UI-012`
-- Latest verified merge: `6e911c81750efbdfdf3315ab8ffbfa77685cd068`
+- Last completed story: `UI-011`
+- Current active story: `UI-012` (verified, awaiting merge)
+- Next eligible after UI-012 completion: `UI-013`
+- Latest verified merge: `540fb9d78c33a4c6f529605048f4e18b58ba6bcd`
 
 ---
 
@@ -1415,7 +1415,12 @@ The confirmed merge made UI-011 eligible and brought the completed count to ten.
 
 ## UI-011 — Configure Tailwind CSS v4 and compiled CSS distribution
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+[PR #10](https://github.com/RittickDatta/rittick-sdk/pull/10) merged implementation
+`aa4c4d99b3624bdb80de170fafd3341dd6c3dd77` into `main` at
+`540fb9d78c33a4c6f529605048f4e18b58ba6bcd`. The merged tree matched the verified implementation,
+and local `main` was fast-forwarded before UI-012.
 
 Branch `11/rittick-sdk/ui/configure-tailwind-css-and-compiled-distribution` starts at
 `6e911c81750efbdfdf3315ab8ffbfa77685cd068`. GitHub confirmed PR #9 merged,
@@ -1458,4 +1463,47 @@ Reproduce validation with `npm ci`, `npm test`, `npm run test:coverage`, `npm ru
 `npm run check:package`, `npm run storybook -- --smoke-test --ci --exact-port`,
 `npm run build-storybook`, and `git diff --check`. Use `npm pack --workspace=@rittick/ui` to
 rebuild and inspect the distributable. Apply review corrections to the existing PR.
-Completion becomes effective after owner merge and confirmation. UI-012 is next after confirmation.
+The confirmed merge made UI-012 eligible and brought the completed count to eleven.
+
+## UI-012 — Implement styling, variant and visual-style resolution utilities
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+Branch `12/rittick-sdk/ui/implement-styling-variant-and-visual-style-utilities` starts at
+`540fb9d78c33a4c6f529605048f4e18b58ba6bcd`. PR #10 was verified merged, the tree matched the
+verified UI-011 implementation, and local `main` was fast-forwarded. The story PR and branch
+history identify the UI-012 implementation commit.
+
+### Implementation and acceptance
+
+- `packages/ui/src/styling.ts` adds class composition and typed variant resolution, including
+  default and compound variants and last-wins conflict resolution for caller overrides.
+- `packages/ui/src/theme/visual-style-recipe.ts` applies the existing component and provider
+  precedence. Recipe sets require a Claymorphism fallback, which affects only recipe selection.
+- `packages/ui/package.json` and the lockfile pin CVA 0.7.1, clsx 2.1.1, and Tailwind Merge
+  3.7.3 as UI runtime dependencies. Tailwind CSS itself remains build-only.
+- `packages/ui/test/styling.test.ts` and `packages/ui/test/visual-style-recipe.test.tsx` add
+  six tests. The package check covers emitted utility files and private deep-import rejection.
+  The public export map and stylesheet source are unchanged.
+- The architecture and progress records describe usage and the UI-011 merge. The implementation
+  follows ADR-001, ADR-008, and ADR-009. Validation follows ADR-010.
+
+### Verification and recovery
+
+- On Node 22.13.0 and 24.16.0 with npm 10.9.2, clean install, 21 tests, coverage, lint, workspace
+  validation, typecheck, the UI build and package check, and Storybook smoke and static build
+  passed. Coverage measured 29/29 executable lines and 18/18 branches. Repository formatting
+  and Git whitespace checks passed.
+- The packed archive contained 21 files and had SHA-1
+  `eea2c15ce553e879ee5906e356cf5ad132af17ce`. The CSS matched UI-011 byte for byte. A clean Node
+  ESM consumer resolved the installed utility dependencies, ran class and recipe probes,
+  resolved the public ESM and CSS entries, and verified private-path rejection.
+- The Storybook preview retains its chunk-size warning. These utilities have no rendered
+  components in this story. Browser, visual, accessibility, CI, and full release checks
+  remain future gates.
+
+To reproduce, run `npm ci`, `npm test`, `npm run test:coverage`, `npm run lint`,
+`npm run format:check`, `npm run check:workspace`, `npm run typecheck`, `npm run build`,
+`npm run check:package`, `npm run storybook -- --smoke-test --ci --exact-port`,
+`npm run build-storybook`, and `git diff --check`. Apply review corrections to this story PR.
+Completion becomes effective after owner merge and confirmation. UI-013 is next after confirmation.

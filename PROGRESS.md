@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **10**
+- Completed: **11**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **184**
-- Overall completion: **5.13%**
+- Planned: **183**
+- Overall completion: **5.64%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-010 — Implement ThemeProvider and theme/visual-style hooks; Claymorphism default**
-- Current active story: **UI-011 — Configure Tailwind CSS v4 and compiled CSS distribution**
-- Next eligible after UI-011 completion: **UI-012 — Implement styling, variant and visual-style resolution utilities**
+- Last completed story: **UI-011 — Configure Tailwind CSS v4 and compiled CSS distribution**
+- Current active story: **UI-012 — Implement styling, variant and visual-style resolution utilities**
+- Next eligible after UI-012 completion: **UI-013 — Define responsive, accessibility and reduced-motion foundations**
 
 ## Story summary
 
@@ -33,7 +33,8 @@
 | UI-008 | Define foundational brand, semantic and visual-style design tokens         | Completed |
 | UI-009 | Implement light and dark themes                                            | Completed |
 | UI-010 | Implement ThemeProvider and theme/visual-style hooks; Claymorphism default | Completed |
-| UI-011 | Configure Tailwind CSS v4 and compiled CSS distribution                    | Verified  |
+| UI-011 | Configure Tailwind CSS v4 and compiled CSS distribution                    | Completed |
+| UI-012 | Implement styling, variant and visual-style resolution utilities           | Verified  |
 
 ---
 
@@ -545,15 +546,27 @@ The owner merged [PR #9](https://github.com/RittickDatta/rittick-sdk/pull/9) int
 
 ## UI-011 — Configure Tailwind CSS v4 and compiled CSS distribution
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+The owner merged [PR #10](https://github.com/RittickDatta/rittick-sdk/pull/10) into `main` at
+`540fb9d78c33a4c6f529605048f4e18b58ba6bcd`. The merged tree matches implementation
+`aa4c4d99b3624bdb80de170fafd3341dd6c3dd77`.
 
 - The UI build and prepack compile and export `@rittick/ui/styles.css`, with a declaration for
   TypeScript side-effect imports. Tailwind CSS v4 is a development tool.
 - The packed stylesheet retains a scoped base rule and omits global Preflight. A clean Vite
   consumer imported it without Tailwind and verified scoped styles and unchanged unrelated
   elements in headless Edge.
-- Completion becomes effective when the owner merges the story PR into `main` and the merge
-  is confirmed.
+
+## UI-012 — Implement styling, variant and visual-style resolution utilities
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+- Added internal class merging, typed variants, and recipe selection based on the existing
+  visual-style precedence. A missing recipe uses the component's Claymorphism recipe.
+- Six new tests cover class conflicts, default and compound variants, provider inheritance,
+  component overrides, and recipe fallback. The public ESM and CSS export paths are unchanged.
+- Completion becomes effective when the owner merges the story PR and the merge is confirmed.
 
 ## Implementation boundaries
 
@@ -580,6 +593,7 @@ The completed foundation provides:
 - Internal light and dark semantic palettes.
 - Public ThemeProvider and hooks with visual-style precedence and system mode.
 - Tailwind CSS v4 build and compiled CSS distribution.
+- Internal class, variant, and visual-style recipe utilities.
 
 Not yet implemented:
 
@@ -591,7 +605,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-012 — Implement styling, variant and visual-style resolution utilities**, after UI-011 is
+**UI-013 — Define responsive, accessibility and reduced-motion foundations**, after UI-012 is
 merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

@@ -45,6 +45,9 @@ const expectedFiles = [
   "index.js.map",
   "styles.css",
   "styles.css.d.ts",
+  "styling.d.ts",
+  "styling.js",
+  "styling.js.map",
   "theme",
 ];
 
@@ -66,6 +69,9 @@ assert.deepEqual(themeFiles, [
   "tokens.d.ts",
   "tokens.js",
   "tokens.js.map",
+  "visual-style-recipe.d.ts",
+  "visual-style-recipe.js",
+  "visual-style-recipe.js.map",
 ]);
 
 for (const target of Object.values(manifest.exports).flatMap(Object.values)) {
@@ -108,6 +114,12 @@ await assert.rejects(import("@rittick/ui/dist/theme/theme-provider.js"), {
   code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
 });
 await assert.rejects(import("@rittick/ui/dist/styles.css"), {
+  code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+});
+await assert.rejects(import("@rittick/ui/dist/styling.js"), {
+  code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+});
+await assert.rejects(import("@rittick/ui/dist/theme/visual-style-recipe.js"), {
   code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
 });
 

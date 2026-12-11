@@ -481,6 +481,22 @@ The React provider supplies context without a DOM wrapper. The CSS scope is an e
 on a DOM element. Later component and portal stories will use the stylesheet to apply their
 recipes and theme scopes.
 
+### Styling and recipe utilities — UI-012
+
+UI modules can use `cn` from `packages/ui/src/styling.ts` to combine conditional classes and
+resolve conflicting Tailwind utilities. `defineVariants` wraps Class Variance Authority so
+components can specify typed variant values, defaults, and compound variants. Caller
+`class` or `className` values are merged last. Conflicts within the same modifier group use
+the last utility.
+
+`useVisualStyleRecipe` reads visual-style precedence through the existing theme hook. It
+selects a component override before the provider style and uses a required Claymorphism
+recipe when the selected style has no recipe. This fallback is local to the component.
+It leaves the theme's visual style, colors, and preferences intact.
+
+These utilities are internal. Their class strings are inputs to future component styles.
+The compiled stylesheet still supplies the scoped base rule.
+
 ## Toolchain baseline
 
 ### UI test tooling
