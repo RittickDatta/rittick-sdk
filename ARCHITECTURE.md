@@ -524,6 +524,21 @@ width without two-dimensional scrolling except where the content requires it.
 Component stories remain responsible for their accessibility and interaction tests. The
 foundation layer leaves unrelated DOM and consumer stylesheet rules alone.
 
+### Component documentation and style showcase templates — UI-014
+
+Use the [component documentation template](docs/ui/component-documentation-template.md) to
+record usage, public props and types, visual styles, interaction, accessibility, and test evidence.
+
+Storybook's **Development → Visual Style Showcase** has Light and Dark stories. The shared
+`VisualStyleShowcase` template in `packages/ui/.storybook/visual-style-showcase.tsx` renders
+the same example within six independent provider scopes in a responsive comparison grid.
+Substitute a component story's own example through `renderExample`. The reference story
+uses illustrative surfaces. Production style systems, component recipes, and the regression
+gallery follow in UI-015A and UI-015C.
+
+The Markdown template, Storybook helper, and stories are development artifacts. The public
+JavaScript and CSS exports and the packed UI contents are unchanged.
+
 ## Toolchain baseline
 
 ### UI test tooling

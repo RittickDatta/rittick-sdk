@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **12**
+- Completed: **13**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **182**
-- Overall completion: **6.15%**
+- Planned: **181**
+- Overall completion: **6.67%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-012`
-- Current active story: `UI-013` (verified, awaiting merge)
-- Next eligible after UI-013 completion: `UI-014`
-- Latest verified merge: `a21bc035f4c76b83eca21ed93ee60e70636a841e`
+- Last completed story: `UI-013`
+- Current active story: `UI-014` (verified, awaiting merge)
+- Next eligible after UI-014 completion: `UI-015`
+- Latest verified merge: `be1a3c645a320b01d17c6ad2ba448f512ee949bb`
 
 ---
 
@@ -1515,7 +1515,12 @@ The confirmed merge made UI-013 eligible and brought the completed count to twel
 
 ## UI-013 — Define responsive, accessibility and reduced-motion foundations
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+[PR #12](https://github.com/RittickDatta/rittick-sdk/pull/12) merged implementation
+`b95c18ebc2d3f7781d412af92e72d42bf471e0b3` into `main` at
+`be1a3c645a320b01d17c6ad2ba448f512ee949bb`. The merged tree matched the verified implementation,
+and local `main` was fast-forwarded before UI-014.
 
 Branch `13/rittick-sdk/ui/define-responsive-accessibility-and-reduced-motion-foundations`
 starts at `a21bc035f4c76b83eca21ed93ee60e70636a841e`. GitHub confirmed PR #11 merged into
@@ -1554,4 +1559,46 @@ Reproduce repository checks with `npm ci`, `npm test`, `npm run test:coverage`, 
 `npm pack --workspace=@rittick/ui`, import `@rittick/ui/styles.css` in a clean Vite consumer,
 and compare computed styles on opt-in elements and unrelated controls while varying viewport,
 keyboard focus, and media preferences. Apply corrections to the existing story PR.
-Completion becomes effective after owner merge and confirmation. UI-014 is next after confirmation.
+The confirmed merge made UI-014 eligible and brought the completed count to thirteen.
+
+## UI-014 — Create component documentation and visual-style showcase template
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+Branch `14/rittick-sdk/ui/create-component-docs-and-visual-style-showcase-template` starts at
+`be1a3c645a320b01d17c6ad2ba448f512ee949bb`. GitHub confirmed PR #12 merged into `main`,
+its tree matched the verified UI-013 implementation, and local `main` was fast-forwarded.
+The story PR and branch history identify the UI-014 implementation commit.
+
+### Implementation and acceptance
+
+- `docs/ui/component-documentation-template.md` provides copyable sections for public
+  usage, props, variants, visual styles, interaction, accessibility, and evidence.
+- `packages/ui/.storybook/visual-style-showcase.tsx` renders a supplied example in six
+  independent visual-style scopes. `packages/ui/src/visual-style-showcase.stories.tsx`
+  demonstrates it with illustrative surfaces in Light and Dark stories.
+- `packages/ui/test/visual-style-showcase.test.tsx` exercises all six labeled scopes and
+  their inherited mode in both stories' configurations.
+- `ARCHITECTURE.md`, `PROGRESS.md`, and this record document the templates and reconcile
+  UI-013. The package source exports, manifest, and dependencies are unchanged. ADR-008 guides
+  style coverage and ADR-010 governs verification.
+
+### Verification and recovery
+
+- Clean install, 23 tests, coverage, lint, workspace validation, strict TypeScript, UI and CSS
+  build, package check, Storybook startup smoke, and static Storybook builds passed on Node
+  22.13.0 and 24.16.0 with npm 10.9.2. Repository formatting and Git whitespace checks passed.
+- The static index contained both showcase stories alongside the existing smoke story. In
+  headless Edge, each built story rendered six labeled and visually distinct surfaces with
+  the expected mode palette and reflowed to one column at 320 CSS pixels.
+- `npm pack --workspace=@rittick/ui` reproduced UI-013's 21-file archive byte for byte.
+  SHA-1 `ef7df51dbdb9ebc309d7830970809cf02cef6ef5`.
+- The Storybook preview retains its chunk-size warning. Real component appearance recipes and
+  broad visual, accessibility, CI, and release checks belong to later stories.
+
+Run `npm run storybook` and open **Development → Visual Style Showcase**. For regression
+verification, run `npm ci`, `npm test`, `npm run test:coverage`, `npm run lint`,
+`npm run format:check`, `npm run typecheck`, `npm run check:workspace`, `npm run build`,
+`npm run check:package`, `npm run storybook -- --smoke-test --ci --exact-port`,
+`npm run build-storybook`, and `git diff --check`. Apply review corrections to the existing PR.
+Completion becomes effective after owner merge and confirmation. UI-015 is next after confirmation.
