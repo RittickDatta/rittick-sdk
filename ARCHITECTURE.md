@@ -11,6 +11,27 @@ theming, and story execution.
 
 The original 195-story roadmap remains unchanged.
 
+
+### Codex development workflow
+
+From UI-005 onward, authorized stories are
+implemented using Codex.
+
+ADR-011 Amendment 001 governs the revised
+story execution workflow.
+
+Each story is requested using its original
+bare story ID and delivered through one
+pull request containing implementation,
+tests and applicable documentation.
+
+The project owner retains review and merge
+authority.
+
+The original 195-story roadmap and all
+technical architecture decisions remain
+unchanged.
+
 ## Implemented architecture
 
 ### Repository foundation — UI-001

@@ -85,3 +85,169 @@ Verification must follow ADR-010 and other applicable ADR security and compatibi
 ## Status rationale
 
 All initial and remaining policies were explicitly approved on 2026-10-31. No unresolved architecture-critical choice remains. **Accepted**.
+
+
+## Amendment 001 — Codex story execution workflow
+
+- **Status:** Accepted
+- **Approval:** Project owner explicitly approved
+  during the Codex migration.
+- **Effective from:** UI-005
+- **Affected decisions:** Sections 1, 4, 5, 6, 8
+  and 10.
+
+### Context
+
+Development is transitioning from manual
+ChatGPT-assisted implementation to Codex-driven
+repository implementation.
+
+The project owner retains architecture approval,
+pull request review and final merge authority.
+
+The original story request syntax and separate
+completion documentation checkpoints are no
+longer required.
+
+### Decision 1 — Bare story identifiers
+
+The original story ID is the canonical
+implementation request.
+
+Examples:
+
+- UI-005
+- UI-006
+- AUTH-001
+- AUTH-RBAC-001
+
+The _IMPL suffix is no longer required.
+
+The implementation report uses the original
+story ID as its heading.
+
+This supersedes the suffixed request and
+response-heading requirements in Section 4
+and the corresponding ADR acceptance criterion.
+
+All other implementation reporting requirements
+remain mandatory.
+
+### Decision 2 — One pull request per story
+
+Each original story must have one pull request
+targeting main.
+
+The pull request must contain all applicable:
+
+- Implementation code.
+- Configuration changes.
+- Dependency changes.
+- Acceptance and regression tests.
+- Architecture documentation.
+- Progress documentation.
+- Development recovery documentation.
+- Verification evidence.
+
+Multiple logically coherent commits within
+the same pull request are permitted.
+
+Review corrections must be made within the
+existing story branch and pull request.
+
+Separate story completion documentation
+pull requests are prohibited.
+
+### Decision 3 — Completion and merge evidence
+
+The five existing story lifecycle statuses
+remain unchanged:
+
+- Planned.
+- In progress.
+- Verified.
+- Completed.
+- Blocked.
+
+A story becomes verified when its applicable
+acceptance criteria and required tests pass.
+
+Before merge, the story documentation must
+contain the verification evidence and the
+explicit completion condition.
+
+A story becomes effectively completed when
+its verified implementation and mandatory
+documentation have been merged into main
+and the merge has been confirmed.
+
+A future merge SHA must never be fabricated.
+
+Any outstanding previous-story merge SHA,
+lifecycle status and progress count
+reconciliation must be included in the
+next authorized story pull request.
+
+Until that reconciliation is published,
+effective completion status is determined
+from the recorded verification evidence
+and actual GitHub merge state.
+
+For the final story, the verified merged
+pull request and repository history provide
+the final completion evidence.
+
+No additional self-referencing documentation
+commit or pull request is required.
+
+### Decision 4 — Human approval boundary
+
+Codex may:
+
+- Create story-specific feature branches.
+- Implement authorized stories.
+- Execute tests and validation.
+- Update project documentation.
+- Commit and push feature branches.
+- Create pull requests.
+- Address review findings.
+- Verify completed merges.
+- Synchronize local main.
+
+Codex must not:
+
+- Approve its own pull requests.
+- Merge pull requests.
+- Push directly to main.
+- Bypass branch protection.
+- Force-push story branches.
+- Start unauthorized stories.
+
+The project owner retains final merge authority.
+
+### Unchanged policies
+
+- Original 195-story master roadmap.
+- Existing story identifiers and scope.
+- Accepted architecture and security decisions.
+- Prerequisite verification.
+- Testing and release gates.
+- Evidence-based lifecycle accounting.
+- Mandatory architecture and progress documentation.
+- Failure recovery requirements.
+
+### Historical applicability
+
+This amendment applies from UI-005 onward.
+
+Historical records for UI-001 through UI-004
+remain valid and must not be rewritten.
+
+This administrative amendment is not an
+additional master roadmap story.
+
+Where this amendment conflicts with earlier
+ADR-011 workflow provisions, this amendment
+takes precedence.
+
+**Status: Accepted.**

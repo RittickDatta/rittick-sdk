@@ -1079,3 +1079,58 @@ Only completed original story IDs count toward the 195-story roadmap.
 Never invent commits, tests, results, or implemented files.
 
 Never store secrets or credentials.
+
+
+## Codex migration — Workflow amendment
+
+### Status
+
+Approved by the project owner.
+Publication and onboarding verification pending.
+
+### Approved workflow changes
+
+- Original bare story IDs replace the
+  previous suffixed implementation requests.
+- Exactly one pull request per story.
+- Implementation, tests and documentation
+  are included in the same pull request.
+- Separate completion documentation PRs
+  are no longer required.
+- Previous-story merge evidence is reconciled
+  within the next authorized story PR.
+- Human review and merge authority retained.
+
+### Governance
+
+ADR-011 Amendment 001 records the approved
+workflow changes.
+
+AGENTS.md, ROADMAP.md and CODEX_HANDOVER.md
+must remain consistent with this amendment.
+
+### Project checkpoint
+
+- Completed stories: 4
+- Planned stories: 191
+- Total stories: 195
+- Overall completion: 2.05%
+- Last completed story: UI-004
+- Next eligible story: UI-005
+
+Last verified implementation completion
+checkpoint before Codex migration:
+
+5ece913f52109096bae1d186d0cdf27fb8ac89eb
+
+### Recovery instructions
+
+1. Verify the migration documents are committed
+   and merged into main.
+2. Synchronize the local main checkout.
+3. Complete the read-only Codex onboarding.
+4. Verify Codex understands the revised workflow.
+5. Request UI-005.
+
+The migration does not contribute to the
+master roadmap completion count.
