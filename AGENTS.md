@@ -1,4 +1,3 @@
-
 # Rittick SDK — Agent Instructions
 
 ## Project identity
@@ -8,6 +7,7 @@ Default branch: main
 Master roadmap: 195 approved original stories.
 
 Packages:
+
 - @rittick/ui
 - @rittick/auth
 
@@ -29,7 +29,6 @@ Before implementing any story, read:
 Inspect the current source code and Git history.
 
 Do not assume previous chat context is available.
-
 
 ## Story execution
 
@@ -145,7 +144,6 @@ Do not weaken tests to obtain passing results.
 
 Report all unexecuted tests and limitations.
 
-
 ## Documentation
 
 Maintain:
@@ -187,7 +185,6 @@ Do not invent future commit or merge SHAs.
 
 Only completed original story IDs contribute
 to the 195-story completion count.
-
 
 ## Git and pull requests
 
@@ -233,7 +230,6 @@ completion checkpoint pull request for a story.
 Multiple logically coherent commits within the
 same story pull request are permitted.
 
-
 ## Review feedback
 
 When the user requests PR corrections:
@@ -246,7 +242,6 @@ When the user requests PR corrections:
 
 Do not create a second implementation PR
 for the same story unnecessarily.
-
 
 ## Post-merge reconciliation
 

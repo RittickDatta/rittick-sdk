@@ -6,15 +6,15 @@
 - Default branch: `main`
 - Master roadmap: **195 original stories**
 - Completed: **4**
-- Verified (awaiting completion): **0**
+- Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **191**
+- Planned: **190**
 - Overall completion: **2.05%**
 - Accepted ADRs: ADR-001 through ADR-011.
 - Last completed story: `UI-004`
-- Current active story: None.
-- Next eligible story: `UI-005`
+- Current active story: `UI-005` (verified, awaiting merge)
+- Next eligible after UI-005 completion: `UI-006`
 - Latest verified merge: `82f8aeaefca2c577c862150bd09c731e5ce93a2f`
 
 ---
@@ -499,7 +499,7 @@ GitHub confirmed:
 
 Completion documentation commit:
 
-Pending publication of this checkpoint. Record the actual SHA in a subsequent checkpoint.
+Published on `main` as `5ece913f52109096bae1d186d0cdf27fb8ac89eb`. Publication was verified against live GitHub `main` during Codex onboarding.
 
 ### Architecture decisions
 
@@ -858,7 +858,7 @@ The package remains private and is not approved for publication.
 - [x] Implementation committed and pushed.
 - [x] GitHub implementation verified.
 - [x] Pull request merged into main.
-- [ ] Completion documentation publication verified.
+- [x] Completion documentation publication verified.
 
 ### Verification limitations
 
@@ -889,7 +889,7 @@ UI-004 implementation and merge were verified through GitHub.
 
 The supplied local evidence establishes the intended linting and formatting behavior.
 
-**Final lifecycle status: Completed upon publication of this checkpoint.**
+**Final lifecycle status: Completed.** The checkpoint is published on `main`.
 
 UI-004 contributes one completed original story to the master roadmap.
 
@@ -1008,6 +1008,8 @@ Investigate and record any validation failure before starting the next story.
 
 ## Story branch and documentation workflow
 
+The instructions in this section are historical and are superseded by ADR-011 Amendment 001 from UI-005 onward. Each authorized story uses one PR, and any remaining completion evidence is recorded in the next authorized story PR.
+
 For every new story:
 
 1. Synchronize local main with origin/main.
@@ -1034,7 +1036,7 @@ Never resolve documentation conflicts by blindly retaining both conflicting copi
 
 Do not start a new story branch from an outdated main revision.
 
-## Next story
+## Historical UI-005 handoff
 
 **UI-005 — Configure Vitest and React Testing Library**
 
@@ -1050,6 +1052,8 @@ Prerequisites:
 Review the original roadmap, accepted ADRs, and current repository configuration before implementation.
 
 ## Mandatory checkpoint for every future story
+
+The copy-ready document handoff below is historical and is superseded by ADR-011 Amendment 001. The story PR contains the updated records and verification evidence.
 
 Record:
 
@@ -1080,13 +1084,11 @@ Never invent commits, tests, results, or implemented files.
 
 Never store secrets or credentials.
 
-
 ## Codex migration — Workflow amendment
 
 ### Status
 
-Approved by the project owner.
-Publication and onboarding verification pending.
+Approved by the project owner and published on `main` as `f4ea8ca4b9687056c72bed57463b7b76caf4139c`. Read-only onboarding verified publication of that commit and the UI-004 completion checkpoint on GitHub `main`. Follow-up commit `a7749ebccd7e358c3a9780cc9e7432bc1d54c3c0` added `CODEX_HANDOVER.md` to the mandatory reading list in `AGENTS.md`.
 
 ### Approved workflow changes
 
@@ -1134,3 +1136,52 @@ checkpoint before Codex migration:
 
 The migration does not contribute to the
 master roadmap completion count.
+
+## UI-005 — Configure Vitest and React Testing Library
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+The story starts from `a7749ebccd7e358c3a9780cc9e7432bc1d54c3c0` on branch
+`5/rittick-sdk/ui/configure-vitest-and-react-testing-library`. The local checkout was clean and
+`main` was synchronized using a fast-forward-only update. UI-001 through UI-004 are complete.
+GitHub confirmed UI-004 merged through PR #3 at `82f8aeaefca2c577c862150bd09c731e5ce93a2f`.
+
+### Configuration and acceptance
+
+- `package.json` and `package-lock.json` pin Vitest and its V8 provider at 5.1.2, Vite at 8.4.2,
+  jsdom at 28.1.0, React Testing Library at 16.3.3, DOM Testing Library at 10.4.2, jest-dom at
+  8.0.0, React types at 19.3.3, and React DOM types at 19.3.0. All are development dependencies.
+- `vitest.config.ts` scopes test discovery to the UI and configures jsdom and ADR-010 coverage
+  thresholds of 80% for lines and branches. `packages/ui/test/setup.ts` registers DOM matchers
+  and cleanup.
+- `packages/ui/test/react-rendering.test.tsx` verifies React rendering, a click-driven state
+  update, accessible DOM assertions, and cleanup between tests. Both tests passed with
+  `npm test` and `npm run test:coverage`.
+- `packages/ui/tsconfig.test.json` adds a strict test typecheck. Root `npm run typecheck` checks
+  production and test code. The production TypeScript project and package manifest are unchanged.
+
+### Regression results
+
+- With npm 10.9.2 on Node 22.13.0 and 24.16.0, `npm ci`, `npm run lint`,
+  `npm run check:workspace`, `npm run typecheck`, `npm run build`, and `npm run check:package`
+  passed. Both runtimes also passed the two UI tests with and without coverage.
+- On Node 24.16.0, `npm pack --dry-run --workspace=@rittick/ui --json` reported the same
+  four files and SHA-1 `2a34411f026837344197cf8fc33b00afb912fd8b` as the UI-004 artifact.
+- An actual `npm pack` produced the same four files and hash. Installation in a clean
+  temporary consumer and a native Node ESM import of `@rittick/ui` passed.
+- `npm run test:watch -- --run` passed as a one-shot invocation of the watch entry point.
+- `npm run format:check` and `git diff --check` passed after formatting the migration documents.
+
+The coverage run found zero executable statements or branches in the empty production entry
+point. The React fixture exercises the harness. Browser, accessibility, visual, SSR, and
+release-matrix suites remain future gates. No CI run is claimed.
+
+### Recovery and completion
+
+Resume validation on the story branch with `npm ci`, `npm test`, `npm run test:coverage`,
+`npm run lint`, `npm run format:check`, `npm run check:workspace`, `npm run typecheck`,
+`npm run build`, and `npm run check:package`. The implementation commit is identified by the
+story PR and branch history. Apply review corrections to the same branch and PR.
+
+Completion becomes effective after the owner merges the verified PR into `main` and the merge
+is confirmed. The next eligible story after that confirmation is UI-006.

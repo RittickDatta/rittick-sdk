@@ -27,18 +27,18 @@ The UI package must not depend on authentication. Authentication core must not d
 
 The following is an orientation summary; read the full accepted ADRs for normative requirements.
 
-| ADR | Subject |
-| --- | --- |
+| ADR     | Subject                                        |
+| ------- | ---------------------------------------------- |
 | ADR-001 | Package architecture and dependency boundaries |
-| ADR-002 | User identity and identifier lifecycle |
-| ADR-003 | Session security and deployment topology |
+| ADR-002 | User identity and identifier lifecycle         |
+| ADR-003 | Session security and deployment topology       |
 | ADR-004 | Persistence adapters and transaction semantics |
-| ADR-005 | RBAC, scopes and privilege management |
-| ADR-006 | OTP, registration and recovery policies |
-| ADR-007 | CAPTCHA and abuse protection |
-| ADR-008 | UI theming and visual-style architecture |
-| ADR-009 | Runtime compatibility, builds and publishing |
-| ADR-010 | Testing, security and release gates |
+| ADR-005 | RBAC, scopes and privilege management          |
+| ADR-006 | OTP, registration and recovery policies        |
+| ADR-007 | CAPTCHA and abuse protection                   |
+| ADR-008 | UI theming and visual-style architecture       |
+| ADR-009 | Runtime compatibility, builds and publishing   |
+| ADR-010 | Testing, security and release gates            |
 | ADR-011 | Story execution and architecture documentation |
 
 ### Planned UI architecture
@@ -63,13 +63,13 @@ https://github.com/RittickDatta/rittick-sdk/commit/5ece913f52109096bae1d186d0cdf
 
 This is a historical reference, not an assertion of current HEAD. Fetch and inspect the latest main before starting.
 
-| Story | Scope | Status |
-| --- | --- | --- |
-| UI-001 | Initialize repository and npm project | Completed |
-| UI-002 | Configure strict TypeScript | Completed |
-| UI-003 | Configure library build and package exports | Completed |
-| UI-004 | Configure ESLint and Prettier | Completed |
-| UI-005 | Configure Vitest and React Testing Library | Planned; next eligible |
+| Story  | Scope                                       | Status                 |
+| ------ | ------------------------------------------- | ---------------------- |
+| UI-001 | Initialize repository and npm project       | Completed              |
+| UI-002 | Configure strict TypeScript                 | Completed              |
+| UI-003 | Configure library build and package exports | Completed              |
+| UI-004 | Configure ESLint and Prettier               | Completed              |
+| UI-005 | Configure Vitest and React Testing Library  | Planned; next eligible |
 
 Total 195; completed 4; planned 191; in progress 0; verified awaiting completion 0; blocked 0. Completion 2.05%. Stage totals: 56, 25, 39, 19, 56 respectively. Verify live counts against progress records.
 
@@ -83,17 +83,17 @@ Record the actual UI-004 completion checkpoint SHA and publication evidence in t
 
 Private ESM npm workspace, `packages/*`, root lockfile, private `@rittick/ui@0.0.0`, React/ReactDOM 19.x peers. Strict TypeScript 5.9.3, ES2022, Bundler resolution for typechecking, NodeNext build, declarations and source maps, clean dist and prepack build. Explicit root export, no CommonJS or private deep imports. Empty public entry point is intentional. CSS export and actual UI components are not yet implemented.
 
-| Development dependency | Version |
-| --- | --- |
-| typescript | 5.9.3 |
-| eslint | 10.15.0 |
-| @eslint/js | 10.0.1 |
-| @eslint-react/eslint-plugin | 5.30.6 |
-| eslint-plugin-react-hooks | 7.1.1 |
-| eslint-config-prettier | 10.1.8 |
-| typescript-eslint | 8.73.0 |
-| prettier | 3.10.1 |
-| globals | 16.5.0 |
+| Development dependency      | Version |
+| --------------------------- | ------- |
+| typescript                  | 5.9.3   |
+| eslint                      | 10.15.0 |
+| @eslint/js                  | 10.0.1  |
+| @eslint-react/eslint-plugin | 5.30.6  |
+| eslint-plugin-react-hooks   | 7.1.1   |
+| eslint-config-prettier      | 10.1.8  |
+| typescript-eslint           | 8.73.0  |
+| prettier                    | 3.10.1  |
+| globals                     | 16.5.0  |
 
 ESLint flat config, official React Hooks rules, duplicate Hooks ordering rule disabled, warnings fail lint, separate strict typecheck, Prettier, EditorConfig and Git LF policy (Windows command scripts excepted). Do not revert to unsupported ESLint 9 or incompatible legacy React plugin.
 

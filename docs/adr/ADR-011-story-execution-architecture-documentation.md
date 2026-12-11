@@ -86,7 +86,6 @@ Verification must follow ADR-010 and other applicable ADR security and compatibi
 
 All initial and remaining policies were explicitly approved on 2026-10-31. No unresolved architecture-critical choice remains. **Accepted**.
 
-
 ## Amendment 001 — Codex story execution workflow
 
 - **Status:** Accepted

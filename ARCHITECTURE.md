@@ -11,7 +11,6 @@ theming, and story execution.
 
 The original 195-story roadmap remains unchanged.
 
-
 ### Codex development workflow
 
 From UI-005 onward, authorized stories are
@@ -348,6 +347,14 @@ No accepted ADR amendment was required.
 
 ## Toolchain baseline
 
+### UI test tooling
+
+- Root-level Vitest configuration discovers UI tests under `packages/ui/test`.
+- jsdom provides the DOM environment. React Testing Library renders fixtures, with jest-dom matchers and explicit cleanup after each test.
+- `npm test` runs once, `npm run test:watch` watches for changes, and `npm run test:coverage` runs with V8 coverage.
+- Coverage measures UI source with ADR-010 thresholds of 80% for lines and branches. Declarations, tests, and stories are excluded. The bootstrap entry point has no executable lines or branches.
+- The root typecheck includes the test suite and Vitest configuration through a separate strict TypeScript project. The production build and package allowlist exclude the test tooling.
+
 ### Package runtime compatibility
 
 - Supported Node.js release lines: 22.x and 24.x.
@@ -389,7 +396,6 @@ the approved toolchain.
 
 ### Development tooling
 
-- Vitest and React Testing Library.
 - Storybook.
 - Automated accessibility testing.
 - Browser and visual regression testing.
