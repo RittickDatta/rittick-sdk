@@ -357,6 +357,62 @@ Run `npm run build-storybook` to generate the static catalog in the ignored `.st
 directory. The root typecheck validates stories and configuration in a separate strict TypeScript
 project. The UI library build excludes stories.
 
+### UI package conventions — UI-007
+
+These conventions apply to new internals and public surfaces as their roadmap stories land.
+They implement the package boundaries and design rules in
+[ADR-001](docs/adr/ADR-001-package-architecture.md),
+[ADR-008](docs/adr/ADR-008-ui-theming-visual-styles.md), and
+[ADR-009](docs/adr/ADR-009-runtime-builds-publishing.md).
+
+#### Source layout and dependency direction
+
+| Location                                                            | Responsibility                                                                            |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `packages/ui/src/index.ts`                                          | Public TypeScript and JavaScript entry point.                                             |
+| `packages/ui/src/components/`                                       | Component implementations, with per-component props and appearance recipes kept together. |
+| `packages/ui/src/theme/`                                            | Shared tokens, theming, and theme resolution as those features are implemented.           |
+| `packages/ui/test/`, `packages/ui/.storybook/`, and `*.stories.tsx` | Development-only tests, Storybook configuration, and stories.                             |
+
+Create source directories when their first implementation needs them. Components may use shared
+theme code. Theme code stays independent of individual components. Internal modules import each
+other directly to avoid circular dependencies through the public entry point. Keep React and
+React DOM 19 as peers, and keep UI independent of authentication and server-only modules.
+
+#### Public API and distribution
+
+- Use explicit named exports from `src/index.ts` for supported values and explicit type exports
+  for supported TypeScript contracts. Use PascalCase for component and prop type names, with
+  `Props` as the props type suffix. Export hooks with the `use` prefix. Use Node-compatible
+  `.js` specifiers for relative imports that survive ESM compilation.
+- Treat the package export map and matching type declarations as the consumer contract. Internal
+  modules, recipe names, utility classes, and implementation DOM stay private. Avoid wildcard
+  exports and public examples that rely on deep imports.
+- Consumers will explicitly import the compiled `@rittick/ui/styles.css` entry point after
+  UI-011 lands. Package CSS retains side-effect metadata. The current build ships only the empty
+  ESM root entry point and its build artifacts.
+
+#### Visual styles and themes
+
+- Use these lower-case identifiers for visual-style values: `claymorphism` (default),
+  `neumorphism`, `skeuomorphism`, `glassmorphism`, `cyberpunk`, and `neubrutalism`.
+  Use the display names from ADR-008 in human-facing documentation.
+- Resolve `visualStyle` from the component override, then the nearest provider that explicitly
+  supplies a value, then the Claymorphism default. Resolve brand, semantic tokens, color mode,
+  and accessibility preferences independently. Support light, dark, and system modes.
+- Use one accessible behavior implementation per component and express visual differences through
+  CSS appearance recipes across its interactive states. Keep brand, semantic, and visual-style
+  token layers distinct. Use `--rittick-` for CSS custom properties and `data-rittick-*` for
+  scope or state attributes. Keep selectors scoped to the library. Compile Tailwind CSS v4
+  without global Preflight or consumer-side Tailwind requirements.
+- Preserve resolved theme and visual style in library-managed portals. Keep SSR deterministic,
+  with preference persistence controlled by consumers. Preserve keyboard operation, visible
+  focus, contrast, reduced motion, and forced colors across supported styles.
+
+Token values, runtime theme APIs, the stylesheet, and built-in recipes enter through their own
+roadmap stories. New features must test the applicable package, theme, and accessibility
+contracts under [ADR-010](docs/adr/ADR-010-testing-security-release-gates.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

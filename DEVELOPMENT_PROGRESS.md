@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **5**
+- Completed: **6**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **189**
-- Overall completion: **2.56%**
+- Planned: **188**
+- Overall completion: **3.08%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-005`
-- Current active story: `UI-006` (verified, awaiting merge)
-- Next eligible after UI-006 completion: `UI-007`
-- Latest verified merge: `39b5cfc6d59194725530070b9880f80cc1fb788e`
+- Last completed story: `UI-006`
+- Current active story: `UI-007` (verified, awaiting merge)
+- Next eligible after UI-007 completion: `UI-008`
+- Latest verified merge: `5d9611b1d328c53f9da4b51bb83a952cc49a2a7a`
 
 ---
 
@@ -1192,7 +1192,12 @@ The confirmed merge made UI-006 eligible and brought the completed count to five
 
 ## UI-006 — Configure Storybook
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+[PR #5](https://github.com/RittickDatta/rittick-sdk/pull/5) merged implementation
+`5f4372e1498ae9f2b21b49df35b1a8dbcb85aa46` into `main` at
+`5d9611b1d328c53f9da4b51bb83a952cc49a2a7a`. The merged tree matched the verified implementation.
+The primary checkout was fast-forwarded before UI-007 began.
 
 Branch `6/rittick-sdk/ui/configure-storybook` starts at
 `39b5cfc6d59194725530070b9880f80cc1fb788e` after verifying UI-005's merged PR and synchronizing
@@ -1225,6 +1230,44 @@ commit.
   Automatic prop extraction remains disabled. The browser check covered one Edge preview.
   CI and the ADR-010 accessibility, visual, SSR, and release matrices were outside this story's scope.
 
-Resume from the feature branch and run `npm ci` followed by the acceptance and regression
-commands above. Apply review changes to the same story PR. Completion becomes effective once
-the owner merges the verified PR and the merge is confirmed. UI-007 is next after confirmation.
+To reproduce validation, run `npm ci` followed by the acceptance and regression commands above.
+The confirmed merge made UI-007 eligible and brought the completed count to six.
+
+## UI-007 — Establish package architecture, public API and visual-style conventions
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+Branch `7/rittick-sdk/ui/establish-package-architecture-public-api-and-visual-style-conventions`
+starts at `5d9611b1d328c53f9da4b51bb83a952cc49a2a7a`. GitHub confirmed PR #5 merged,
+its tree matched the verified UI-006 implementation, and local `main` was fast-forwarded.
+The story PR and branch history identify the UI-007 implementation commit.
+
+### Scope and acceptance
+
+- `ARCHITECTURE.md` establishes source layout and dependency direction, explicit named ESM
+  and TypeScript exports, the package boundary, six visual-style identifiers and their
+  resolution order, and rules for CSS isolation, portals, SSR, and accessibility. It records the
+  planned stylesheet, tokens, runtime theming, and recipes as future work.
+- `README.md` links contributors to those conventions and lists the current development entry
+  points. `PROGRESS.md` and this record reconcile the UI-006 merge and track UI-007 verification.
+- Reviewed the conventions against ADR-001, ADR-008, ADR-009, and ADR-010. No ADR amendment or
+  dependency change was required. The source tree, package export map, and lockfile are unchanged.
+
+### Regression and recovery
+
+- `npm ci`, `npm test` (two tests), `npm run test:coverage`, `npm run lint`,
+  `npm run check:workspace`, `npm run typecheck`, `npm run build`, `npm run check:package`,
+  `npm run storybook -- --smoke-test --ci --exact-port`, and `npm run build-storybook` passed
+  on Node 22.13.0 and 24.16.0 with npm 10.9.2. Repository Prettier and Git whitespace checks passed.
+- The package check verified the ESM root entry, its declaration target, React peers, and
+  rejection of private deep imports. The packed artifact matched UI-006's four files and SHA-1
+  `2a34411f026837344197cf8fc33b00afb912fd8b`. A clean temporary consumer verified the public
+  Node ESM import and private-path rejection.
+- The Storybook build still reports its preview chunk-size warning. Coverage has zero executable
+  production branches or lines. CI, browser rendering, accessibility, visual, SSR, and the
+  release matrix were outside this documentation story's scope.
+
+To reproduce verification, check out the feature branch and run the commands above, including
+`npm run format:check` and `git diff --check`. Apply review changes to the same story PR.
+Completion becomes effective after the owner merges the verified PR and the merge is confirmed.
+UI-008 is next after confirmation.
