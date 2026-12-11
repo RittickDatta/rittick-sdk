@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **12**
+- Completed: **13**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **182**
-- Overall completion: **6.15%**
+- Planned: **181**
+- Overall completion: **6.67%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-012 — Implement styling, variant and visual-style resolution utilities**
-- Current active story: **UI-013 — Define responsive, accessibility and reduced-motion foundations**
-- Next eligible after UI-013 completion: **UI-014 — Create component documentation and visual-style showcase template**
+- Last completed story: **UI-013 — Define responsive, accessibility and reduced-motion foundations**
+- Current active story: **UI-014 — Create component documentation and visual-style showcase template**
+- Next eligible after UI-014 completion: **UI-015 — Validate package in a clean React consumer application**
 
 ## Story summary
 
@@ -35,7 +35,8 @@
 | UI-010 | Implement ThemeProvider and theme/visual-style hooks; Claymorphism default | Completed |
 | UI-011 | Configure Tailwind CSS v4 and compiled CSS distribution                    | Completed |
 | UI-012 | Implement styling, variant and visual-style resolution utilities           | Completed |
-| UI-013 | Define responsive, accessibility and reduced-motion foundations            | Verified  |
+| UI-013 | Define responsive, accessibility and reduced-motion foundations            | Completed |
+| UI-014 | Create component documentation and visual-style showcase template          | Verified  |
 
 ---
 
@@ -574,12 +575,25 @@ The owner merged [PR #11](https://github.com/RittickDatta/rittick-sdk/pull/11) i
 
 ## UI-013 — Define responsive, accessibility and reduced-motion foundations
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+The owner merged [PR #12](https://github.com/RittickDatta/rittick-sdk/pull/12) into `main` at
+`be1a3c645a320b01d17c6ad2ba448f512ee949bb`. Its tree matches the verified implementation
+`b95c18ebc2d3f7781d412af92e72d42bf471e0b3`.
 
 - Added opt-in responsive gutters, keyboard focus and forced-colors rules, minimum target
   size, and system or explicit reduced-motion handling.
 - A packed Vite consumer verified those rules in headless Edge, including nested motion preferences
   and isolation from unrelated styles. The package check verifies the compiled rule scopes.
+
+## UI-014 — Create component documentation and visual-style showcase template
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+- Added a reusable component documentation template and a Storybook comparison template.
+  Light and Dark stories demonstrate the same fixture under all six style scopes.
+- Template tests verify both modes and independent style contexts. The Storybook catalog
+  discovers both stories, and the UI tarball remains unchanged.
 - Completion becomes effective after the owner merges the story PR and the merge is confirmed.
 
 ## Implementation boundaries
@@ -609,6 +623,7 @@ The completed foundation provides:
 - Tailwind CSS v4 build and compiled CSS distribution.
 - Internal class, variant, and visual-style recipe utilities.
 - Responsive, keyboard-focus, target-size, and reduced-motion CSS foundations.
+- Component documentation and light/dark visual-style comparison templates.
 
 Not yet implemented:
 
@@ -620,7 +635,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-014 — Create component documentation and visual-style showcase template**, after UI-013 is
-merged and verified.
+**UI-015 — Validate package in a clean React consumer application**, after UI-014 is merged
+and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.
