@@ -1,6 +1,8 @@
 # Rittick SDK workspace
 
-Initial repository and npm workspace scaffold for UI-001. `@rittick/ui` is a placeholder package and is **not** yet built or publishable. `@rittick/auth` will be added in its scheduled story.
+This npm workspace contains the private `@rittick/ui` package. Its ESM build, tests, and
+Storybook catalog are available for development. The public component API and the
+`@rittick/auth` package are planned.
 
 ## Bootstrap
 
@@ -9,6 +11,8 @@ npm ci
 npm run check:workspace
 ```
 
-Node 22 or 24 is required. TypeScript, build/exports, linting, testing and Storybook are scheduled for UI-002 through UI-006. No package is ready to publish.
+Use Node 22.13 or later on the Node 22 line, or Node 24. The workspace declares npm 10.9.2.
+Run `npm test` for UI tests and `npm run storybook` for the local catalog.
 
-See `ARCHITECTURE.md`, `PROGRESS.md`, `DEVELOPMENT_PROGRESS.md`, and `docs/adr/`.
+See the [UI package conventions](ARCHITECTURE.md#ui-package-conventions--ui-007) for source layout,
+public exports, and visual styles. Follow roadmap status in [PROGRESS.md](PROGRESS.md).
