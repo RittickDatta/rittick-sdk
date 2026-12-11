@@ -3,35 +3,36 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **8**
+- Completed: **9**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **186**
-- Overall completion: **4.10%**
+- Planned: **185**
+- Overall completion: **4.62%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-008 — Define foundational brand, semantic and visual-style design tokens**
-- Current active story: **UI-009 — Implement light and dark themes**
-- Next eligible after UI-009 completion: **UI-010 — Implement ThemeProvider and theme/visual-style hooks; Claymorphism default**
+- Last completed story: **UI-009 — Implement light and dark themes**
+- Current active story: **UI-010 — Implement ThemeProvider and theme/visual-style hooks; Claymorphism default**
+- Next eligible after UI-010 completion: **UI-011 — Configure Tailwind CSS v4 and compiled CSS distribution**
 
 ## Story summary
 
-| Story  | Description                                                             | Status    |
-| ------ | ----------------------------------------------------------------------- | --------- |
-| UI-001 | Initialize repository and npm project                                   | Completed |
-| UI-002 | Configure strict TypeScript                                             | Completed |
-| UI-003 | Configure library build and package exports                             | Completed |
-| UI-004 | Configure ESLint and Prettier                                           | Completed |
-| UI-005 | Configure Vitest and React Testing Library                              | Completed |
-| UI-006 | Configure Storybook                                                     | Completed |
-| UI-007 | Establish package architecture, public API and visual-style conventions | Completed |
-| UI-008 | Define foundational brand, semantic and visual-style design tokens      | Completed |
-| UI-009 | Implement light and dark themes                                         | Verified  |
+| Story  | Description                                                                | Status    |
+| ------ | -------------------------------------------------------------------------- | --------- |
+| UI-001 | Initialize repository and npm project                                      | Completed |
+| UI-002 | Configure strict TypeScript                                                | Completed |
+| UI-003 | Configure library build and package exports                                | Completed |
+| UI-004 | Configure ESLint and Prettier                                              | Completed |
+| UI-005 | Configure Vitest and React Testing Library                                 | Completed |
+| UI-006 | Configure Storybook                                                        | Completed |
+| UI-007 | Establish package architecture, public API and visual-style conventions    | Completed |
+| UI-008 | Define foundational brand, semantic and visual-style design tokens         | Completed |
+| UI-009 | Implement light and dark themes                                            | Completed |
+| UI-010 | Implement ThemeProvider and theme/visual-style hooks; Claymorphism default | Verified  |
 
 ---
 
@@ -516,14 +517,27 @@ The owner merged [PR #7](https://github.com/RittickDatta/rittick-sdk/pull/7) int
 
 ## UI-009 — Implement light and dark themes
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+The owner merged [PR #8](https://github.com/RittickDatta/rittick-sdk/pull/8) into `main` at
+`aca5207496de2cb522547f66a71ab5047db616a8`. Its tree matches implementation
+`73500b8a082984b8815d7d81550c0e706d831964`.
 
 - Defined complete light and dark semantic palettes. Light preserves the foundational colors,
   and both modes use the same semantic roles independently of the brand and visual-style layers.
 - Three Node tests cover palette mapping, luminance direction, and token-pair contrast. The build
   emits the palette module and its declarations. The export map keeps the palettes internal.
-- Completion becomes effective once the owner merges the story PR into `main` and the merge is
-  confirmed.
+
+## UI-010 — Implement ThemeProvider and theme/visual-style hooks; Claymorphism default
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+- Exported `ThemeProvider`, `useTheme`, and `useVisualStyle` from the public ESM root. Claymorphism
+  is the default, and nested providers inherit independent token and preference layers.
+- Explicit modes and system mode have deterministic SSR behavior. Tests cover system preference
+  changes, hydration, and listener cleanup. A packed consumer verified the public API in
+  native Node ESM and resolved its types in NodeNext and Bundler modes.
+- Completion becomes effective once the owner merges the story PR and the merge is confirmed.
 
 ## Implementation boundaries
 
@@ -548,6 +562,7 @@ The completed foundation provides:
 - React/Vite Storybook with a tooling story and static build.
 - Foundational brand, semantic, and visual-style token defaults.
 - Internal light and dark semantic palettes.
+- Public ThemeProvider and hooks with visual-style precedence and system mode.
 
 Not yet implemented:
 
@@ -560,7 +575,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-010 — Implement ThemeProvider and theme/visual-style hooks; Claymorphism default**, after
-UI-009 is merged and verified.
+**UI-011 — Configure Tailwind CSS v4 and compiled CSS distribution**, after UI-010 is merged
+and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

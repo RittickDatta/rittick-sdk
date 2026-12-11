@@ -110,7 +110,7 @@ The public root export is:
 
 `@rittick/ui`
 
-The current entry point is intentionally empty.
+The initial entry point was empty. UI-010 adds the first public exports.
 
 Public components and utilities will be introduced
 through their original implementation stories.
@@ -390,7 +390,7 @@ React DOM 19 as peers, and keep UI independent of authentication and server-only
   exports and public examples that rely on deep imports.
 - Consumers will explicitly import the compiled `@rittick/ui/styles.css` entry point after
   UI-011 lands. Package CSS retains side-effect metadata. The current package export map exposes
-  the empty ESM root entry point and its declaration target.
+  the ESM root entry point and its declaration target.
 
 #### Visual styles and themes
 
@@ -423,7 +423,7 @@ and motion. The appearance baseline uses the rounded, raised treatment of the de
 Claymorphism style.
 
 The build emits the internal token module and declarations. The root entry point and export map
-keep those definitions private. UI-010 adds runtime theming, UI-011 adds the stylesheet, and
+keep the token default tables private. UI-010 adds runtime theming, UI-011 adds the stylesheet, and
 UI-015A adds the six style systems and component recipes.
 
 ### Light and dark themes — UI-009
@@ -434,15 +434,35 @@ corresponding foreground, background, surface, border, focus, muted, and status 
 and visual-style tokens remain independent of this lookup.
 
 The module runs in Node without a DOM and keeps theme selection and persistence outside the
-palette definitions. The public export map still exposes the package root. Runtime theme
-selection, system-preference handling, and scoped CSS are deferred to the relevant theming
-and stylesheet stories.
+palette definitions. The public export map exposes the package root. UI-010 resolves modes in
+React, and the stylesheet story adds scoped CSS.
 
 Node tests check both palettes for at least 4.5:1 contrast for text roles and 3:1 for the border
 and focus colors against both the background and the surface. These checks establish the
 contrast of the token pairs. Rendered component accessibility remains a separate gate.
 [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) ·
 [WCAG non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+
+### Theme provider and hooks — UI-010
+
+`@rittick/ui` exports `ThemeProvider`, `useTheme`, and `useVisualStyle` from the root entry point.
+It also exports the provider, mode, visual-style, theme, and token types used by these APIs.
+The provider is controlled through its props and supplies React context without adding a DOM node.
+
+- `useTheme()` returns the requested mode, resolved mode, active visual style, brand and
+  semantic tokens, and optional reduced-motion preference. Outside a provider the defaults
+  are light mode and Claymorphism. `useVisualStyle(override)` applies a component's explicit
+  override to the hook result within that component.
+- A nested provider inherits omitted props. Brand and semantic overrides merge by token.
+  Changing color mode selects the new base palette and reapplies only the inherited and local
+  semantic overrides. Changing the visual style leaves those tokens and preferences intact.
+- `colorMode="system"` uses a light snapshot on the server and during hydration. After
+  hydration it reads and subscribes to `prefers-color-scheme` via `matchMedia`. Without
+  `matchMedia`, system mode stays light. Explicit modes render deterministically and do not
+  subscribe. The provider leaves preference persistence to the application.
+
+The provider establishes the React theme contract. UI-011 supplies compiled styling, UI-013
+covers accessibility foundations, and UI-015B covers portal integration.
 
 ## Toolchain baseline
 
@@ -510,8 +530,6 @@ the approved toolchain.
   - Glassmorphism.
   - Cyberpunk.
   - Neubrutalism.
-- System mode and runtime theme selection.
-- ThemeProvider and visual-style inheritance.
 - Tailwind CSS v4 build integration.
 - Compiled stylesheet at `@rittick/ui/styles.css`.
 - Component documentation.
