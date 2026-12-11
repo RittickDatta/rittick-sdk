@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **7**
+- Completed: **8**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **187**
-- Overall completion: **3.59%**
+- Planned: **186**
+- Overall completion: **4.10%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-007`
-- Current active story: `UI-008` (verified, awaiting merge)
-- Next eligible after UI-008 completion: `UI-009`
-- Latest verified merge: `72d383912f88fc1180c1a02c9d721b5e144054ff`
+- Last completed story: `UI-008`
+- Current active story: `UI-009` (verified, awaiting merge)
+- Next eligible after UI-009 completion: `UI-010`
+- Latest verified merge: `1db65d69dddb01bdd6672dfe961ba03d1f705f74`
 
 ---
 
@@ -1277,7 +1277,12 @@ The confirmed merge made UI-008 eligible and brought the completed count to seve
 
 ## UI-008 — Define foundational brand, semantic and visual-style design tokens
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+[PR #7](https://github.com/RittickDatta/rittick-sdk/pull/7) merged implementation
+`5ab20bc7d28b3c78ab7e7129e9a6877ffa40661a` into `main` at
+`1db65d69dddb01bdd6672dfe961ba03d1f705f74`. The merged tree matched the verified implementation
+and local `main` was fast-forwarded before UI-009 began.
 
 Branch `8/rittick-sdk/ui/define-foundational-design-tokens` starts at
 `72d383912f88fc1180c1a02c9d721b5e144054ff`. GitHub confirmed that PR #6 merged and its tree
@@ -1311,7 +1316,45 @@ fast-forward-only update. The story PR and branch history identify the UI-008 im
   Browser rendering, accessibility, visual regression, SSR, CI, and full release testing were
   outside this story's scope.
 
-Reproduce validation on the story branch using the commands above, `npm run format:check`, and
-`git diff --check`. Apply review corrections to the same branch and PR. Completion becomes
-effective after the owner merges the story PR and the merge is confirmed. UI-009 is next after
-that confirmation.
+To reproduce verification, check out the merged revision and run the commands above.
+The confirmed merge made UI-009 eligible and brought the completed count to eight.
+
+## UI-009 — Implement light and dark themes
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+Branch `9/rittick-sdk/ui/implement-light-and-dark-themes` starts at
+`1db65d69dddb01bdd6672dfe961ba03d1f705f74`. GitHub verified the UI-008 merge and its tree matched
+the verified PR. Local `main` was synchronized with a fast-forward-only update. The UI-009
+story PR and branch history identify the implementation commit.
+
+### Scope and acceptance
+
+- `packages/ui/src/theme/color-modes.ts` defines internal light and dark semantic palettes.
+  Light preserves UI-008's defaults, and dark supplies all the same roles. The palette data
+  is mode-specific and independent of brand and visual-style tokens.
+- `packages/ui/test/color-modes.test.ts` verifies palette mapping and luminance direction
+  in Node. Tests check WCAG contrast thresholds for the chosen text, focus, and border roles
+  against both background and surface in each mode.
+- `scripts/check-ui-package.mjs` verifies the emitted color-mode module and declarations
+  and confirms deep imports are rejected. The package manifest, public export map, and
+  dependencies are unchanged. ADR-008 governs the theme boundaries and ADR-010 guides checks.
+
+### Regression and recovery
+
+- With npm 10.9.2 on Node 22.13.0 and 24.16.0, `npm ci`, `npm test` (eight tests),
+  `npm run test:coverage`, `npm run lint`, `npm run check:workspace`, `npm run typecheck`,
+  `npm run build`, `npm run check:package`, `npm run storybook -- --smoke-test --ci --exact-port`,
+  and `npm run build-storybook` passed. Coverage measured 4/4 executable lines and zero branches.
+  Repository formatting and Git whitespace checks passed.
+- Packing and inspecting the tarball verified ten files and SHA-1
+  `c86766029745655c05a77f7d47706d8235044690`. A clean consumer imported the public ESM root and
+  confirmed that the private palette import fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`.
+- The Storybook preview still reports a chunk-size warning. Contrast tests cover selected
+  token pairs. Runtime selection, browser-rendered accessibility, SSR hydration, visual
+  regression, CI, and full release testing are outside this story's scope.
+
+Reproduce verification with the commands above, `npm run format:check`, and
+`git diff --check` on the story branch. Apply review corrections to its existing PR.
+Completion becomes effective after the owner merges the verified PR and the merge is
+confirmed. UI-010 is next after confirmation.
