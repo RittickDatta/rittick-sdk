@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **13**
+- Completed: **14**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **181**
-- Overall completion: **6.67%**
+- Planned: **180**
+- Overall completion: **7.18%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-013`
-- Current active story: `UI-014` (verified, awaiting merge)
-- Next eligible after UI-014 completion: `UI-015`
-- Latest verified merge: `be1a3c645a320b01d17c6ad2ba448f512ee949bb`
+- Last completed story: `UI-014`
+- Current active story: `UI-015` (verified, awaiting merge)
+- Next eligible after UI-015 completion: `UI-015A`
+- Latest verified merge: `ac2c3e727bc63aa0af13c5bf9927f0c1d9df5caa`
 
 ---
 
@@ -1563,7 +1563,12 @@ The confirmed merge made UI-014 eligible and brought the completed count to thir
 
 ## UI-014 — Create component documentation and visual-style showcase template
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+[PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) merged implementation
+`08b0f4e0296547a68aa1cbdf524491fa04026cc7` into `main` at
+`ac2c3e727bc63aa0af13c5bf9927f0c1d9df5caa`. The merged tree matched the verified implementation,
+and local `main` was fast-forwarded before UI-015.
 
 Branch `14/rittick-sdk/ui/create-component-docs-and-visual-style-showcase-template` starts at
 `be1a3c645a320b01d17c6ad2ba448f512ee949bb`. GitHub confirmed PR #12 merged into `main`,
@@ -1601,4 +1606,51 @@ verification, run `npm ci`, `npm test`, `npm run test:coverage`, `npm run lint`,
 `npm run format:check`, `npm run typecheck`, `npm run check:workspace`, `npm run build`,
 `npm run check:package`, `npm run storybook -- --smoke-test --ci --exact-port`,
 `npm run build-storybook`, and `git diff --check`. Apply review corrections to the existing PR.
-Completion becomes effective after owner merge and confirmation. UI-015 is next after confirmation.
+The confirmed merge made UI-015 eligible and brought the completed count to fourteen.
+
+## UI-015 — Validate package in a clean React consumer application
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+Branch `15/rittick-sdk/ui/validate-in-clean-react-consumer` starts at
+`ac2c3e727bc63aa0af13c5bf9927f0c1d9df5caa`. GitHub confirmed the PR #13 merge and its tree
+matched the verified UI-014 implementation. Local `main` was fast-forwarded. The story PR
+and branch history identify the UI-015 implementation commit.
+
+### Implementation and acceptance
+
+- Root `npm run check:consumer` calls `scripts/check-ui-react-consumer.mjs` to pack the
+  library, report its SHA-256, and install the exact archive in a fresh React app outside
+  the workspace.
+- The fixture under `scripts/fixtures/ui-react-consumer/` pins React and React DOM 19.3.1,
+  React types 19.3.3 and React DOM types 19.3.0, TypeScript 5.9.3, Vite 8.4.2, and Playwright
+  Core 1.66.0. These dependencies are isolated to the fixture. The UI package and root
+  lockfile are unchanged.
+- Strict TypeScript passes in Bundler and NodeNext modes with side-effect imports checked.
+  The standalone installation resolves a shared React and React DOM with the UI package,
+  resolves the public CSS path, rejects a private deep import, and contains no Tailwind.
+- Headless Edge runs the Vite production build. It verifies light and dark palette colors,
+  nested visual style inheritance, keyboard focus and Enter activation, reflow at 320 CSS
+  pixels, unchanged unrelated styles, and absence of browser page errors.
+- The architecture, README, and progress records document how to run the fixture and
+  reconcile UI-014. The check follows ADR-001 and ADR-009 packed-consumer boundaries and
+  the ADR-010 verification requirements.
+
+### Regression and recovery
+
+- On Node 22.13.0 and 24.16.0 with npm 10.9.2, `npm ci`, `npm test` (23 tests),
+  `npm run test:coverage`, lint, workspace validation, typecheck, build, package check,
+  packed React consumer, Storybook startup smoke, and static build passed. Formatting and
+  Git whitespace checks passed.
+- The packed archive matched UI-014 byte for byte. SHA-256
+  `87f92e30abe923ede366588c61f19070259cf90023853abed5b95f09ed89056f`.
+- Browser verification used Edge 158.0.4370.61. Standalone Playwright Chromium installation,
+  other browser engines, production component coverage, SSR consumers, and the complete
+  release matrix were outside this run. Storybook retains its preview chunk-size warning.
+
+Run `npm ci` and `npm run check:consumer` with a Playwright Chromium binary available,
+use `npm run check:consumer -- --install-browser` to install Chromium, or set
+`RITTICK_BROWSER_CHANNEL=msedge` to run installed Edge. On failure, use the reported
+temporary app and archive paths to reproduce typecheck, build, or browser verification.
+Apply corrections to the existing story PR. Completion becomes effective after owner merge
+and confirmation. UI-015A is next after confirmation.
