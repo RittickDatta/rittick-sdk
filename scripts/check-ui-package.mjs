@@ -49,6 +49,9 @@ assert.deepEqual(themeFiles, [
   "color-modes.d.ts",
   "color-modes.js",
   "color-modes.js.map",
+  "theme-provider.d.ts",
+  "theme-provider.js",
+  "theme-provider.js.map",
   "tokens.d.ts",
   "tokens.js",
   "tokens.js.map",
@@ -65,7 +68,7 @@ assert.ok(sourceMap.sources.includes("../src/index.ts"));
 
 const publicModule = await import("@rittick/ui");
 
-assert.deepEqual(Object.keys(publicModule), [], "Unexpected public API in the UI-003 bootstrap");
+assert.deepEqual(Object.keys(publicModule).sort(), ["ThemeProvider", "useTheme", "useVisualStyle"]);
 
 await assert.rejects(import("@rittick/ui/dist/index.js"), {
   code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
@@ -74,6 +77,9 @@ await assert.rejects(import("@rittick/ui/dist/theme/tokens.js"), {
   code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
 });
 await assert.rejects(import("@rittick/ui/dist/theme/color-modes.js"), {
+  code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+});
+await assert.rejects(import("@rittick/ui/dist/theme/theme-provider.js"), {
   code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
 });
 

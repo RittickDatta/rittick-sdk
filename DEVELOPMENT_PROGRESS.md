@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **8**
+- Completed: **9**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **186**
-- Overall completion: **4.10%**
+- Planned: **185**
+- Overall completion: **4.62%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-008`
-- Current active story: `UI-009` (verified, awaiting merge)
-- Next eligible after UI-009 completion: `UI-010`
-- Latest verified merge: `1db65d69dddb01bdd6672dfe961ba03d1f705f74`
+- Last completed story: `UI-009`
+- Current active story: `UI-010` (verified, awaiting merge)
+- Next eligible after UI-010 completion: `UI-011`
+- Latest verified merge: `aca5207496de2cb522547f66a71ab5047db616a8`
 
 ---
 
@@ -1321,7 +1321,12 @@ The confirmed merge made UI-009 eligible and brought the completed count to eigh
 
 ## UI-009 — Implement light and dark themes
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+[PR #8](https://github.com/RittickDatta/rittick-sdk/pull/8) merged implementation
+`73500b8a082984b8815d7d81550c0e706d831964` into `main` at
+`aca5207496de2cb522547f66a71ab5047db616a8`. The merged tree matched the verified implementation,
+and local `main` was fast-forwarded before UI-010.
 
 Branch `9/rittick-sdk/ui/implement-light-and-dark-themes` starts at
 `1db65d69dddb01bdd6672dfe961ba03d1f705f74`. GitHub verified the UI-008 merge and its tree matched
@@ -1354,7 +1359,52 @@ story PR and branch history identify the implementation commit.
   token pairs. Runtime selection, browser-rendered accessibility, SSR hydration, visual
   regression, CI, and full release testing are outside this story's scope.
 
-Reproduce verification with the commands above, `npm run format:check`, and
-`git diff --check` on the story branch. Apply review corrections to its existing PR.
-Completion becomes effective after the owner merges the verified PR and the merge is
-confirmed. UI-010 is next after confirmation.
+Reproduce verification at the merged revision with the commands above. The confirmed merge
+made UI-010 eligible and brought the completed count to nine.
+
+## UI-010 — Implement ThemeProvider and theme/visual-style hooks; Claymorphism default
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+Branch `10/rittick-sdk/ui/implement-theme-provider-and-hooks` starts at
+`aca5207496de2cb522547f66a71ab5047db616a8`. GitHub verified the UI-009 merge through PR #8,
+the merged tree matched the verified implementation, and local `main` was fast-forwarded.
+The UI-010 story PR and branch history identify the implementation commit.
+
+### Implementation and acceptance
+
+- `packages/ui/src/theme/theme-provider.tsx` implements the context, nested overrides, the
+  Claymorphism default, and explicit or system color mode. System mode reads `matchMedia`
+  after the server-compatible light snapshot and removes the listener on unmount.
+- `packages/ui/src/index.ts` exposes the provider, hooks, and theme types. The package check
+  validates public export names, the emitted files, and protection of private deep paths.
+  The package manifest, React peer contract, and dependencies are unchanged.
+- `packages/ui/test/theme-provider.test.tsx` covers default and nested themes, component
+  style precedence, preference updates, hydration, light fallback, and listener cleanup.
+  `packages/ui/test/theme-provider-ssr.test.tsx` checks server output without browser globals.
+- `ARCHITECTURE.md`, `README.md`, and both progress records describe the API and reconcile
+  UI-009. ADR-008 guides the implementation and ADR-010 guides the checks.
+
+### Regression and recovery
+
+- On Node 22.13.0 and 24.16.0 with npm 10.9.2, clean installation, all 15 tests, coverage,
+  lint, workspace validation, typecheck, build, package validation, Storybook startup smoke,
+  and static Storybook build passed. Coverage measured 24/24 lines and 16/16 branches.
+  Prettier and Git whitespace checks passed.
+- `npm pack` and the tar listing verified 13 files and SHA-1
+  `761068ebcdea6b88a7b11263ab3c72c29c20d3a9`. A clean consumer rendered the provider through
+  the native Node ESM root and confirmed private-path rejection. Strict declaration checks
+  passed with the SDK's ES2022 target under NodeNext and Bundler resolution. The initial
+  check without an explicit target hit a missing `Iterable` in React's types.
+- The initial lint run flagged the React 19 context-reading convention. The provider and
+  hook now use React's `use` API, and lint passed on both Node lines.
+- Scoped CSS, the full appearance recipes, and portal styling belong to later stories.
+  Hydration was checked in jsdom. Full browser, accessibility, visual, CI, and release
+  suites remain future gates. Storybook still reports its preview chunk-size warning.
+
+To reproduce verification on the feature branch, run `npm ci`, `npm test`,
+`npm run test:coverage`, `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+`npm run typecheck`, `npm run build`, `npm run check:package`,
+`npm run storybook -- --smoke-test --ci --exact-port`, and `npm run build-storybook`.
+Apply review corrections inside the same PR. Completion becomes effective after owner merge
+and confirmation. UI-011 is next after confirmation.
