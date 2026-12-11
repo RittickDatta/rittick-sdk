@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **11**
+- Completed: **12**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **183**
-- Overall completion: **5.64%**
+- Planned: **182**
+- Overall completion: **6.15%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-011`
-- Current active story: `UI-012` (verified, awaiting merge)
-- Next eligible after UI-012 completion: `UI-013`
-- Latest verified merge: `540fb9d78c33a4c6f529605048f4e18b58ba6bcd`
+- Last completed story: `UI-012`
+- Current active story: `UI-013` (verified, awaiting merge)
+- Next eligible after UI-013 completion: `UI-014`
+- Latest verified merge: `a21bc035f4c76b83eca21ed93ee60e70636a841e`
 
 ---
 
@@ -1467,7 +1467,12 @@ The confirmed merge made UI-012 eligible and brought the completed count to elev
 
 ## UI-012 — Implement styling, variant and visual-style resolution utilities
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+[PR #11](https://github.com/RittickDatta/rittick-sdk/pull/11) merged implementation
+`f4c09dc0b66953b2f20195c2b22c6218518d6992` into `main` at
+`a21bc035f4c76b83eca21ed93ee60e70636a841e`. The merged tree matched the verified implementation,
+and local `main` was fast-forwarded before UI-013.
 
 Branch `12/rittick-sdk/ui/implement-styling-variant-and-visual-style-utilities` starts at
 `540fb9d78c33a4c6f529605048f4e18b58ba6bcd`. PR #10 was verified merged, the tree matched the
@@ -1506,4 +1511,47 @@ To reproduce, run `npm ci`, `npm test`, `npm run test:coverage`, `npm run lint`,
 `npm run format:check`, `npm run check:workspace`, `npm run typecheck`, `npm run build`,
 `npm run check:package`, `npm run storybook -- --smoke-test --ci --exact-port`,
 `npm run build-storybook`, and `git diff --check`. Apply review corrections to this story PR.
-Completion becomes effective after owner merge and confirmation. UI-013 is next after confirmation.
+The confirmed merge made UI-013 eligible and brought the completed count to twelve.
+
+## UI-013 — Define responsive, accessibility and reduced-motion foundations
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+Branch `13/rittick-sdk/ui/define-responsive-accessibility-and-reduced-motion-foundations`
+starts at `a21bc035f4c76b83eca21ed93ee60e70636a841e`. GitHub confirmed PR #11 merged into
+`main`, its tree matched the verified UI-012 implementation, and local `main` was
+fast-forwarded. The story PR and branch history identify the implementation commit.
+
+### Implementation and acceptance
+
+- `packages/ui/src/styles.css` defines mobile-first breakpoints and responsive container
+  gutters, keyboard-visible focus and forced-colors fallback, a 24px minimum target box,
+  and opt-in motion with OS preference handling and nested explicit preferences.
+- `scripts/check-ui-package.mjs` checks that compiled CSS includes the intended scoped
+  selectors and media rules while preserving the package export boundary. The package
+  manifest, ESM API, and dependencies are unchanged.
+- `ARCHITECTURE.md`, `PROGRESS.md`, and this record document the foundations and reconcile
+  UI-012. ADR-008 guides the behavior and ADR-010 governs verification.
+
+### Regression and recovery
+
+- Clean install, 21 tests, coverage, lint, workspace validation, strict typecheck, library build,
+  CSS compilation, package checks, and Storybook startup and static build passed on Node
+  22.13.0 and 24.16.0 with npm 10.9.2. Formatting and Git whitespace checks passed.
+- `npm pack` produced a 21-file archive with SHA-1 `ef7df51dbdb9ebc309d7830970809cf02cef6ef5`.
+  A clean Vite consumer imported the packed CSS without Tailwind. Playwright Core 1.66.0 in
+  the temporary consumer drove headless Edge 158.0.4370.61. Tests checked gutters and reflow at
+  320, 639, 640, 1023, and 1024 CSS pixels, keyboard focus, a forced-colors outline, minimum
+  target size, OS reduced motion, nested preference overrides, and unchanged unrelated styles.
+- Storybook retains its preview chunk-size warning. These checks cover foundation behavior in
+  one browser. Component-level WCAG conformance, other browser engines, the visual matrix, CI,
+  and full release checks remain future gates.
+
+Reproduce repository checks with `npm ci`, `npm test`, `npm run test:coverage`, `npm run lint`,
+`npm run format:check`, `npm run check:workspace`, `npm run typecheck`, `npm run build`,
+`npm run check:package`, `npm run storybook -- --smoke-test --ci --exact-port`,
+`npm run build-storybook`, and `git diff --check`. For browser verification, package with
+`npm pack --workspace=@rittick/ui`, import `@rittick/ui/styles.css` in a clean Vite consumer,
+and compare computed styles on opt-in elements and unrelated controls while varying viewport,
+keyboard focus, and media preferences. Apply corrections to the existing story PR.
+Completion becomes effective after owner merge and confirmation. UI-014 is next after confirmation.

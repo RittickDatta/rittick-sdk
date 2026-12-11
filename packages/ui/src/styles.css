@@ -1,5 +1,13 @@
 @import "tailwindcss/utilities.css" source(none);
 
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}
+
 @theme inline {
   --color-background: var(--rittick-background, Canvas);
   --color-foreground: var(--rittick-foreground, CanvasText);
@@ -9,5 +17,63 @@
 @layer rittick-base {
   [data-rittick-theme] {
     @apply bg-background text-foreground font-body;
+  }
+
+  [data-rittick-container] {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding-inline: 1rem;
+
+    @variant sm {
+      padding-inline: 1.5rem;
+    }
+
+    @variant lg {
+      padding-inline: 2rem;
+    }
+  }
+
+  [data-rittick-focus]:focus-visible {
+    outline: 2px solid var(--rittick-focus, Highlight);
+    outline-offset: 2px;
+
+    @media (forced-colors: active) {
+      outline-color: Highlight;
+    }
+  }
+
+  [data-rittick-target] {
+    min-inline-size: 24px;
+    min-block-size: 24px;
+  }
+
+  [data-rittick-motion-preference="reduce"] {
+    --rittick-motion-scale: 0;
+  }
+
+  [data-rittick-motion-preference="full"] {
+    --rittick-motion-scale: 1;
+  }
+
+  [data-rittick-motion] {
+    --rittick-system-motion-scale: 1;
+    --rittick-effective-motion-scale: var(
+      --rittick-motion-scale,
+      var(--rittick-system-motion-scale)
+    );
+    animation-duration: calc(
+      var(--rittick-motion-duration, 150ms) * var(--rittick-effective-motion-scale)
+    );
+    transition-duration: calc(
+      var(--rittick-motion-duration, 150ms) * var(--rittick-effective-motion-scale)
+    );
+    animation-delay: calc(var(--rittick-motion-delay, 0ms) * var(--rittick-effective-motion-scale));
+    transition-delay: calc(
+      var(--rittick-motion-delay, 0ms) * var(--rittick-effective-motion-scale)
+    );
+
+    @media (prefers-reduced-motion: reduce) {
+      --rittick-system-motion-scale: 0;
+    }
   }
 }
