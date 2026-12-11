@@ -388,9 +388,9 @@ React DOM 19 as peers, and keep UI independent of authentication and server-only
 - Treat the package export map and matching type declarations as the consumer contract. Internal
   modules, recipe names, utility classes, and implementation DOM stay private. Avoid wildcard
   exports and public examples that rely on deep imports.
-- Consumers will explicitly import the compiled `@rittick/ui/styles.css` entry point after
-  UI-011 lands. Package CSS retains side-effect metadata. The current package export map exposes
-  the ESM root entry point and its declaration target.
+- Consumers explicitly import `@rittick/ui/styles.css`. The package export map exposes the
+  ESM root and the compiled stylesheet, each with a matching declaration target. CSS retains
+  side-effect metadata for bundlers.
 
 #### Visual styles and themes
 
@@ -424,7 +424,7 @@ Claymorphism style.
 
 The build emits the internal token module and declarations. The root entry point and export map
 keep the token default tables private. UI-010 adds runtime theming, UI-011 adds the stylesheet, and
-UI-015A adds the six style systems and component recipes.
+UI-015A will add the six style systems and component recipes.
 
 ### Light and dark themes — UI-009
 
@@ -461,8 +461,25 @@ The provider is controlled through its props and supplies React context without 
   `matchMedia`, system mode stays light. Explicit modes render deterministically and do not
   subscribe. The provider leaves preference persistence to the application.
 
-The provider establishes the React theme contract. UI-011 supplies compiled styling, UI-013
-covers accessibility foundations, and UI-015B covers portal integration.
+The provider establishes the React theme contract. UI-013 covers accessibility foundations, and
+UI-015B covers portal integration.
+
+### Tailwind CSS and stylesheet distribution — UI-011
+
+The build compiles `packages/ui/src/styles.css` into `dist/styles.css` with the pinned Tailwind
+CSS v4 CLI. `npm run build` and the package's `prepack` build both emit the stylesheet and its
+side-effect import declaration. Consumers can import `@rittick/ui/styles.css` directly through
+their bundler with no Tailwind installation or configuration.
+
+The stylesheet imports Tailwind's utility definitions with automatic source detection disabled.
+It uses `@apply` to compile a base rule for the opt-in `[data-rittick-theme]` scope. That rule reads
+`--rittick-background`, `--rittick-foreground`, and `--rittick-font-family` with CSS system color
+and system font fallbacks. The build omits Preflight, global utility selectors, and global theme
+variables. Consumers control where to put a scope and how to supply overrides.
+
+The React provider supplies context without a DOM wrapper. The CSS scope is an explicit marker
+on a DOM element. Later component and portal stories will use the stylesheet to apply their
+recipes and theme scopes.
 
 ## Toolchain baseline
 
@@ -530,8 +547,6 @@ the approved toolchain.
   - Glassmorphism.
   - Cyberpunk.
   - Neubrutalism.
-- Tailwind CSS v4 build integration.
-- Compiled stylesheet at `@rittick/ui/styles.css`.
 - Component documentation.
 - Full React and SSR consumer applications.
 

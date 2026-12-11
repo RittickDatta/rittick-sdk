@@ -1,0 +1,13 @@
+@import "tailwindcss/utilities.css" source(none);
+
+@theme inline {
+  --color-background: var(--rittick-background, Canvas);
+  --color-foreground: var(--rittick-foreground, CanvasText);
+  --font-body: var(--rittick-font-family, system-ui, sans-serif);
+}
+
+@layer rittick-base {
+  [data-rittick-theme] {
+    @apply bg-background text-foreground font-body;
+  }
+}

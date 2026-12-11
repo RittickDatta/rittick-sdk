@@ -16,6 +16,10 @@ assert.deepEqual(manifest.exports, {
     types: "./dist/index.d.ts",
     import: "./dist/index.js",
   },
+  "./styles.css": {
+    types: "./dist/styles.css.d.ts",
+    default: "./dist/styles.css",
+  },
 });
 
 assert.equal(manifest.main, manifest.exports["."].import);
@@ -28,14 +32,21 @@ assert.deepEqual(manifest.sideEffects, ["**/*.css"]);
 assert.equal(manifest.peerDependencies.react, "^19.0.0");
 assert.equal(manifest.peerDependencies["react-dom"], "^19.0.0");
 
-for (const dependency of ["react", "react-dom"]) {
+for (const dependency of ["react", "react-dom", "tailwindcss", "@tailwindcss/cli"]) {
   assert.ok(
     !Object.hasOwn(manifest.dependencies ?? {}, dependency),
-    `${dependency} must not be a regular runtime dependency`,
+    `${dependency} is not a runtime dependency`,
   );
 }
 
-const expectedFiles = ["index.d.ts", "index.js", "index.js.map", "theme"].sort();
+const expectedFiles = [
+  "index.d.ts",
+  "index.js",
+  "index.js.map",
+  "styles.css",
+  "styles.css.d.ts",
+  "theme",
+];
 
 const distDirectory = new URL("dist/", packageRoot);
 
@@ -57,9 +68,23 @@ assert.deepEqual(themeFiles, [
   "tokens.js.map",
 ]);
 
-for (const target of [manifest.exports["."].types, manifest.exports["."].import]) {
+for (const target of Object.values(manifest.exports).flatMap(Object.values)) {
   assert.ok(existsSync(new URL(target, packageRoot)), `Missing package export: ${target}`);
 }
+
+const cssUrl = new URL(manifest.exports["./styles.css"].default, packageRoot);
+assert.equal(import.meta.resolve("@rittick/ui/styles.css"), cssUrl.href);
+
+const stylesheet = readFileSync(cssUrl, "utf8")
+  .replace(/\/\*[\s\S]*?\*\//gu, "")
+  .trim();
+const scope = stylesheet.match(
+  /^@layer\s+rittick-base\s*\{\s*\[data-rittick-theme\]\s*\{([^{}]+)\}\s*\}$/u,
+);
+assert.ok(scope, "Compiled CSS must contain only the scoped base rule");
+assert.match(scope[1], /background-color:\s*var\(--rittick-background,/u);
+assert.match(scope[1], /font-family:\s*var\(--rittick-font-family,/u);
+assert.match(scope[1], /(?:^|;)\s*color:\s*var\(--rittick-foreground,/u);
 
 const sourceMap = JSON.parse(readFileSync(new URL("dist/index.js.map", packageRoot), "utf8"));
 
@@ -80,6 +105,9 @@ await assert.rejects(import("@rittick/ui/dist/theme/color-modes.js"), {
   code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
 });
 await assert.rejects(import("@rittick/ui/dist/theme/theme-provider.js"), {
+  code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+});
+await assert.rejects(import("@rittick/ui/dist/styles.css"), {
   code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
 });
 

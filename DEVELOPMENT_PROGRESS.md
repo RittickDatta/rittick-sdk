@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **9**
+- Completed: **10**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **185**
-- Overall completion: **4.62%**
+- Planned: **184**
+- Overall completion: **5.13%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-009`
-- Current active story: `UI-010` (verified, awaiting merge)
-- Next eligible after UI-010 completion: `UI-011`
-- Latest verified merge: `aca5207496de2cb522547f66a71ab5047db616a8`
+- Last completed story: `UI-010`
+- Current active story: `UI-011` (verified, awaiting merge)
+- Next eligible after UI-011 completion: `UI-012`
+- Latest verified merge: `6e911c81750efbdfdf3315ab8ffbfa77685cd068`
 
 ---
 
@@ -1364,7 +1364,12 @@ made UI-010 eligible and brought the completed count to nine.
 
 ## UI-010 — Implement ThemeProvider and theme/visual-style hooks; Claymorphism default
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+[PR #9](https://github.com/RittickDatta/rittick-sdk/pull/9) merged implementation
+`ecb59c60e21515eff11825412159f126afdc74cc` into `main` at
+`6e911c81750efbdfdf3315ab8ffbfa77685cd068`. The merged tree matched the verified implementation,
+and local `main` was fast-forwarded before UI-011.
 
 Branch `10/rittick-sdk/ui/implement-theme-provider-and-hooks` starts at
 `aca5207496de2cb522547f66a71ab5047db616a8`. GitHub verified the UI-009 merge through PR #8,
@@ -1406,5 +1411,51 @@ To reproduce verification on the feature branch, run `npm ci`, `npm test`,
 `npm run test:coverage`, `npm run lint`, `npm run format:check`, `npm run check:workspace`,
 `npm run typecheck`, `npm run build`, `npm run check:package`,
 `npm run storybook -- --smoke-test --ci --exact-port`, and `npm run build-storybook`.
-Apply review corrections inside the same PR. Completion becomes effective after owner merge
-and confirmation. UI-011 is next after confirmation.
+The confirmed merge made UI-011 eligible and brought the completed count to ten.
+
+## UI-011 — Configure Tailwind CSS v4 and compiled CSS distribution
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+Branch `11/rittick-sdk/ui/configure-tailwind-css-and-compiled-distribution` starts at
+`6e911c81750efbdfdf3315ab8ffbfa77685cd068`. GitHub confirmed PR #9 merged,
+the merged tree matched the verified UI-010 implementation, and local `main` was fast-forwarded.
+The PR and branch history identify the UI-011 implementation commit.
+
+### Implementation and acceptance
+
+- Root `package.json` and `package-lock.json` pin `tailwindcss` and `@tailwindcss/cli` at 4.3.5 as
+  development dependencies. The UI package build and prepack compile the stylesheet and include
+  the side-effect declaration from `packages/ui/src/styles.css.d.ts`.
+- `packages/ui/src/styles.css` uses Tailwind's utility definitions with source detection
+  disabled to emit a scoped base rule under `[data-rittick-theme]`. Preflight and global
+  utility selectors are omitted. The manifest exports `@rittick/ui/styles.css` and preserves
+  CSS side-effect metadata.
+- `scripts/check-ui-package.mjs` checks resolution, the declaration target, the scoped compiled
+  artifact, and private-path rejection. The React entry point remains ESM. No Tailwind runtime
+  dependency is installed in package consumers.
+- Architecture, README, and progress records document the CSS contract and UI-010 merge.
+  ADR-001, ADR-008, and ADR-009 govern CSS distribution and isolation. ADR-010 governs validation.
+
+### Verification and recovery
+
+- Clean install, 15 tests, coverage, lint, workspace validation, strict typecheck, library and
+  CSS build, package checks, Storybook smoke startup, and static Storybook builds passed on
+  Node 22.13.0 and 24.16.0 with npm 10.9.2. Formatting and Git whitespace checks passed.
+- A clean consumer installed the tarball without Tailwind, resolved the public ESM root and CSS
+  entry, passed a strict TypeScript side-effect import check, and built with Vite. In headless
+  Edge, scoped colors and typography applied, while the unrelated heading and body retained
+  their native margins, box sizing, and background.
+- `npm pack --workspace=@rittick/ui` rebuilt the browser-tested artifact byte for byte.
+  The 15-file archive contains a 262-byte compiled stylesheet and its declaration. The archive
+  SHA-1 is `d7fac6dd60838977ef55c9fc621b7f98bbba96b5`.
+- The Storybook preview retains its chunk-size warning. Verification covered a representative
+  packed Vite and Edge consumer. Broader browser, visual, accessibility, CI, and release
+  matrices remain future gates.
+
+Reproduce validation with `npm ci`, `npm test`, `npm run test:coverage`, `npm run lint`,
+`npm run format:check`, `npm run check:workspace`, `npm run typecheck`, `npm run build`,
+`npm run check:package`, `npm run storybook -- --smoke-test --ci --exact-port`,
+`npm run build-storybook`, and `git diff --check`. Use `npm pack --workspace=@rittick/ui` to
+rebuild and inspect the distributable. Apply review corrections to the existing PR.
+Completion becomes effective after owner merge and confirmation. UI-012 is next after confirmation.
