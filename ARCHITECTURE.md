@@ -345,6 +345,18 @@ No architectural decision text was changed.
 
 No accepted ADR amendment was required.
 
+### Storybook — UI-006
+
+Storybook runs React stories in isolation using the workspace's Vite version. The configuration is
+in `packages/ui/.storybook/main.ts` and discovers `*.stories.tsx` under `packages/ui/src`.
+The initial story is a tooling fixture. Automatic prop metadata extraction is disabled until
+there are component APIs to document.
+
+Run `npm run storybook` from the workspace root to open the catalog on `127.0.0.1:6006`.
+Run `npm run build-storybook` to generate the static catalog in the ignored `.storybook-out`
+directory. The root typecheck validates stories and configuration in a separate strict TypeScript
+project. The UI library build excludes stories.
+
 ## Toolchain baseline
 
 ### UI test tooling
@@ -396,7 +408,6 @@ the approved toolchain.
 
 ### Development tooling
 
-- Storybook.
 - Automated accessibility testing.
 - Browser and visual regression testing.
 - Type-aware ESLint rules where appropriate.

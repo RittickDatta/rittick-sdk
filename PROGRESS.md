@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **4**
+- Completed: **5**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **190**
-- Overall completion: **2.05%**
+- Planned: **189**
+- Overall completion: **2.56%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-004 — Configure ESLint and Prettier**
-- Current active story: **UI-005 — Configure Vitest and React Testing Library**
-- Next eligible after UI-005 completion: **UI-006 — Configure Storybook**
+- Last completed story: **UI-005 — Configure Vitest and React Testing Library**
+- Current active story: **UI-006 — Configure Storybook**
+- Next eligible after UI-006 completion: **UI-007 — Establish package architecture, public API and visual-style conventions**
 
 ## Story summary
 
@@ -27,7 +27,8 @@
 | UI-002 | Configure strict TypeScript                 | Completed |
 | UI-003 | Configure library build and package exports | Completed |
 | UI-004 | Configure ESLint and Prettier               | Completed |
-| UI-005 | Configure Vitest and React Testing Library  | Verified  |
+| UI-005 | Configure Vitest and React Testing Library  | Completed |
+| UI-006 | Configure Storybook                         | Verified  |
 
 ---
 
@@ -458,13 +459,27 @@ The completion documentation was published on `main` as `5ece913f52109096bae1d18
 
 ## UI-005 — Configure Vitest and React Testing Library
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+The owner merged [PR #4](https://github.com/RittickDatta/rittick-sdk/pull/4) into `main` at
+`39b5cfc6d59194725530070b9880f80cc1fb788e`. The verified implementation is
+`cbb44f7a396f69550285b632a74279c9f82a1385`. Both UI tests and the workspace check passed
+on the synchronized merge commit.
 
 - UI-001 through UI-004 prerequisites verified. UI-004 merged through PR #3 and its completion checkpoint is published.
 - Added a strict TypeScript UI test harness using Vitest, jsdom, React Testing Library, jest-dom, explicit cleanup, and V8 coverage.
 - Two tests verify React rendering, click-driven state updates, accessible queries and matchers, and DOM cleanup.
 - Workspace, lint, typecheck, build, package validation, and packed file list checks passed. See `DEVELOPMENT_PROGRESS.md` for commands and limitations.
-- Completion becomes effective after the owner merges the verified story PR into `main` and that merge is confirmed. The completed count remains four until then.
+
+## UI-006 — Configure Storybook
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+- Storybook starts on the workspace's React/Vite stack and generates a static catalog. A tooling
+  story under `packages/ui/src` renders in the static preview.
+- Storybook startup, static build, and UI-001 through UI-005 regressions passed on Node 22.13.0
+  and 24.16.0. The packed UI artifact matched UI-005 and imported successfully in a clean consumer.
+- Completion is effective when the owner merges the story PR into `main` and the merge is confirmed.
 
 ## Implementation boundaries
 
@@ -486,19 +501,20 @@ The completed foundation provides:
 - EditorConfig conventions.
 - Git line-ending normalization policy.
 - UI test harness for Vitest and React Testing Library.
+- React/Vite Storybook with a tooling story and static build.
 
 Not yet implemented:
 
 - React UI components.
 - Theme tokens and six visual styles.
 - Compiled CSS.
-- Storybook.
 - Full React consumer applications.
 - Authentication package.
 - CI and publishing workflows.
 
 ## Next story
 
-**UI-006 — Configure Storybook**, after UI-005 is merged and verified.
+**UI-007 — Establish package architecture, public API and visual-style conventions**, after UI-006
+is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.
