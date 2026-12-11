@@ -24,6 +24,7 @@ Before implementing any story, read:
 - PROGRESS.md
 - DEVELOPMENT_PROGRESS.md
 - Relevant accepted ADRs under docs/adr/
+- CODEX_HANDOVER.md
 
 Inspect the current source code and Git history.
 
