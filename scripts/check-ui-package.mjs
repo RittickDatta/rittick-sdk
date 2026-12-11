@@ -35,7 +35,7 @@ for (const dependency of ["react", "react-dom"]) {
   );
 }
 
-const expectedFiles = ["index.d.ts", "index.js", "index.js.map"].sort();
+const expectedFiles = ["index.d.ts", "index.js", "index.js.map", "theme"].sort();
 
 const distDirectory = new URL("dist/", packageRoot);
 
@@ -44,6 +44,8 @@ assert.ok(existsSync(distDirectory), "Build output is missing. Run npm run build
 const actualFiles = readdirSync(fileURLToPath(distDirectory)).sort();
 
 assert.deepEqual(actualFiles, expectedFiles, "Unexpected files in the UI-003 build output");
+const themeFiles = readdirSync(fileURLToPath(new URL("theme/", distDirectory))).sort();
+assert.deepEqual(themeFiles, ["tokens.d.ts", "tokens.js", "tokens.js.map"]);
 
 for (const target of [manifest.exports["."].types, manifest.exports["."].import]) {
   assert.ok(existsSync(new URL(target, packageRoot)), `Missing package export: ${target}`);
@@ -59,6 +61,9 @@ const publicModule = await import("@rittick/ui");
 assert.deepEqual(Object.keys(publicModule), [], "Unexpected public API in the UI-003 bootstrap");
 
 await assert.rejects(import("@rittick/ui/dist/index.js"), {
+  code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+});
+await assert.rejects(import("@rittick/ui/dist/theme/tokens.js"), {
   code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
 });
 

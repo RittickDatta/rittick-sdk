@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **6**
+- Completed: **7**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **188**
-- Overall completion: **3.08%**
+- Planned: **187**
+- Overall completion: **3.59%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-006`
-- Current active story: `UI-007` (verified, awaiting merge)
-- Next eligible after UI-007 completion: `UI-008`
-- Latest verified merge: `5d9611b1d328c53f9da4b51bb83a952cc49a2a7a`
+- Last completed story: `UI-007`
+- Current active story: `UI-008` (verified, awaiting merge)
+- Next eligible after UI-008 completion: `UI-009`
+- Latest verified merge: `72d383912f88fc1180c1a02c9d721b5e144054ff`
 
 ---
 
@@ -1235,7 +1235,12 @@ The confirmed merge made UI-007 eligible and brought the completed count to six.
 
 ## UI-007 — Establish package architecture, public API and visual-style conventions
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+[PR #6](https://github.com/RittickDatta/rittick-sdk/pull/6) merged implementation
+`14cf385d7aca08594c4bd117f9bf879943e4e4e0` into `main` at
+`72d383912f88fc1180c1a02c9d721b5e144054ff`. The merged tree matched the verified implementation,
+and local `main` was fast-forwarded before UI-008 began.
 
 Branch `7/rittick-sdk/ui/establish-package-architecture-public-api-and-visual-style-conventions`
 starts at `5d9611b1d328c53f9da4b51bb83a952cc49a2a7a`. GitHub confirmed PR #5 merged,
@@ -1267,7 +1272,46 @@ The story PR and branch history identify the UI-007 implementation commit.
   production branches or lines. CI, browser rendering, accessibility, visual, SSR, and the
   release matrix were outside this documentation story's scope.
 
-To reproduce verification, check out the feature branch and run the commands above, including
-`npm run format:check` and `git diff --check`. Apply review changes to the same story PR.
-Completion becomes effective after the owner merges the verified PR and the merge is confirmed.
-UI-008 is next after confirmation.
+To reproduce verification, check out the merged revision and run the commands above.
+The confirmed merge made UI-008 eligible and brought the completed count to seven.
+
+## UI-008 — Define foundational brand, semantic and visual-style design tokens
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+Branch `8/rittick-sdk/ui/define-foundational-design-tokens` starts at
+`72d383912f88fc1180c1a02c9d721b5e144054ff`. GitHub confirmed that PR #6 merged and its tree
+matched the verified UI-007 implementation. Local `main` was synchronized using a
+fast-forward-only update. The story PR and branch history identify the UI-008 implementation commit.
+
+### Scope and acceptance
+
+- `packages/ui/src/theme/tokens.ts` defines separate brand, semantic, and visual-style types
+  with concrete defaults. The default values are foundational and the visual tokens use a
+  rounded, raised Claymorphism baseline. Theme resolution, CSS output, and complete style recipes
+  remain scheduled for subsequent stories.
+- `packages/ui/test/tokens.test.ts` verifies brand color and font defaults, semantic colors,
+  and baseline appearance and motion values. The three tests passed on Node 22.13.0 and 24.16.0.
+- `scripts/check-ui-package.mjs` checks the compiled token artifacts and rejects deep imports
+  into the private module. The package manifest, public export map, runtime baseline, and
+  dependencies are unchanged. ADR-008 guides the token categories and ADR-010 guides validation.
+
+### Regression and recovery
+
+- With npm 10.9.2 on Node 22.13.0 and 24.16.0, `npm ci`, `npm test` (five tests),
+  `npm run test:coverage`, `npm run lint`, `npm run check:workspace`, `npm run typecheck`,
+  `npm run build`, `npm run check:package`, `npm run storybook -- --smoke-test --ci --exact-port`,
+  and `npm run build-storybook` passed. Coverage measured 3/3 source lines and zero branches.
+  Repository formatting and Git whitespace checks passed.
+- `npm pack --workspace=@rittick/ui --json` and `tar -tzf` verified seven files, including
+  the new token module, declaration, and source map. The archive SHA-1 was
+  `8b9f449a0444ca6804a8ccff12147bd8fdd715d3`. A clean npm consumer imported the public root and
+  confirmed that the token deep import fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`.
+- The Storybook preview still emits a chunk-size warning. The token tests cover data defaults.
+  Browser rendering, accessibility, visual regression, SSR, CI, and full release testing were
+  outside this story's scope.
+
+Reproduce validation on the story branch using the commands above, `npm run format:check`, and
+`git diff --check`. Apply review corrections to the same branch and PR. Completion becomes
+effective after the owner merges the story PR and the merge is confirmed. UI-009 is next after
+that confirmation.

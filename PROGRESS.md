@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **6**
+- Completed: **7**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **188**
-- Overall completion: **3.08%**
+- Planned: **187**
+- Overall completion: **3.59%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-006 — Configure Storybook**
-- Current active story: **UI-007 — Establish package architecture, public API and visual-style conventions**
-- Next eligible after UI-007 completion: **UI-008 — Define foundational brand, semantic and visual-style design tokens**
+- Last completed story: **UI-007 — Establish package architecture, public API and visual-style conventions**
+- Current active story: **UI-008 — Define foundational brand, semantic and visual-style design tokens**
+- Next eligible after UI-008 completion: **UI-009 — Implement light and dark themes**
 
 ## Story summary
 
@@ -29,7 +29,8 @@
 | UI-004 | Configure ESLint and Prettier                                           | Completed |
 | UI-005 | Configure Vitest and React Testing Library                              | Completed |
 | UI-006 | Configure Storybook                                                     | Completed |
-| UI-007 | Establish package architecture, public API and visual-style conventions | Verified  |
+| UI-007 | Establish package architecture, public API and visual-style conventions | Completed |
+| UI-008 | Define foundational brand, semantic and visual-style design tokens      | Verified  |
 
 ---
 
@@ -487,14 +488,28 @@ The owner merged [PR #5](https://github.com/RittickDatta/rittick-sdk/pull/5) int
 
 ## UI-007 — Establish package architecture, public API and visual-style conventions
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed on 2026-12-11.**
+
+The owner merged [PR #6](https://github.com/RittickDatta/rittick-sdk/pull/6) into `main` at
+`72d383912f88fc1180c1a02c9d721b5e144054ff`. Its tree matches the verified implementation
+`14cf385d7aca08594c4bd117f9bf879943e4e4e0`.
 
 - Documented source layout, dependency direction, explicit ESM and TypeScript exports, and
   visual-style conventions in `ARCHITECTURE.md`. The workspace README links to the conventions.
 - The package build, export map, and packed contents continue to satisfy the existing validation
   checks. The runtime theme features and stylesheet follow in their own stories.
-- Completion becomes effective when the owner merges the story PR into `main` and the merge is
-  confirmed.
+
+## UI-008 — Define foundational brand, semantic and visual-style design tokens
+
+**Status: Verified, awaiting owner merge and merge confirmation.**
+
+- Added independent typed defaults for brand identity, semantic color roles, and the foundational
+  visual appearance. The default visual tokens are a Claymorphism baseline.
+- Three token tests and both existing React tests passed. The build emits the internal token
+  module and its declarations. The package check verifies the existing root export and rejects
+  deep imports into the token module.
+- Completion becomes effective after the owner merges the story PR into `main` and the merge
+  is confirmed.
 
 ## Implementation boundaries
 
@@ -517,11 +532,12 @@ The completed foundation provides:
 - Git line-ending normalization policy.
 - UI test harness for Vitest and React Testing Library.
 - React/Vite Storybook with a tooling story and static build.
+- Foundational brand, semantic, and visual-style token defaults.
 
 Not yet implemented:
 
 - React UI components.
-- Theme tokens and six visual styles.
+- Runtime theme modes and six visual-style systems.
 - Compiled CSS.
 - Full React consumer applications.
 - Authentication package.
@@ -529,7 +545,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-008 — Define foundational brand, semantic and visual-style design tokens**, after UI-007 is
-merged and verified.
+**UI-009 — Implement light and dark themes**, after UI-008 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.
