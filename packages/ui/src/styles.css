@@ -8,6 +8,7 @@
 @import "./components/stack.css" layer(rittick-components);
 @import "./components/container-and-spacer.css" layer(rittick-components);
 @import "./components/card.css" layer(rittick-components);
+@import "./components/avatar.css" layer(rittick-components);
 
 @theme {
   --breakpoint-sm: 40rem;

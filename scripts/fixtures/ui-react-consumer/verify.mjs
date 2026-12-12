@@ -77,6 +77,21 @@ try {
       }),
       ["grid", "16px", "blur(8px)"],
     );
+    const contributors = page.getByRole("group", { name: "Contributors" });
+    const portrait = contributors.getByRole("img", { name: "Ada Lovelace" });
+    await portrait.locator('[data-rittick-avatar-image="loaded"]').waitFor();
+    const fallback = contributors.getByRole("img", { name: "Grace Hopper" });
+    await fallback.getByText("GH").waitFor();
+    const failedImage = fallback.locator("img");
+    await page.waitForFunction(() => {
+      const image = globalThis.document.querySelector('img[src="data:image/png,invalid"]');
+      return image?.complete && image.naturalWidth === 0;
+    });
+    assert.equal(await failedImage.isVisible(), false);
+    assert.equal(
+      await contributors.getByRole("img", { name: "1 more person" }).textContent(),
+      "+1",
+    );
     const outside = page.locator("#consumer-content");
     assert.deepEqual(
       await outside.evaluate((element) => {

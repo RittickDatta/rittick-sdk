@@ -61,6 +61,12 @@ const actualFiles = readdirSync(fileURLToPath(distDirectory)).sort();
 assert.deepEqual(actualFiles, expectedFiles, "Unexpected files in the UI-003 build output");
 const componentFiles = readdirSync(fileURLToPath(new URL("components/", distDirectory))).sort();
 assert.deepEqual(componentFiles, [
+  "avatar-group.d.ts",
+  "avatar-group.js",
+  "avatar-group.js.map",
+  "avatar.d.ts",
+  "avatar.js",
+  "avatar.js.map",
   "blockquote.d.ts",
   "blockquote.js",
   "blockquote.js.map",
@@ -233,6 +239,12 @@ assert.deepEqual(
     "[data-rittick-spacer=flexible]",
     "[data-rittick-spacer=fixed]",
     "[data-rittick-card]",
+    "[data-rittick-avatar]",
+    "[data-rittick-avatar=sm]",
+    "[data-rittick-avatar=lg]",
+    "[data-rittick-avatar-image]",
+    "[data-rittick-avatar-image=pending]",
+    "[data-rittick-avatar-group]",
     "[data-rittick-theme]",
     "[data-rittick-container]",
     "[data-rittick-focus]:focus-visible",
@@ -263,6 +275,8 @@ assert.ok(sourceMap.sources.includes("../src/index.ts"));
 const publicModule = await import("@rittick/ui");
 
 assert.deepEqual(Object.keys(publicModule).sort(), [
+  "Avatar",
+  "AvatarGroup",
   "Blockquote",
   "Box",
   "Button",
@@ -324,6 +338,8 @@ for (const module of ["theme-portal", "theme-scope"]) {
 }
 
 for (const component of [
+  "avatar",
+  "avatar-group",
   "blockquote",
   "box",
   "button",

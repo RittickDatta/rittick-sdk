@@ -1,0 +1,48 @@
+[data-rittick-avatar] {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  padding: 0;
+  overflow: hidden;
+  vertical-align: middle;
+  font-family: var(--rittick-font-family, system-ui, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+[data-rittick-avatar="sm"] {
+  inline-size: 2rem;
+  block-size: 2rem;
+  font-size: 0.75rem;
+}
+
+[data-rittick-avatar="lg"] {
+  inline-size: 3rem;
+  block-size: 3rem;
+  font-size: 1rem;
+}
+
+[data-rittick-avatar-image] {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+[data-rittick-avatar-image="pending"] {
+  visibility: hidden;
+}
+
+[data-rittick-avatar-group] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  align-items: center;
+  max-inline-size: 100%;
+}

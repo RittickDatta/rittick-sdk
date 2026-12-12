@@ -56,3 +56,7 @@ export type {
   CardProps,
   CardTitleProps,
 } from "./components/card.js";
+export { Avatar } from "./components/avatar.js";
+export type { AvatarProps } from "./components/avatar.js";
+export { AvatarGroup } from "./components/avatar-group.js";
+export type { AvatarGroupProps } from "./components/avatar-group.js";
