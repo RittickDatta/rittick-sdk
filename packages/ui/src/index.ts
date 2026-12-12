@@ -16,3 +16,5 @@ export { Kbd } from "./components/kbd.js";
 export type { KbdProps } from "./components/kbd.js";
 export { Blockquote } from "./components/blockquote.js";
 export type { BlockquoteProps } from "./components/blockquote.js";
+export { Button } from "./components/button.js";
+export type { ButtonProps } from "./components/button.js";

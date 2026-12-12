@@ -4,6 +4,7 @@ import { renderToString } from "react-dom/server";
 import { expect, it } from "vitest";
 import {
   Blockquote,
+  Button,
   Code,
   Heading,
   Kbd,
@@ -84,4 +85,10 @@ it("server-renders code, keyboard input and quotations with native semantics", (
   expect(markup).toMatch(/<code [^>]*>&lt;example&gt;<\/code>/u);
   expect(markup).toMatch(/<kbd [^>]*>Enter<\/kbd>/u);
   expect(markup).toMatch(/<blockquote [^>]*cite="\/source"[^>]*>Quotation<\/blockquote>/u);
+});
+
+it("server-renders a busy native button with its action label", () => {
+  const markup = renderToString(<Button loading>Save</Button>);
+  expect(markup).toMatch(/<button [^>]*type="button" disabled="" aria-busy="true"[^>]*>Save/u);
+  expect(markup).toContain('<span aria-hidden="true" data-rittick-button-loading="">');
 });

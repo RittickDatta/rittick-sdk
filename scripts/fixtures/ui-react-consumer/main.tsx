@@ -1,5 +1,6 @@
 import {
   Blockquote,
+  Button,
   Code,
   Heading,
   Kbd,
@@ -58,26 +59,13 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
         Toggle color mode
       </button>
       {styles.map((style) => (
-        <button
-          key={style}
-          type="button"
-          data-rittick-appearance="control"
-          data-rittick-visual-style={style}
-          data-rittick-focus
-          data-rittick-motion
-        >
+        <Button key={style} visualStyle={style}>
           {style}
-        </button>
+        </Button>
       ))}
-      <button
-        type="button"
-        data-rittick-appearance="control"
-        data-rittick-visual-style="cyberpunk"
-        aria-busy="true"
-        disabled
-      >
+      <Button loading visualStyle="cyberpunk">
         Saving
-      </button>
+      </Button>
       <Label htmlFor="email-field">Email</Label>
       <input
         id="email-field"

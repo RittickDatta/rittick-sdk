@@ -64,6 +64,9 @@ assert.deepEqual(componentFiles, [
   "blockquote.d.ts",
   "blockquote.js",
   "blockquote.js.map",
+  "button.d.ts",
+  "button.js",
+  "button.js.map",
   "code.d.ts",
   "code.js",
   "code.js.map",
@@ -158,6 +161,11 @@ assert.deepEqual(
     "[data-rittick-typography=blockquote]",
     "[data-rittick-typography=kbd][data-rittick-visual-style=neubrutalism]",
     "[data-rittick-typography=blockquote][data-rittick-visual-style=cyberpunk]",
+    "[data-rittick-button]",
+    "[data-rittick-button][data-rittick-size=sm]",
+    "[data-rittick-button][data-rittick-size=lg]",
+    "[data-rittick-button][data-rittick-variant=outline]",
+    "[data-rittick-button-loading]",
     "[data-rittick-theme]",
     "[data-rittick-container]",
     "[data-rittick-focus]:focus-visible",
@@ -189,6 +197,7 @@ const publicModule = await import("@rittick/ui");
 
 assert.deepEqual(Object.keys(publicModule).sort(), [
   "Blockquote",
+  "Button",
   "Code",
   "Heading",
   "Kbd",
@@ -228,7 +237,16 @@ for (const module of ["theme-portal", "theme-scope"]) {
   });
 }
 
-for (const component of ["blockquote", "code", "heading", "kbd", "label", "link", "text"]) {
+for (const component of [
+  "blockquote",
+  "button",
+  "code",
+  "heading",
+  "kbd",
+  "label",
+  "link",
+  "text",
+]) {
   await assert.rejects(import(`@rittick/ui/dist/components/${component}.js`), {
     code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
   });

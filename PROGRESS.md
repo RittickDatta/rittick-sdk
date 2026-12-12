@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **20**
+- Completed: **21**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **174**
-- Overall completion: **10.26%**
+- Planned: **173**
+- Overall completion: **10.77%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-017 — Implement Label and Link**
-- Current active story: **UI-018 — Implement Code, Kbd and Blockquote**
-- Next eligible after UI-018 completion: **UI-019 — Implement Button**
+- Last completed story: **UI-018 — Implement Code, Kbd and Blockquote**
+- Current active story: **UI-019 — Implement Button**
+- Next eligible after UI-019 completion: **UI-020 — Implement Icon and IconButton**
 
 ## Story summary
 
@@ -43,7 +43,8 @@
 | UI-015C | Build visual-style showcase, brand consistency and regression tests            | Completed |
 | UI-016  | Implement Text and Heading                                                     | Completed |
 | UI-017  | Implement Label and Link                                                       | Completed |
-| UI-018  | Implement Code, Kbd and Blockquote                                             | Verified  |
+| UI-018  | Implement Code, Kbd and Blockquote                                             | Completed |
+| UI-019  | Implement Button                                                               | Verified  |
 
 ---
 
@@ -656,9 +657,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-018 — Implement Code, Kbd and Blockquote
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added native Code, Kbd, and Blockquote elements with themed typography and forwarded attributes and refs.
+- PR #20 merged at `c009766a855c994cf1ce74ea763e992a4406a0ca`. Its tree matches implementation `48c346bf04a9bee4060fdac09092f2161d237843`.
+
+## UI-019 — Implement Button
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added native Button with shared appearance recipes, solid and outline variants, three sizes, and disabled and loading states.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -693,7 +701,7 @@ The completed foundation provides:
 
 Not yet implemented:
 
-- React UI components beyond the implemented typography primitives.
+- React UI components beyond the implemented typography primitives and Button.
 - Broader component and brand-theme visual regression coverage and integration with future overlay components.
 - Full React component-suite and SSR consumer validation.
 - Authentication package.
@@ -701,7 +709,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-019 — Implement Button**, after
-UI-018 is merged and verified.
+**UI-020 — Implement Icon and IconButton**, after
+UI-019 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.
