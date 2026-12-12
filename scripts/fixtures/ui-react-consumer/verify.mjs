@@ -232,6 +232,22 @@ try {
         .evaluate((element) => globalThis.getComputedStyle(element).gap),
       "0px",
     );
+    const flex = page.getByRole("region", { name: "Flex and grid layout" });
+    const grid = page.getByRole("region", { name: "Project counts" });
+    assert.deepEqual(
+      await flex.evaluate((element) => {
+        const css = globalThis.getComputedStyle(element);
+        return [css.display, css.flexDirection, css.gap, css.alignItems];
+      }),
+      ["flex", "column", "8px", "stretch"],
+    );
+    assert.deepEqual(
+      await grid.evaluate((element) => {
+        const css = globalThis.getComputedStyle(element);
+        return [css.display, css.gridTemplateColumns.split(" ").length, css.gap, css.justifyItems];
+      }),
+      ["grid", 2, "8px", "center"],
+    );
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);

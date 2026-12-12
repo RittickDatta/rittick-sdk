@@ -8,6 +8,8 @@ import {
   Button,
   ButtonGroup,
   Code,
+  Flex,
+  Grid,
   Heading,
   HStack,
   Icon,
@@ -149,5 +151,19 @@ it("server-renders semantic stack elements with their respective axes", () => {
   expect(markup).toMatch(/^<section [^>]*data-rittick-stack="column"/u);
   expect(markup).toMatch(
     /<div [^>]*data-rittick-stack="row"[^>]*data-rittick-gap="sm"[^>]*data-rittick-wrap=""[^>]*>Actions<\/div>/u,
+  );
+});
+
+it("server-renders native layout elements and grid track definitions", () => {
+  const markup = renderToString(
+    <Flex as="section" aria-label="Overview">
+      <Grid as="article" columns={2}>
+        Metrics
+      </Grid>
+    </Flex>,
+  );
+  expect(markup).toMatch(/^<section [^>]*data-rittick-stack="row"/u);
+  expect(markup).toMatch(
+    /<article [^>]*data-rittick-grid=""[^>]*grid-template-columns:repeat\(2, minmax\(0, 1fr\)\)/u,
   );
 });
