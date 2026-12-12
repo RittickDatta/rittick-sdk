@@ -466,7 +466,26 @@ The provider is controlled through its props and supplies React context without 
   `matchMedia`, system mode stays light. Explicit modes render deterministically and do not
   subscribe. The provider leaves preference persistence to the application.
 
-The provider establishes the React theme contract. UI-015B covers portal integration.
+### DOM scopes and portals — UI-015B
+
+The private `useThemeScope(visualStyle?)` hook maps the resolved React theme to
+namespaced brand and semantic properties, a native color scheme, and style, mode,
+and motion markers. Component-owned recipe elements can opt in to an explicit
+style without changing React context. Unspecified style inherits from the nearest
+provider with a value, then defaults to Claymorphism.
+
+The private `ThemePortal` creates a scoped, boxless wrapper at `document.body` by
+default or at the supplied element or document fragment. Pass `null` while a
+custom host is unavailable. It copies the current React theme to the wrapper and
+retains React context for child components. The system-motion marker clears any
+motion override inherited from the physical host. A portal-local style override
+affects the wrapper's style marker. Components within it resolve their own styles
+from React context or their own overrides.
+
+The server and the first hydration render omit portal content. The portal then
+mounts in the browser. Theme changes update an existing scope as long as the host
+stays the same. Focus management for modal overlays belongs to the overlay
+components. Storybook's **Development → Theme Portal** shows both host types.
 
 ### Tailwind CSS and stylesheet distribution — UI-011
 
@@ -482,8 +501,7 @@ and system font fallbacks. The build omits Preflight, global utility selectors, 
 variables. Consumers control where to put a scope and how to supply overrides.
 
 The React provider supplies context without a DOM wrapper. The CSS scope is an explicit marker
-on a DOM element. Later component and portal stories will use the stylesheet to apply their
-recipes and theme scopes.
+on a DOM element. UI-015B applies those scope values to library-owned portals.
 
 ### Styling and recipe utilities — UI-012
 

@@ -56,6 +56,10 @@
     --rittick-motion-scale: 1;
   }
 
+  [data-rittick-motion-preference="system"] {
+    --rittick-motion-scale: initial;
+  }
+
   [data-rittick-motion] {
     --rittick-system-motion-scale: 1;
     --rittick-effective-motion-scale: var(
