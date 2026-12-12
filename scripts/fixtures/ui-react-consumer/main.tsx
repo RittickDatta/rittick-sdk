@@ -3,6 +3,8 @@ import {
   Box,
   Button,
   ButtonGroup,
+  Avatar,
+  AvatarGroup,
   Card,
   CardContent,
   CardTitle,
@@ -168,6 +170,14 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
         <CardTitle id="plan-title">Plan overview</CardTitle>
         <CardContent>8 seats in use</CardContent>
       </Card>
+      <AvatarGroup aria-label="Contributors" max={2}>
+        <Avatar
+          name="Ada Lovelace"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        />
+        <Avatar name="Grace Hopper" src="data:image/png,invalid" />
+        <Avatar name="Katherine Johnson" />
+      </AvatarGroup>
     </main>
   );
 }

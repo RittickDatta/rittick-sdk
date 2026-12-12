@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **28**
+- Completed: **29**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **166**
-- Overall completion: **14.36%**
+- Planned: **165**
+- Overall completion: **14.87%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-025`
-- Current active story: `UI-026` (verified, awaiting merge)
-- Next eligible after UI-026 completion: `UI-027`
-- Latest verified story merge: `9fbc472391b78d753b5ac3becbaaf8b3e7a1588e`
+- Last completed story: `UI-026`
+- Current active story: `UI-027` (verified, awaiting merge)
+- Next eligible after UI-027 completion: `UI-028`
+- Latest verified story merge: `3835181542969eb08af445fdbfd5f1fd1c29bc6f`
 
 ---
 
@@ -2175,7 +2175,10 @@ review corrections to the same PR.
 
 ## UI-026 — Implement Card and composable subcomponents
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
+
+PR #30 merged at `3835181542969eb08af445fdbfd5f1fd1c29bc6f`.
+The merged tree matches implementation `36a32215ce476c0f3be46396ea7450e16a70f24c`.
 
 Branch `26/rittick-sdk/ui/implement-card-and-composable-subcomponents` starts at
 `9fbc472391b78d753b5ac3becbaaf8b3e7a1588e`, the verified UI-025 merge. Local main
@@ -2208,3 +2211,37 @@ Completion becomes effective after owner merge and confirmation.
 Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
 to reproduce. Open **Components → Card** in Storybook. Apply review corrections
 to the same PR.
+
+## UI-027 — Implement Avatar and AvatarGroup
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `27/rittick-sdk/ui/implement-avatar-and-avatar-group` starts at
+`3835181542969eb08af445fdbfd5f1fd1c29bc6f`, the verified UI-026 merge.
+The story PR and branch history identify the implementation commit.
+Completion becomes effective after owner merge and confirmation.
+
+Avatar reuses the scoped surface recipe and displays initials or custom text
+until the portrait loads. AvatarGroup limits visible children in order and
+labels the overflow count. See [Avatar and AvatarGroup](docs/ui/avatar.md).
+No dependencies or package boundaries changed.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 78 tests,
+  with 100% line coverage and 97.7% branch coverage in scope. Lint, formatting,
+  typecheck, workspace validation, package build and verification, and Git
+  whitespace checks passed.
+- The 93-file packed React consumer passed in Windows Chromium 160.0.8195.19.
+  It checked successful and failed image loads and the named overflow.
+  Archive SHA-256 `7b536ee0fbe4ee4af6876c075eb0e3ea8987b670d3b2915fd7e8dec1dfde1380`.
+- All 36 visual tests passed, including 33 previous tests on their existing
+  baselines. New checks cover six styles in both modes, 320 CSS pixel reflow,
+  and live name, size, and maximum controls. The Storybook static build and
+  startup smoke on port 6196 passed.
+- Browser checks used Windows Chromium. Node 22, Firefox, WebKit, other
+  platforms, and the broader release matrix were outside this run.
+
+Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
+to reproduce. Open **Components → Avatar and AvatarGroup** in Storybook.
+Apply review corrections to the same PR.

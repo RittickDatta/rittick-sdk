@@ -683,6 +683,13 @@ div with either a fixed logical length or flex growth. See the
 Optional parts compose Stack, Heading, Text, and Box. The root accepts native
 semantics and a local visual-style override. See the [Card documentation](docs/ui/card.md).
 
+### Avatar and AvatarGroup — UI-027
+
+Avatar uses the scoped surface recipe for initials and optional portraits.
+The accessible name belongs to the avatar itself and remains stable as the
+image loads or fails. AvatarGroup composes those primitives in a wrapping
+group with an accessible overflow count. See [Avatar and AvatarGroup](docs/ui/avatar.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **28**
+- Completed: **29**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **166**
-- Overall completion: **14.36%**
+- Planned: **165**
+- Overall completion: **14.87%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-025 — Implement Container and Spacer**
-- Current active story: **UI-026 — Implement Card and composable subcomponents**
-- Next eligible after UI-026 completion: **UI-027 — Implement Avatar and AvatarGroup**
+- Last completed story: **UI-026 — Implement Card and composable subcomponents**
+- Current active story: **UI-027 — Implement Avatar and AvatarGroup**
+- Next eligible after UI-027 completion: **UI-028 — Implement AspectRatio and responsive Image**
 
 ## Story summary
 
@@ -51,7 +51,8 @@
 | UI-023  | Implement Stack, HStack and VStack                                             | Completed |
 | UI-024  | Implement Flex and Grid                                                        | Completed |
 | UI-025  | Implement Container and Spacer                                                 | Completed |
-| UI-026  | Implement Card and composable subcomponents                                    | Verified  |
+| UI-026  | Implement Card and composable subcomponents                                    | Completed |
+| UI-027  | Implement Avatar and AvatarGroup                                               | Verified  |
 
 ---
 
@@ -720,9 +721,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-026 — Implement Card and composable subcomponents
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added Card and optional header, title, description, content, and footer components.
+- PR #30 merged at `3835181542969eb08af445fdbfd5f1fd1c29bc6f`. Its tree matches implementation `36a32215ce476c0f3be46396ea7450e16a70f24c`.
+
+## UI-027 — Implement Avatar and AvatarGroup
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added named avatars with image and initials fallback and wrapping groups with accessible overflow.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -765,7 +773,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-027 — Implement Avatar and AvatarGroup**, after
-UI-026 is merged and verified.
+**UI-028 — Implement AspectRatio and responsive Image**, after
+UI-027 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

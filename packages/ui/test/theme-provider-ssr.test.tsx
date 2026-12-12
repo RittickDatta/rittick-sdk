@@ -3,6 +3,8 @@
 import { renderToString } from "react-dom/server";
 import { expect, it } from "vitest";
 import {
+  Avatar,
+  AvatarGroup,
   Blockquote,
   Box,
   Button,
@@ -31,6 +33,20 @@ import {
 } from "../src/index.js";
 
 import { ThemePortal } from "../src/theme/theme-portal.js";
+
+it("renders named avatar fallback and group overflow on the server", () => {
+  const html = renderToString(
+    <AvatarGroup aria-label="Contributors" max={1}>
+      <Avatar name="Ada Lovelace" src="/ada.png" />
+      <Avatar name="Grace Hopper" />
+    </AvatarGroup>,
+  );
+  expect(html).toContain('aria-label="Ada Lovelace"');
+  expect(html).toContain(">AL<");
+  expect(html).toContain('data-rittick-avatar-image="pending"');
+  expect(html).toContain('aria-label="1 more person"');
+  expect(html).not.toContain("Grace Hopper");
+});
 
 function Readout() {
   return <span>{`${useTheme().resolvedColorMode} ${useVisualStyle()}`}</span>;
