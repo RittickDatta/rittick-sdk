@@ -1,9 +1,18 @@
 import { ThemeProvider, useTheme, useVisualStyle } from "@rittick/ui";
-import type { ResolvedColorMode } from "@rittick/ui";
+import type { ResolvedColorMode, VisualStyle } from "@rittick/ui";
 import "@rittick/ui/styles.css";
 import { useState } from "react";
 import type { CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
+
+const styles: readonly VisualStyle[] = [
+  "claymorphism",
+  "neumorphism",
+  "skeuomorphism",
+  "glassmorphism",
+  "cyberpunk",
+  "neubrutalism",
+];
 
 function StyleReadout() {
   return <p>Nested style: {useVisualStyle()}</p>;
@@ -16,6 +25,12 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
     "--rittick-foreground": semantic.foreground,
     "--rittick-font-family": brand.fontFamily,
     "--rittick-focus": semantic.focus,
+    "--rittick-primary": brand.primary,
+    "--rittick-accent": brand.accent,
+    "--rittick-surface": semantic.surface,
+    "--rittick-border": semantic.border,
+    "--rittick-muted": semantic.muted,
+    "--rittick-danger": semantic.danger,
   };
 
   return (
@@ -29,6 +44,34 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
       <button type="button" data-rittick-focus data-rittick-target onClick={onToggle}>
         Toggle color mode
       </button>
+      {styles.map((style) => (
+        <button
+          key={style}
+          type="button"
+          data-rittick-appearance="control"
+          data-rittick-visual-style={style}
+          data-rittick-focus
+          data-rittick-motion
+        >
+          {style}
+        </button>
+      ))}
+      <button
+        type="button"
+        data-rittick-appearance="control"
+        data-rittick-visual-style="cyberpunk"
+        aria-busy="true"
+        disabled
+      >
+        Saving
+      </button>
+      <input
+        aria-label="Email"
+        type="email"
+        data-rittick-appearance="field"
+        data-rittick-visual-style="glassmorphism"
+        aria-invalid="true"
+      />
     </main>
   );
 }

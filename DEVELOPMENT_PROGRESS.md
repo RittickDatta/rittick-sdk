@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **14**
+- Completed: **15**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **180**
-- Overall completion: **7.18%**
+- Planned: **179**
+- Overall completion: **7.69%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-014`
-- Current active story: `UI-015` (verified, awaiting merge)
-- Next eligible after UI-015 completion: `UI-015A`
-- Latest verified merge: `ac2c3e727bc63aa0af13c5bf9927f0c1d9df5caa`
+- Last completed story: `UI-015`
+- Current active story: `UI-015A` (verified, awaiting merge)
+- Next eligible after UI-015A completion: `UI-015B`
+- Latest verified merge: `764c96fe572a4ba2672b6b7111107f6405b5b447`
 
 ---
 
@@ -1610,7 +1610,7 @@ The confirmed merge made UI-015 eligible and brought the completed count to four
 
 ## UI-015 — Validate package in a clean React consumer application
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed.** PR #14 merged at `764c96fe572a4ba2672b6b7111107f6405b5b447`. Its tree matches implementation `24594c9596b7b788f9dddb4bbd6b56b53c5f84eb`.
 
 Branch `15/rittick-sdk/ui/validate-in-clean-react-consumer` starts at
 `ac2c3e727bc63aa0af13c5bf9927f0c1d9df5caa`. GitHub confirmed the PR #13 merge and its tree
@@ -1652,5 +1652,45 @@ Run `npm ci` and `npm run check:consumer` with a Playwright Chromium binary avai
 use `npm run check:consumer -- --install-browser` to install Chromium, or set
 `RITTICK_BROWSER_CHANNEL=msedge` to run installed Edge. On failure, use the reported
 temporary app and archive paths to reproduce typecheck, build, or browser verification.
-Apply corrections to the existing story PR. Completion becomes effective after owner merge
-and confirmation. UI-015A is next after confirmation.
+The story PR was confirmed on origin/main after owner merge
+and made UI-015A eligible.
+
+## UI-015A — Implement six visual-style token systems and component appearance recipes
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `15a/rittick-sdk/ui/implement-visual-style-tokens-and-recipes` starts at
+`764c96fe572a4ba2672b6b7111107f6405b5b447`, the verified UI-015 merge. The story PR
+and branch history identify the implementation commit. The existing UI-010–UI-014
+theme, CSS, styling, accessibility, and showcase foundations are merged on main.
+
+The six palettes of appearance tokens share surface, control, and field recipes.
+The stylesheet consumes inherited brand and semantic CSS variables and reuses
+UI-013 opt-ins for focus, target size, and reduced motion. Styling tokens are
+separate from behavior and the existing public entry points are unchanged.
+Completion becomes effective after owner merge and confirmation.
+
+### Verification and recovery
+
+- On Node 24.16.0 with npm 12.2.0, `npm test` passed all 23 existing tests.
+  `npm run test:coverage` passed with 100% statements, branches, functions, and lines
+  in the current coverage scope. Lint, formatting, workspace checks, typecheck, build,
+  package verification, and Git whitespace checks passed.
+- `npm run check:consumer` passed with `RITTICK_BROWSER_CHANNEL=msedge` (Edge
+  159.0.4402.55). It checked distinct appearances side by side in light and dark modes,
+  hover, disabled/loading, invalid fields, reduced motion, and forced colors, alongside
+  the earlier keyboard, layout, scope, and package checks.
+- The 21-file packed artifact had SHA-256
+  `b113b08e2585e28c67b16909e1056dfab066e9449c13a0c73d4be11c593eb40a`.
+  The compiled stylesheet is about 5.4 kB (1.3 kB gzip in the consumer build).
+- Storybook initially failed because Vite minified uncompiled Tailwind directives.
+  Both Storybook commands now build and load the package CSS. `npm run build-storybook`
+  and `npm run storybook -- --smoke-test --ci --exact-port` passed. The static build
+  retains the existing preview chunk-size warning.
+- Node 22, Firefox, WebKit, formal contrast and assistive-technology audits, and
+  visual snapshots were outside this verification run. Portal integration and the
+  visual regression gallery remain UI-015B and UI-015C work.
+
+To reproduce, run `npm run build`, `npm run check:package`, and the consumer and
+Storybook commands above. Use the temporary fixture path printed by the consumer
+script to diagnose a failure. Apply revisions to the same PR.

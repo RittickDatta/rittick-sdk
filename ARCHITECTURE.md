@@ -424,7 +424,12 @@ Claymorphism style.
 
 The build emits the internal token module and declarations. The root entry point and export map
 keep the token default tables private. UI-010 adds runtime theming, UI-011 adds the stylesheet, and
-UI-015A will add the six style systems and component recipes.
+UI-015A ships six visual-style token sets in the compiled stylesheet. Library-owned
+surface, control, and field recipe elements opt in through private appearance and
+visual-style markers. Each marked element starts with the Claymorphism token
+values and applies its selected style locally, so styles can coexist without
+changing inherited brand or semantic values. The recipes reuse the focus, motion,
+and target-size foundations, and remove decorative effects in forced colors.
 
 ### Light and dark themes — UI-009
 
@@ -533,8 +538,8 @@ Storybook's **Development → Visual Style Showcase** has Light and Dark stories
 `VisualStyleShowcase` template in `packages/ui/.storybook/visual-style-showcase.tsx` renders
 the same example within six independent provider scopes in a responsive comparison grid.
 Substitute a component story's own example through `renderExample`. The reference story
-uses illustrative surfaces. Production style systems, component recipes, and the regression
-gallery follow in UI-015A and UI-015C.
+uses the production surface, control, and field recipes in both modes. The visual regression
+gallery follows in UI-015C.
 
 The Markdown template, Storybook helper, and stories are development artifacts. The public
 JavaScript and CSS exports and the packed UI contents are unchanged.

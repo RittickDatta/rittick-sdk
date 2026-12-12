@@ -51,6 +51,36 @@ try {
       ["rgba(0, 0, 0, 0)", "content-box"],
     );
 
+    const controls = scope.locator('[data-rittick-appearance="control"]:enabled');
+    const appearances = () =>
+      controls.evaluateAll((elements) =>
+        elements.map((element) => {
+          const style = globalThis.getComputedStyle(element);
+          return [style.borderRadius, style.boxShadow, style.backgroundImage, style.backdropFilter];
+        }),
+      );
+    const lightAppearances = await appearances();
+    assert.equal(new Set(lightAppearances.map((appearance) => JSON.stringify(appearance))).size, 6);
+    assert.equal(lightAppearances[3][3], "blur(8px)");
+    const control = controls.first();
+    await control.hover();
+    assert.equal(
+      await control.evaluate((element) => globalThis.getComputedStyle(element).textDecorationLine),
+      "underline",
+    );
+    await page.mouse.move(0, 0);
+    const loading = page.getByRole("button", { name: "Saving" });
+    assert.ok(await loading.isDisabled());
+    assert.equal(
+      await loading.evaluate((element) => globalThis.getComputedStyle(element).boxShadow),
+      "none",
+    );
+    const field = page.getByRole("textbox", { name: "Email" });
+    assert.equal(
+      await field.evaluate((element) => globalThis.getComputedStyle(element).borderTopStyle),
+      "dashed",
+    );
+
     const toggle = page.getByRole("button", { name: "Toggle color mode" });
     await page.keyboard.press("Tab");
     assert.equal(
@@ -65,6 +95,22 @@ try {
     await page.getByText("dark", { exact: true }).waitFor();
     assert.equal(await surfaceColor(), "rgb(15, 23, 42)");
     await page.getByText("Nested style: glassmorphism", { exact: true }).waitFor();
+    assert.equal(
+      new Set((await appearances()).map((appearance) => JSON.stringify(appearance))).size,
+      6,
+    );
+    assert.equal(
+      await field.evaluate((element) => globalThis.getComputedStyle(element).borderTopColor),
+      "rgb(252, 165, 165)",
+    );
+    await page.emulateMedia({ reducedMotion: "reduce", forcedColors: "active" });
+    assert.equal(
+      await control.evaluate((element) => globalThis.getComputedStyle(element).transitionDuration),
+      "0s",
+    );
+    for (const [, shadow, texture, blur] of await appearances()) {
+      assert.deepEqual([shadow, texture, blur], ["none", "none", "none"]);
+    }
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);
