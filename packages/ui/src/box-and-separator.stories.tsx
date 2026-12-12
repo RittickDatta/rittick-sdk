@@ -3,27 +3,53 @@ import { VisualStyleShowcase } from "../.storybook/visual-style-showcase.js";
 import { Box, Heading, Separator, Text } from "./index.js";
 import type { ResolvedColorMode } from "./index.js";
 
+interface StoryArgs {
+  colorMode: ResolvedColorMode;
+  as: "section" | "div";
+  padding: "none" | "sm" | "md" | "lg";
+  orientation: "horizontal" | "vertical";
+  decorative: boolean;
+}
+
 const meta = {
   title: "Components/Box and Separator",
-  render: ({ colorMode }) => (
+  args: { as: "section", padding: "sm", orientation: "vertical", decorative: true },
+  argTypes: {
+    colorMode: { control: "radio", options: ["light", "dark"] },
+    as: { control: "radio", options: ["section", "div"] },
+    padding: { control: "radio", options: ["none", "sm", "md", "lg"] },
+    orientation: { control: "radio", options: ["horizontal", "vertical"] },
+    decorative: { control: "boolean" },
+  },
+  parameters: {
+    controls: { include: ["colorMode", "as", "padding", "orientation", "decorative"] },
+  },
+  render: ({ colorMode, as, padding, orientation, decorative }) => (
     <VisualStyleShowcase
       colorMode={colorMode}
       renderExample={() => (
         <Box
-          as="section"
+          as={as}
+          role="region"
           aria-label="Storage summary"
-          padding="sm"
+          padding={padding}
           style={{ display: "grid", gap: "0.75rem" }}
         >
           <Heading as="h3" size="sm">
             Storage
           </Heading>
           <Separator />
-          <Box style={{ display: "flex", gap: "0.75rem" }}>
+          <Box
+            style={{
+              display: "flex",
+              gap: "0.75rem",
+              flexDirection: orientation === "vertical" ? "row" : "column",
+            }}
+          >
             <Text as="span" size="sm">
               5 GB used
             </Text>
-            <Separator orientation="vertical" decorative />
+            <Separator orientation={orientation} decorative={decorative} />
             <Text as="span" size="sm">
               10 GB total
             </Text>
@@ -32,11 +58,11 @@ const meta = {
       )}
     />
   ),
-} satisfies Meta<{ colorMode: ResolvedColorMode }>;
+} satisfies Meta<StoryArgs>;
 
 export default meta;
 
-type Story = StoryObj<{ colorMode: ResolvedColorMode }>;
+type Story = StoryObj<typeof meta>;
 
 export const Light: Story = { args: { colorMode: "light" } };
 export const Dark: Story = { args: { colorMode: "dark" } };
