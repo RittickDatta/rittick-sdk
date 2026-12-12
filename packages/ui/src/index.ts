@@ -36,3 +36,7 @@ export { Flex } from "./components/flex.js";
 export type { FlexProps } from "./components/flex.js";
 export { Grid } from "./components/grid.js";
 export type { GridProps } from "./components/grid.js";
+export { Container } from "./components/container.js";
+export type { ContainerProps } from "./components/container.js";
+export { Spacer } from "./components/spacer.js";
+export type { SpacerProps } from "./components/spacer.js";

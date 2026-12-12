@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **26**
+- Completed: **27**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **168**
-- Overall completion: **13.33%**
+- Planned: **167**
+- Overall completion: **13.85%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-023`
-- Current active story: `UI-024` (verified, awaiting merge)
-- Next eligible after UI-024 completion: `UI-025`
-- Latest verified merge: `c5ad27a70c3c74f45103ee90e39c28a87652ecf0`
+- Last completed story: `UI-024`
+- Current active story: `UI-025` (verified, awaiting merge)
+- Next eligible after UI-025 completion: `UI-026`
+- Latest verified story merge: `f104954b52bfbc587bb641fd359781997ebdfdf1`
 
 ---
 
@@ -2094,7 +2094,7 @@ Controls regression, plus lint, typecheck, formatting, and the static build.
 
 ## UI-024 — Implement Flex and Grid
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** PR #26 merged at `f104954b52bfbc587bb641fd359781997ebdfdf1`. Its tree matches final reviewed implementation `3249c6057afc78ec9a22ff4f94c25f9630c132b9`.
 
 Branch `24/rittick-sdk/ui/implement-flex-and-grid` starts at
 `c5ad27a70c3c74f45103ee90e39c28a87652ecf0`, the verified UI-023 merge. Local main was
@@ -2103,8 +2103,7 @@ fast-forwarded. The story PR and branch history identify the implementation comm
 Flex composes Stack and adds cross-axis alignment and main-axis justification.
 Grid composes Box and accepts equal-width column counts or CSS track definitions.
 Both use the shared spacing presets and retain native semantics and refs. See
-the [component documentation](docs/ui/flex-and-grid.md). Completion becomes
-effective after owner merge and confirmation.
+the [component documentation](docs/ui/flex-and-grid.md). The confirmed merge made UI-025 eligible and brought the completed count to twenty-seven.
 
 ### Verification and recovery
 
@@ -2136,3 +2135,40 @@ labeled Grid columns control. A Chromium manager test changes Flex direction to
 column and Grid columns to one, verifying the preview updates independently.
 All 66 unit tests and 20 visual tests passed. The existing screenshots matched.
 Lint, typecheck, Storybook static build, formatting, and whitespace checks passed.
+
+## UI-025 — Implement Container and Spacer
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `25/rittick-sdk/ui/implement-container-and-spacer` starts at
+`8084ae81c57ab0f91e58aaf2883f8f96ca35a87f`, synchronized main. The verified UI-024 merge is in its ancestry and the
+base also includes the Storybook Controls follow-ups.
+
+Container composes Box with width presets, logical centering, and the responsive
+gutter rule. Spacer is decorative and supports a fixed logical length or flex
+growth. See the [component documentation](docs/ui/container-and-spacer.md).
+Completion becomes effective after owner merge and confirmation.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 70 tests
+  with 100% coverage in scope. Tests cover native semantics, width presets,
+  gutter opt-out, fixed and flexible spacers, refs, and SSR. Lint, formatting,
+  typecheck, targeted strict checking of updated tests, workspace validation,
+  package build and verification, and Git whitespace checks passed.
+- The 84-file packed React consumer passed in Windows Chromium 160.0.8195.19.
+  It verified the width cap, responsive gutters, fixed spacer height, and
+  flexible growth. The initial check expected 24px at the large breakpoint.
+  The existing gutter rule correctly computes 32px, and the corrected test
+  passed. Archive SHA-256
+  `fe72e9399d392d8687b4405da5c7d976625eda982bc2c023222df274425abf1c`.
+- All 30 visual tests passed in comparison mode. The 27 prior tests passed
+  unchanged. The three new tests cover light and dark baselines, layout at
+  320 CSS pixels, and live gutter and spacer-size controls. Storybook static
+  build and startup smoke on port 6196 passed.
+- Browser checks used Windows Chromium. Node 22, Firefox, WebKit, other
+  platforms, and broader release checks were outside this run.
+
+Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
+to reproduce. Open **Components → Container and Spacer** in Storybook. Apply
+review corrections to the same PR.

@@ -1,0 +1,14 @@
+[data-rittick-container-frame] {
+  inline-size: 100%;
+  margin-inline: auto;
+}
+
+[data-rittick-spacer="flexible"] {
+  flex: 1 1 0%;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+[data-rittick-spacer="fixed"] {
+  flex: 0 0 auto;
+}

@@ -4,6 +4,7 @@ import {
   Button,
   ButtonGroup,
   Code,
+  Container,
   Flex,
   Grid,
   Heading,
@@ -14,6 +15,7 @@ import {
   Label,
   Link,
   Separator,
+  Spacer,
   Stack,
   Text,
   ThemeProvider,
@@ -151,6 +153,14 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
           <Text>Completed</Text>
         </Grid>
       </Flex>
+      <Container as="section" aria-label="Container layout" maxWidth="sm">
+        <Spacer size={12} />
+        <Flex>
+          <Text>First</Text>
+          <Spacer />
+          <Text>Last</Text>
+        </Flex>
+      </Container>
     </main>
   );
 }

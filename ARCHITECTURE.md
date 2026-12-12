@@ -670,6 +670,13 @@ and justification. `Grid` composes Box for semantic elements and typed refs,
 with equal-width numeric columns or CSS track definitions and item alignment.
 Both share the stack gap rules. See the [Flex and Grid documentation](docs/ui/flex-and-grid.md).
 
+### Container and Spacer — UI-025
+
+`Container` composes Box with maximum-width presets, logical centering, and
+the responsive inline gutters introduced in UI-013. `Spacer` is a decorative
+div with either a fixed logical length or flex growth. See the
+[Container and Spacer documentation](docs/ui/container-and-spacer.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

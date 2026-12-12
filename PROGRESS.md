@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **26**
+- Completed: **27**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **168**
-- Overall completion: **13.33%**
+- Planned: **167**
+- Overall completion: **13.85%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-023 — Implement Stack, HStack and VStack**
-- Current active story: **UI-024 — Implement Flex and Grid**
-- Next eligible after UI-024 completion: **UI-025 — Implement Container and Spacer**
+- Last completed story: **UI-024 — Implement Flex and Grid**
+- Current active story: **UI-025 — Implement Container and Spacer**
+- Next eligible after UI-025 completion: **UI-026 — Implement Card and composable subcomponents**
 
 ## Story summary
 
@@ -49,7 +49,8 @@
 | UI-021  | Implement ButtonGroup and ToggleButton                                         | Completed |
 | UI-022  | Implement Box and Separator                                                    | Completed |
 | UI-023  | Implement Stack, HStack and VStack                                             | Completed |
-| UI-024  | Implement Flex and Grid                                                        | Verified  |
+| UI-024  | Implement Flex and Grid                                                        | Completed |
+| UI-025  | Implement Container and Spacer                                                 | Verified  |
 
 ---
 
@@ -704,9 +705,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-024 — Implement Flex and Grid
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added Flex alignment and wrapping and Grid track configuration, with shared spacing and native element semantics.
+- PR #26 merged at `f104954b52bfbc587bb641fd359781997ebdfdf1`. Its tree matches final reviewed implementation `3249c6057afc78ec9a22ff4f94c25f9630c132b9`.
+
+## UI-025 — Implement Container and Spacer
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added centered containers with width presets and responsive gutters and decorative fixed or flexible spacers.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -749,7 +757,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-025 — Implement Container and Spacer**, after
-UI-024 is merged and verified.
+**UI-026 — Implement Card and composable subcomponents**, after
+UI-025 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

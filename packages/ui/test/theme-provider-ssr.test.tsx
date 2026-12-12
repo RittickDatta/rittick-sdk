@@ -8,6 +8,7 @@ import {
   Button,
   ButtonGroup,
   Code,
+  Container,
   Flex,
   Grid,
   Heading,
@@ -18,6 +19,7 @@ import {
   Label,
   Link,
   Separator,
+  Spacer,
   Text,
   ThemeProvider,
   ToggleButton,
@@ -165,5 +167,17 @@ it("server-renders native layout elements and grid track definitions", () => {
   expect(markup).toMatch(/^<section [^>]*data-rittick-stack="row"/u);
   expect(markup).toMatch(
     /<article [^>]*data-rittick-grid=""[^>]*grid-template-columns:repeat\(2, minmax\(0, 1fr\)\)/u,
+  );
+});
+
+it("server-renders the container element and a decorative fixed spacer", () => {
+  const markup = renderToString(
+    <Container as="main">
+      <Spacer size="1rem" />
+    </Container>,
+  );
+  expect(markup).toMatch(/^<main [^>]*data-rittick-container=""/u);
+  expect(markup).toMatch(
+    /<div aria-hidden="true" data-rittick-spacer="fixed" style="block-size:1rem"><\/div>/u,
   );
 });
