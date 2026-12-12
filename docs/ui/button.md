@@ -42,7 +42,7 @@ while preserving the accessible button name. Provide an accessible name
 when the button has no visible text.
 
 Button uses the shared style recipes, brand font, semantic colors, visible
-keyboard focus, and a 24 CSS pixel minimum target. It follows the existing
+keyboard focus, and a 24 CSS pixel minimum target. Button labels stay plain on hover. It follows the existing
 reduced-motion and forced-colors treatments. The
 [Button stories](../../packages/ui/src/button.stories.tsx) show all six styles
 in light and dark modes.

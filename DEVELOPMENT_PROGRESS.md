@@ -1921,3 +1921,15 @@ owner merge and confirmation.
 Reproduce with `npm run test:coverage`, `npm run check:consumer`, and
 `npm run test:visual`. Open **Components → Button** in Storybook for light
 and dark examples. Apply review corrections to the existing PR.
+
+### Review correction
+
+Button labels remain undecorated on hover. The Button stylesheet overrides the
+shared recipe's underline while retaining the focus outline. Both Button variants
+passed the no-underline assertion across all six styles in both modes. Updated
+the two Button baselines and preserved the seven existing visual regressions.
+
+The corrected branch passed 45 tests, nine visual tests in comparison mode, lint,
+typecheck, workspace validation, package verification, and the packed React
+consumer in Windows Chromium 160.0.8195.19. The corrected tarball SHA-256 was
+`b2c56a46343581e1abc4742c720ab1a91e6386faff4bd8367cc23120909ac50b`.

@@ -30,9 +30,11 @@ for (const mode of ["light", "dark"]) {
       await expect(save).toHaveAttribute("data-test-activations", "2");
       await save.hover();
       await expect(save).toHaveCSS("outline-style", "solid");
-      await expect(save).toHaveCSS("text-decoration-line", "underline");
+      await expect(save).toHaveCSS("text-decoration-line", "none");
       await page.keyboard.press("Tab");
       await expect(preview).toBeFocused();
+      await preview.hover();
+      await expect(preview).toHaveCSS("text-decoration-line", "none");
     }
 
     const save = panels.first().getByRole("button", { name: "Save changes" });

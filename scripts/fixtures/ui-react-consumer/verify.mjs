@@ -92,7 +92,7 @@ try {
     await control.hover();
     assert.equal(
       await control.evaluate((element) => globalThis.getComputedStyle(element).textDecorationLine),
-      "underline",
+      "none",
     );
     await page.mouse.move(0, 0);
     const loading = page.getByRole("button", { name: "Saving" });
