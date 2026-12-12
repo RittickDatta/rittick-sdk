@@ -1,4 +1,4 @@
-import { ThemeProvider, useTheme, useVisualStyle } from "@rittick/ui";
+import { Heading, Text, ThemeProvider, useTheme, useVisualStyle } from "@rittick/ui";
 import type { ResolvedColorMode, VisualStyle } from "@rittick/ui";
 import "@rittick/ui/styles.css";
 import { useState } from "react";
@@ -15,7 +15,7 @@ const styles: readonly VisualStyle[] = [
 ];
 
 function StyleReadout() {
-  return <p>Nested style: {useVisualStyle()}</p>;
+  return <Text tone="muted">Nested style: {useVisualStyle()}</Text>;
 }
 
 function ThemeExample({ onToggle }: { onToggle: () => void }) {
@@ -35,9 +35,11 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
 
   return (
     <main data-rittick-theme data-rittick-container style={variables}>
-      <h1>Packed UI consumer</h1>
+      <Heading as="h1" size="lg" visualStyle="cyberpunk">
+        Packed UI consumer
+      </Heading>
       <output aria-label="Color mode">{resolvedColorMode}</output>
-      <p>Default style: {visualStyle}</p>
+      <Text>Default style: {visualStyle}</Text>
       <ThemeProvider visualStyle="glassmorphism">
         <StyleReadout />
       </ThemeProvider>

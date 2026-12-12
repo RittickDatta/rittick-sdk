@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **17**
+- Completed: **18**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **177**
-- Overall completion: **8.72%**
+- Planned: **176**
+- Overall completion: **9.23%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-015B`
-- Current active story: `UI-015C` (verified, awaiting merge)
-- Next eligible after UI-015C completion: `UI-016`
-- Latest verified merge: `8d5c15067fb3bfe4174f09954b4db3c4eec63091`
+- Last completed story: `UI-015C`
+- Current active story: `UI-016` (verified, awaiting merge)
+- Next eligible after UI-016 completion: `UI-017`
+- Latest verified merge: `4a56f4d1b5bc890784513aeabc4520093fc4f694`
 
 ---
 
@@ -1735,7 +1735,7 @@ Apply review corrections to the existing PR.
 
 ## UI-015C — Build visual-style showcase, brand consistency and regression tests
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** PR #17 merged at `4a56f4d1b5bc890784513aeabc4520093fc4f694`. Its tree matches verified implementation `f0f38ce85a9a33f340b67694bdb6a48249ccba06`.
 
 Branch `15c/rittick-sdk/ui/build-visual-style-showcase-and-regression-tests` starts at
 `8d5c15067fb3bfe4174f09954b4db3c4eec63091`, the verified UI-015B merge. Local main was
@@ -1744,7 +1744,7 @@ fast-forwarded. The story PR and branch history identify the implementation comm
 Storybook compares a single set of controls across all six styles in both modes and
 under a custom brand. The development-only Playwright suite checks the production
 stylesheet through static Storybook and compares gallery and interaction baselines.
-Completion becomes effective after owner merge and confirmation.
+The confirmed merge made UI-016 eligible and brought the completed count to eighteen.
 
 ### Verification and recovery
 
@@ -1770,3 +1770,43 @@ Open **Development → Visual Style Showcase** for the four stories. Inspect ima
 diffs under `test-results/visual` on failure. On the baseline platform, review
 intentional changes after `npm run test:visual -- --update-snapshots`, then rerun
 `npm run test:visual` in comparison mode. Apply review corrections to the same PR.
+
+## UI-016 — Implement Text and Heading
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `16/rittick-sdk/ui/implement-text-and-heading` starts at
+`4a56f4d1b5bc890784513aeabc4520093fc4f694`, the verified UI-015C merge. Local main was
+fast-forwarded. The story PR and branch history identify the implementation commit.
+
+The root entry point exports native Text and Heading components and their prop types.
+They use the shared theme scope, scoped compiled typography recipes, native element
+semantics, and forwarded React 19 refs. [Typography documentation](docs/ui/typography.md)
+covers the public API and both Storybook modes. Completion becomes effective after
+owner merge and confirmation.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm test` and `npm run test:coverage` passed
+  all 32 tests, with 100% coverage in the configured scope. The new tests cover
+  native tags and roles, size independence, attributes and refs, theme overrides,
+  inline styles, and server rendering. Lint, formatting, workspace validation,
+  typecheck, build, package checks, and Git whitespace checks passed.
+- The 33-file packed React consumer passed in Chromium 160.0.8195.19. It verified
+  public ESM and declaration resolution, native heading semantics, computed size,
+  Cyberpunk tracking, muted colors in both modes, and prior browser regressions.
+  The archive SHA-256 was
+  `a7ff93f6303d86e3ec5232186f30e043c57591b5a4673a2e621822a9f1ff858a`.
+  Explicit return types reduced the initially oversized inferred Text declaration
+  to 579 bytes.
+- All seven UI-015C visual tests passed against the existing baselines. Both new
+  Typography stories rendered all six styles at 320 CSS pixels without horizontal
+  overflow in Windows Chromium. Storybook static build passed. The first startup
+  smoke found port 6006 occupied. The smoke passed on port 6196.
+- Browser checks used Windows Chromium. Node 22, Firefox, WebKit, other operating
+  systems, and broader accessibility and release matrices were outside this run.
+
+Run `npm run check:consumer` and `npm run test:visual` after installing Playwright
+Chromium. Open **Components → Typography** in Storybook. If its default port is
+occupied, run `npm run storybook -- --smoke-test --ci --exact-port --port 6196`
+or select another free port. Apply review corrections to the existing PR.

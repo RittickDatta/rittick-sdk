@@ -2,7 +2,7 @@
 
 import { renderToString } from "react-dom/server";
 import { expect, it } from "vitest";
-import { ThemeProvider, useTheme, useVisualStyle } from "../src/index.js";
+import { Heading, Text, ThemeProvider, useTheme, useVisualStyle } from "../src/index.js";
 
 import { ThemePortal } from "../src/theme/theme-portal.js";
 
@@ -33,4 +33,18 @@ it("omits the portal from the server markup without browser globals", () => {
       </ThemeProvider>,
     ),
   ).toBe("<span>light claymorphism</span>");
+});
+
+it("renders native typography elements and style scopes without browser globals", () => {
+  const markup = renderToString(
+    <ThemeProvider colorMode="dark">
+      <Heading as="h1">Heading</Heading>
+      <Text as="span" tone="muted">
+        Description
+      </Text>
+    </ThemeProvider>,
+  );
+  expect(markup).toMatch(/<h1 [^>]*data-rittick-typography="heading"[^>]*>Heading<\/h1>/u);
+  expect(markup).toMatch(/<span [^>]*data-rittick-tone="muted"[^>]*>Description<\/span>/u);
+  expect(markup).toContain('data-rittick-color-mode="dark"');
 });

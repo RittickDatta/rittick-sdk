@@ -40,6 +40,7 @@ for (const dependency of ["react", "react-dom", "tailwindcss", "@tailwindcss/cli
 }
 
 const expectedFiles = [
+  "components",
   "index.d.ts",
   "index.js",
   "index.js.map",
@@ -58,6 +59,15 @@ assert.ok(existsSync(distDirectory), "Build output is missing. Run npm run build
 const actualFiles = readdirSync(fileURLToPath(distDirectory)).sort();
 
 assert.deepEqual(actualFiles, expectedFiles, "Unexpected files in the UI-003 build output");
+const componentFiles = readdirSync(fileURLToPath(new URL("components/", distDirectory))).sort();
+assert.deepEqual(componentFiles, [
+  "heading.d.ts",
+  "heading.js",
+  "heading.js.map",
+  "text.d.ts",
+  "text.js",
+  "text.js.map",
+]);
 const themeFiles = readdirSync(fileURLToPath(new URL("theme/", distDirectory))).sort();
 assert.deepEqual(themeFiles, [
   "color-modes.d.ts",
@@ -114,6 +124,16 @@ assert.deepEqual(
     "[data-rittick-appearance=control]:disabled",
     "[data-rittick-appearance=field]:disabled",
     "[data-rittick-appearance=field][aria-invalid=true]:enabled",
+    "[data-rittick-typography]",
+    "[data-rittick-typography][data-rittick-tone=muted]",
+    "[data-rittick-typography=text]",
+    "[data-rittick-typography=text][data-rittick-size=sm]",
+    "[data-rittick-typography=text][data-rittick-size=lg]",
+    "[data-rittick-typography=heading]",
+    "[data-rittick-typography=heading][data-rittick-size=sm]",
+    "[data-rittick-typography=heading][data-rittick-size=lg]",
+    "[data-rittick-typography=heading][data-rittick-visual-style=cyberpunk]",
+    "[data-rittick-typography=heading][data-rittick-visual-style=neubrutalism]",
     "[data-rittick-theme]",
     "[data-rittick-container]",
     "[data-rittick-focus]:focus-visible",
@@ -143,7 +163,13 @@ assert.ok(sourceMap.sources.includes("../src/index.ts"));
 
 const publicModule = await import("@rittick/ui");
 
-assert.deepEqual(Object.keys(publicModule).sort(), ["ThemeProvider", "useTheme", "useVisualStyle"]);
+assert.deepEqual(Object.keys(publicModule).sort(), [
+  "Heading",
+  "Text",
+  "ThemeProvider",
+  "useTheme",
+  "useVisualStyle",
+]);
 
 await assert.rejects(import("@rittick/ui/dist/index.js"), {
   code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
@@ -169,6 +195,12 @@ await assert.rejects(import("@rittick/ui/dist/theme/visual-style-recipe.js"), {
 
 for (const module of ["theme-portal", "theme-scope"]) {
   await assert.rejects(import(`@rittick/ui/dist/theme/${module}.js`), {
+    code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+  });
+}
+
+for (const component of ["heading", "text"]) {
+  await assert.rejects(import(`@rittick/ui/dist/components/${component}.js`), {
     code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
   });
 }
