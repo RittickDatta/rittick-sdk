@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **24**
+- Completed: **25**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **170**
-- Overall completion: **12.31%**
+- Planned: **169**
+- Overall completion: **12.82%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-021 — Implement ButtonGroup and ToggleButton**
-- Current active story: **UI-022 — Implement Box and Separator**
-- Next eligible after UI-022 completion: **UI-023 — Implement Stack, HStack and VStack**
+- Last completed story: **UI-022 — Implement Box and Separator**
+- Current active story: **UI-023 — Implement Stack, HStack and VStack**
+- Next eligible after UI-023 completion: **UI-024 — Implement Flex and Grid**
 
 ## Story summary
 
@@ -47,7 +47,8 @@
 | UI-019  | Implement Button                                                               | Completed |
 | UI-020  | Implement Icon and IconButton                                                  | Completed |
 | UI-021  | Implement ButtonGroup and ToggleButton                                         | Completed |
-| UI-022  | Implement Box and Separator                                                    | Verified  |
+| UI-022  | Implement Box and Separator                                                    | Completed |
+| UI-023  | Implement Stack, HStack and VStack                                             | Verified  |
 
 ---
 
@@ -688,9 +689,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-022 — Implement Box and Separator
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added a semantic layout wrapper with padding presets and a native separator with two orientations.
+- PR #24 merged at `df9981aaa8db30236686ff98acb377719d1a3c77`. Its tree matches implementation `298c9a9500df7bc38f2d758346a648cf279c2cb7`.
+
+## UI-023 — Implement Stack, HStack and VStack
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added Box-based stack primitives with fixed-axis variants, spacing presets, and optional wrapping.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -733,7 +741,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-023 — Implement Stack, HStack and VStack**, after
-UI-022 is merged and verified.
+**UI-024 — Implement Flex and Grid**, after
+UI-023 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

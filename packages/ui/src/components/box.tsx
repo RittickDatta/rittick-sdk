@@ -1,7 +1,8 @@
 import { createElement } from "react";
 import type { ComponentPropsWithRef, ReactElement } from "react";
 
-type BoxElement = "div" | "section" | "article" | "aside" | "header" | "footer" | "main" | "nav";
+export type BoxElement =
+  "div" | "section" | "article" | "aside" | "header" | "footer" | "main" | "nav";
 
 export type BoxProps<Element extends BoxElement = "div"> = {
   readonly as?: Element;

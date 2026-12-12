@@ -5,17 +5,20 @@ import {
   ButtonGroup,
   Code,
   Heading,
+  HStack,
   Icon,
   IconButton,
   Kbd,
   Label,
   Link,
   Separator,
+  Stack,
   Text,
   ThemeProvider,
   ToggleButton,
   useTheme,
   useVisualStyle,
+  VStack,
 } from "@rittick/ui";
 import type { ResolvedColorMode, VisualStyle } from "@rittick/ui";
 import "@rittick/ui/styles.css";
@@ -118,6 +121,22 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
           <Text as="span">10 GB</Text>
         </Box>
       </Box>
+      <VStack as="section" aria-label="Workspace layout" gap="lg">
+        <Text>Workspace</Text>
+        <HStack
+          role="group"
+          aria-label="Workspace indicators"
+          gap="sm"
+          wrap
+          style={{ maxWidth: "8rem" }}
+        >
+          <Text as="span">Data ready</Text>
+          <Text as="span">Sync complete</Text>
+        </HStack>
+        <Stack direction="row" gap="none">
+          Team activity
+        </Stack>
+      </VStack>
     </main>
   );
 }

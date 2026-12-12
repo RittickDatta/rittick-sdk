@@ -656,6 +656,13 @@ renders a native rule using the theme border color and supports vertical
 orientation and decorative presentation. Their compiled styles use private
 opt-in selectors. See the [Box and Separator documentation](docs/ui/box-and-separator.md).
 
+### Stack, HStack, and VStack — UI-023
+
+`Stack` composes Box and adds row or column layout, spacing presets, and opt-in
+wrapping through scoped CSS. `HStack` and `VStack` select a fixed axis. These
+primitives preserve native semantics, DOM order, and ref types. See the
+[Stack documentation](docs/ui/stack.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

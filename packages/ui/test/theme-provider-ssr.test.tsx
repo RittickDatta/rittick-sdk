@@ -9,6 +9,7 @@ import {
   ButtonGroup,
   Code,
   Heading,
+  HStack,
   Icon,
   IconButton,
   Kbd,
@@ -20,6 +21,7 @@ import {
   ToggleButton,
   useTheme,
   useVisualStyle,
+  VStack,
 } from "../src/index.js";
 
 import { ThemePortal } from "../src/theme/theme-portal.js";
@@ -134,4 +136,18 @@ it("server-renders the selected Box element and separator semantics", () => {
   );
   expect(markup).toMatch(/^<section [^>]*aria-label="Overview"/u);
   expect(markup).toMatch(/<hr [^>]*aria-orientation="vertical"/u);
+});
+
+it("server-renders semantic stack elements with their respective axes", () => {
+  const markup = renderToString(
+    <VStack as="section" aria-label="Overview">
+      <HStack gap="sm" wrap>
+        Actions
+      </HStack>
+    </VStack>,
+  );
+  expect(markup).toMatch(/^<section [^>]*data-rittick-stack="column"/u);
+  expect(markup).toMatch(
+    /<div [^>]*data-rittick-stack="row"[^>]*data-rittick-gap="sm"[^>]*data-rittick-wrap=""[^>]*>Actions<\/div>/u,
+  );
 });
