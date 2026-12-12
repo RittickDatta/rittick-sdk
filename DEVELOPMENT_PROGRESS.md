@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **25**
+- Completed: **26**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **169**
-- Overall completion: **12.82%**
+- Planned: **168**
+- Overall completion: **13.33%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-022`
-- Current active story: `UI-023` (verified, awaiting merge)
-- Next eligible after UI-023 completion: `UI-024`
-- Latest verified merge: `df9981aaa8db30236686ff98acb377719d1a3c77`
+- Last completed story: `UI-023`
+- Current active story: `UI-024` (verified, awaiting merge)
+- Next eligible after UI-024 completion: `UI-025`
+- Latest verified merge: `c5ad27a70c3c74f45103ee90e39c28a87652ecf0`
 
 ---
 
@@ -2048,7 +2048,7 @@ corrections to the existing PR.
 
 ## UI-023 — Implement Stack, HStack and VStack
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** PR #25 merged at `c5ad27a70c3c74f45103ee90e39c28a87652ecf0`. Its tree matches verified implementation `7716689da4baf10c29073316cfbddcb6b304151d`.
 
 Branch `23/rittick-sdk/ui/implement-stack-hstack-and-vstack` starts at
 `df9981aaa8db30236686ff98acb377719d1a3c77`, the verified UI-022 merge. Local main was
@@ -2057,7 +2057,7 @@ fast-forwarded. The story PR and branch history identify the implementation comm
 Stack composes Box to retain selectable native semantics, padding, attributes,
 and element-specific refs. HStack and VStack select a fixed axis. Shared
 scoped CSS sets direction, gap, and optional wrapping. See the [Stack documentation](docs/ui/stack.md).
-Completion becomes effective after owner merge and confirmation.
+The confirmed merge made UI-024 eligible and brought the completed count to twenty-six.
 
 ### Verification and recovery
 
@@ -2081,3 +2081,48 @@ Completion becomes effective after owner merge and confirmation.
 Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
 to reproduce. Open **Components → Stack** in Storybook. Apply review corrections
 to the same PR.
+
+## UI-024 — Implement Flex and Grid
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `24/rittick-sdk/ui/implement-flex-and-grid` starts at
+`c5ad27a70c3c74f45103ee90e39c28a87652ecf0`, the verified UI-023 merge. Local main was
+fast-forwarded. The story PR and branch history identify the implementation commit.
+
+Flex composes Stack and adds cross-axis alignment and main-axis justification.
+Grid composes Box and accepts equal-width column counts or CSS track definitions.
+Both use the shared spacing presets and retain native semantics and refs. See
+the [component documentation](docs/ui/flex-and-grid.md). Completion becomes
+effective after owner merge and confirmation.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 66 tests
+  with 100% coverage in scope. Tests cover defaults, direction, alignment,
+  numeric and CSS track templates, fallback for an invalid count, native
+  semantics and refs, and server rendering. Lint, formatting, typecheck,
+  targeted strict checking of updated tests, workspace validation, build,
+  package verification, and Git whitespace checks passed.
+- The packed React consumer passed in Windows Chromium 160.0.8195.19 and
+  verified computed Flex alignment and two equal Grid tracks. The 78-file
+  archive SHA-256 was
+  `358df2a11065b83cb92527be969c55bcc3c6e5efb83f0ad9803b119a3cccb32a`.
+- All 19 visual tests passed in comparison mode. Two new baselines cover the
+  six styles in light and dark, with a two-to-one-column Grid reflow check at
+  320 CSS pixels. The 17 prior tests passed with unchanged baselines.
+  Storybook static build and startup smoke on port 6196 passed.
+- Browser checks used Windows Chromium. Node 22, Firefox, WebKit, other
+  platforms, and broader accessibility and release matrices were outside this run.
+
+Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
+to reproduce. Open **Components → Flex and Grid** in Storybook. Apply review
+corrections to the same PR.
+
+### Review correction
+
+Connected the Storybook Flex controls to the rendered header and added a separately
+labeled Grid columns control. A Chromium manager test changes Flex direction to
+column and Grid columns to one, verifying the preview updates independently.
+All 66 unit tests and 20 visual tests passed. The existing screenshots matched.
+Lint, typecheck, Storybook static build, formatting, and whitespace checks passed.

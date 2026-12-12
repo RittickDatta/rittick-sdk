@@ -1,7 +1,6 @@
 [data-rittick-stack] {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
 }
 
 [data-rittick-stack="row"] {
@@ -12,14 +11,27 @@
   flex-wrap: wrap;
 }
 
-[data-rittick-stack][data-rittick-gap="none"] {
+[data-rittick-grid] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-rittick-stack],
+[data-rittick-grid] {
+  gap: 1rem;
+}
+
+[data-rittick-stack][data-rittick-gap="none"],
+[data-rittick-grid][data-rittick-gap="none"] {
   gap: 0;
 }
 
-[data-rittick-stack][data-rittick-gap="sm"] {
+[data-rittick-stack][data-rittick-gap="sm"],
+[data-rittick-grid][data-rittick-gap="sm"] {
   gap: 0.5rem;
 }
 
-[data-rittick-stack][data-rittick-gap="lg"] {
+[data-rittick-stack][data-rittick-gap="lg"],
+[data-rittick-grid][data-rittick-gap="lg"] {
   gap: 1.5rem;
 }

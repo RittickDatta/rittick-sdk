@@ -2,8 +2,10 @@ import type { ReactElement } from "react";
 import { Box } from "./box.js";
 import type { BoxElement, BoxProps } from "./box.js";
 
+export type LayoutGap = "none" | "sm" | "md" | "lg";
+
 type StackLayoutProps<Element extends BoxElement> = BoxProps<Element> & {
-  readonly gap?: "none" | "sm" | "md" | "lg";
+  readonly gap?: LayoutGap;
   readonly wrap?: boolean;
 };
 

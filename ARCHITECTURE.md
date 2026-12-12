@@ -663,6 +663,13 @@ wrapping through scoped CSS. `HStack` and `VStack` select a fixed axis. These
 primitives preserve native semantics, DOM order, and ref types. See the
 [Stack documentation](docs/ui/stack.md).
 
+### Flex and Grid — UI-024
+
+`Flex` composes Stack for axis, gap, and wrapping, with explicit alignment
+and justification. `Grid` composes Box for semantic elements and typed refs,
+with equal-width numeric columns or CSS track definitions and item alignment.
+Both share the stack gap rules. See the [Flex and Grid documentation](docs/ui/flex-and-grid.md).
+
 ## Toolchain baseline
 
 ### UI test tooling
