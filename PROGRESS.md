@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **16**
+- Completed: **17**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **178**
-- Overall completion: **8.21%**
+- Planned: **177**
+- Overall completion: **8.72%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-015A — Implement six visual-style token systems and component appearance recipes**
-- Current active story: **UI-015B — Implement visual-style inheritance, per-component overrides and portal support**
-- Next eligible after UI-015B completion: **UI-015C — Build visual-style showcase, brand consistency and regression tests**
+- Last completed story: **UI-015B — Implement visual-style inheritance, per-component overrides and portal support**
+- Current active story: **UI-015C — Build visual-style showcase, brand consistency and regression tests**
+- Next eligible after UI-015C completion: **UI-016 — Implement Text and Heading**
 
 ## Story summary
 
@@ -39,7 +39,8 @@
 | UI-014  | Create component documentation and visual-style showcase template              | Completed |
 | UI-015  | Validate package in a clean React consumer application                         | Completed |
 | UI-015A | Implement six visual-style token systems and component appearance recipes      | Completed |
-| UI-015B | Implement visual-style inheritance, per-component overrides and portal support | Verified  |
+| UI-015B | Implement visual-style inheritance, per-component overrides and portal support | Completed |
+| UI-015C | Build visual-style showcase, brand consistency and regression tests            | Verified  |
 
 ---
 
@@ -622,10 +623,18 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-015B — Implement visual-style inheritance, per-component overrides and portal support
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added internal theme scope attributes and a themed portal for the default body or a custom host.
 - The React theme and portal-local CSS values stay synchronized when theme preferences change.
+- PR #16 merged at `8d5c15067fb3bfe4174f09954b4db3c4eec63091`. Its tree matches implementation `fbee56063efb863306c2d0ce59f011c7e331343a`.
+
+## UI-015C — Build visual-style showcase, brand consistency and regression tests
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Expanded Storybook with default and custom brand comparisons in light and dark modes.
+- Added Playwright visual baselines and browser checks for all six styles.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -661,14 +670,14 @@ The completed foundation provides:
 Not yet implemented:
 
 - React UI components.
-- Visual regression coverage and integration with future overlay components.
+- Broader component and brand-theme visual regression coverage and integration with future overlay components.
 - Full React component-suite and SSR consumer validation.
 - Authentication package.
 - CI and publishing workflows.
 
 ## Next story
 
-**UI-015C — Build visual-style showcase, brand consistency and regression tests**, after
-UI-015B is merged and verified.
+**UI-016 — Implement Text and Heading**, after
+UI-015C is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

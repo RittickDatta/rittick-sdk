@@ -556,8 +556,7 @@ Storybook's **Development → Visual Style Showcase** has Light and Dark stories
 `VisualStyleShowcase` template in `packages/ui/.storybook/visual-style-showcase.tsx` renders
 the same example within six independent provider scopes in a responsive comparison grid.
 Substitute a component story's own example through `renderExample`. The reference story
-uses the production surface, control, and field recipes in both modes. The visual regression
-gallery follows in UI-015C.
+uses the production surface, control, and field recipes in both modes.
 
 The Markdown template, Storybook helper, and stories are development artifacts. The public
 JavaScript and CSS exports and the packed UI contents are unchanged.
@@ -575,6 +574,27 @@ Use an installed Playwright Chromium browser, install it with
 `npm run check:consumer -- --install-browser`, or set `RITTICK_BROWSER_CHANNEL=msedge` for an
 existing Edge installation. The check reports the archive hash and retains its temporary
 directory when a check fails. It removes the directory after success.
+
+### Showcase and visual regression — UI-015C
+
+Storybook adds **Branded Light** and **Branded Dark** alongside the default stories.
+The same six panels expose the effective primary and accent colors, body and mono
+typography, and semantic invalid state. This keeps brand consistency visible
+while style recipes supply the appearance.
+
+Run `npx playwright install chromium` after `npm ci`, then `npm run test:visual`.
+The development-only suite builds and serves static Storybook. It checks computed
+brand values and style differences, captures both modes and brands, and compares
+focused and hovered controls for each style. A narrow-screen case covers reduced
+motion, forced colors, visible focus, and single-column reflow.
+
+Baselines in `scripts/visual/baselines/win32` use the Playwright-pinned headless
+Chromium on Windows. Snapshots are platform-specific because native fonts and
+controls render differently across operating systems. On the baseline platform,
+use `npm run test:visual -- --update-snapshots` for intentional changes, inspect
+the PNG changes, then run comparison mode again. Failure artifacts are written
+under `test-results/visual`. Broader browser, component, and release matrices remain
+separate roadmap work.
 
 ## Toolchain baseline
 

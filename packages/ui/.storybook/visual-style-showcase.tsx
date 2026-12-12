@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ThemeProvider, useTheme } from "../src/index.js";
-import type { ResolvedColorMode, VisualStyle } from "../src/index.js";
+import type { BrandTokens, ResolvedColorMode, VisualStyle } from "../src/index.js";
 
 const visualStyles = {
   claymorphism: "Claymorphism",
@@ -13,6 +13,7 @@ const visualStyles = {
 
 interface VisualStyleShowcaseProps {
   colorMode: ResolvedColorMode;
+  brand?: Partial<BrandTokens>;
   renderExample: () => ReactNode;
 }
 
@@ -58,9 +59,9 @@ function ShowcaseGrid({ renderExample }: Pick<VisualStyleShowcaseProps, "renderE
   );
 }
 
-export function VisualStyleShowcase({ colorMode, renderExample }: VisualStyleShowcaseProps) {
+export function VisualStyleShowcase({ colorMode, brand, renderExample }: VisualStyleShowcaseProps) {
   return (
-    <ThemeProvider colorMode={colorMode}>
+    <ThemeProvider colorMode={colorMode} {...(brand ? { brand } : {})}>
       <ShowcaseGrid renderExample={renderExample} />
     </ThemeProvider>
   );
