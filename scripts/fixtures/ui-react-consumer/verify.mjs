@@ -77,7 +77,9 @@ try {
       ["rgba(0, 0, 0, 0)", "content-box"],
     );
 
-    const controls = scope.locator('[data-rittick-appearance="control"]:enabled');
+    const controls = scope.locator(
+      '[data-rittick-appearance="control"]:enabled:not([data-rittick-icon-button])',
+    );
     const appearances = () =>
       controls.evaluateAll((elements) =>
         elements.map((element) => {
@@ -161,6 +163,15 @@ try {
     );
     await page.keyboard.press("Enter");
     await page.waitForURL(/#email-field$/u);
+    const iconButton = page.getByRole("button", { name: "Add item", exact: true });
+    const iconSize = await iconButton.boundingBox();
+    assert.ok(iconSize && iconSize.width >= 24);
+    assert.equal(iconSize.width, iconSize.height);
+    assert.equal(await iconButton.locator("svg").getAttribute("aria-hidden"), "true");
+    const busyIcon = page.getByRole("button", { name: "Adding item" });
+    assert.ok(await busyIcon.isDisabled());
+    assert.equal(await busyIcon.getAttribute("aria-busy"), "true");
+    assert.equal(await busyIcon.locator("svg").isVisible(), false);
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);

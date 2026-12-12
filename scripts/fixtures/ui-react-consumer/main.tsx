@@ -3,6 +3,8 @@ import {
   Button,
   Code,
   Heading,
+  Icon,
+  IconButton,
   Kbd,
   Label,
   Link,
@@ -82,6 +84,23 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
       <Blockquote cite="/source" visualStyle="cyberpunk">
         A quoted example
       </Blockquote>
+      <IconButton
+        aria-label="Add item"
+        icon={
+          <Icon>
+            <path d="M12 5v14M5 12h14" />
+          </Icon>
+        }
+      />
+      <IconButton
+        aria-label="Adding item"
+        loading
+        icon={
+          <Icon>
+            <path d="M12 5v14M5 12h14" />
+          </Icon>
+        }
+      />
     </main>
   );
 }

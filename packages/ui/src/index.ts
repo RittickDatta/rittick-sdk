@@ -18,3 +18,7 @@ export { Blockquote } from "./components/blockquote.js";
 export type { BlockquoteProps } from "./components/blockquote.js";
 export { Button } from "./components/button.js";
 export type { ButtonProps } from "./components/button.js";
+export { Icon } from "./components/icon.js";
+export type { IconProps } from "./components/icon.js";
+export { IconButton } from "./components/icon-button.js";
+export type { IconButtonProps } from "./components/icon-button.js";

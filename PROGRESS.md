@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **21**
+- Completed: **22**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **173**
-- Overall completion: **10.77%**
+- Planned: **172**
+- Overall completion: **11.28%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-018 — Implement Code, Kbd and Blockquote**
-- Current active story: **UI-019 — Implement Button**
-- Next eligible after UI-019 completion: **UI-020 — Implement Icon and IconButton**
+- Last completed story: **UI-019 — Implement Button**
+- Current active story: **UI-020 — Implement Icon and IconButton**
+- Next eligible after UI-020 completion: **UI-021 — Implement ButtonGroup and ToggleButton**
 
 ## Story summary
 
@@ -44,7 +44,8 @@
 | UI-016  | Implement Text and Heading                                                     | Completed |
 | UI-017  | Implement Label and Link                                                       | Completed |
 | UI-018  | Implement Code, Kbd and Blockquote                                             | Completed |
-| UI-019  | Implement Button                                                               | Verified  |
+| UI-019  | Implement Button                                                               | Completed |
+| UI-020  | Implement Icon and IconButton                                                  | Verified  |
 
 ---
 
@@ -664,9 +665,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-019 — Implement Button
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added native Button with shared appearance recipes, solid and outline variants, three sizes, and disabled and loading states.
+- PR #21 merged at `d6f2e89ee0145bbc8ae32e7a85107365d2307721`. Its tree matches final review commit `a3d344bceae53240ddb8c1140b92458d90e192ba`.
+
+## UI-020 — Implement Icon and IconButton
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added a decorative or labeled SVG primitive and a named, square icon action that composes Button.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -701,7 +709,7 @@ The completed foundation provides:
 
 Not yet implemented:
 
-- React UI components beyond the implemented typography primitives and Button.
+- React UI components beyond the implemented typography, button, and icon primitives.
 - Broader component and brand-theme visual regression coverage and integration with future overlay components.
 - Full React component-suite and SSR consumer validation.
 - Authentication package.
@@ -709,7 +717,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-020 — Implement Icon and IconButton**, after
-UI-019 is merged and verified.
+**UI-021 — Implement ButtonGroup and ToggleButton**, after
+UI-020 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

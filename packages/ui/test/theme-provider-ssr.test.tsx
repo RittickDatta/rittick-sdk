@@ -7,6 +7,8 @@ import {
   Button,
   Code,
   Heading,
+  Icon,
+  IconButton,
   Kbd,
   Label,
   Link,
@@ -91,4 +93,19 @@ it("server-renders a busy native button with its action label", () => {
   const markup = renderToString(<Button loading>Save</Button>);
   expect(markup).toMatch(/<button [^>]*type="button" disabled="" aria-busy="true"[^>]*>Save/u);
   expect(markup).toContain('<span aria-hidden="true" data-rittick-button-loading="">');
+});
+
+it("server-renders the icon action name and a decorative SVG", () => {
+  const markup = renderToString(
+    <IconButton
+      aria-label="Add"
+      icon={
+        <Icon>
+          <path d="M12 5v14" />
+        </Icon>
+      }
+    />,
+  );
+  expect(markup).toMatch(/<button [^>]*aria-label="Add"[^>]*>/u);
+  expect(markup).toMatch(/<svg [^>]*aria-hidden="true"[^>]*>/u);
 });

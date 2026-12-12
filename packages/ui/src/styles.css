@@ -2,6 +2,7 @@
 @import "./theme/visual-styles.css" layer(rittick-appearance);
 @import "./components/typography.css" layer(rittick-typography);
 @import "./components/button.css" layer(rittick-components);
+@import "./components/icon-button.css" layer(rittick-components);
 
 @theme {
   --breakpoint-sm: 40rem;

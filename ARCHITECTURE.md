@@ -631,6 +631,14 @@ activation. Private CSS supplies two variants and three sizes, with shared focus
 motion, and minimum target rules across styles. See the
 [Button documentation](docs/ui/button.md).
 
+### Icon and IconButton — UI-020
+
+`Icon` renders caller-supplied SVG artwork with an inherited stroke color and
+decorative semantics by default. A label exposes a named image. `IconButton`
+composes Button, requires an accessible action name, and hides the icon from
+assistive technology. Scoped styles keep the target square across sizes and
+while loading. See the [Icon and IconButton documentation](docs/ui/icon-and-icon-button.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

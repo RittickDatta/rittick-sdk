@@ -1,0 +1,39 @@
+[data-rittick-icon-button] {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  line-height: 1;
+}
+
+[data-rittick-icon-button][data-rittick-size="sm"] {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+}
+
+[data-rittick-icon-button][data-rittick-size="lg"] {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+}
+
+[data-rittick-icon-slot] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+}
+
+[data-rittick-icon-button][aria-busy="true"]:has([data-rittick-button-loading])
+  [data-rittick-icon-slot] {
+  visibility: hidden;
+}
+
+[data-rittick-icon-button] [data-rittick-button-loading] {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+}
