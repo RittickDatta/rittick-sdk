@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **22**
+- Completed: **23**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **172**
-- Overall completion: **11.28%**
+- Planned: **171**
+- Overall completion: **11.79%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-019 — Implement Button**
-- Current active story: **UI-020 — Implement Icon and IconButton**
-- Next eligible after UI-020 completion: **UI-021 — Implement ButtonGroup and ToggleButton**
+- Last completed story: **UI-020 — Implement Icon and IconButton**
+- Current active story: **UI-021 — Implement ButtonGroup and ToggleButton**
+- Next eligible after UI-021 completion: **UI-022 — Implement Box and Separator**
 
 ## Story summary
 
@@ -45,7 +45,8 @@
 | UI-017  | Implement Label and Link                                                       | Completed |
 | UI-018  | Implement Code, Kbd and Blockquote                                             | Completed |
 | UI-019  | Implement Button                                                               | Completed |
-| UI-020  | Implement Icon and IconButton                                                  | Verified  |
+| UI-020  | Implement Icon and IconButton                                                  | Completed |
+| UI-021  | Implement ButtonGroup and ToggleButton                                         | Verified  |
 
 ---
 
@@ -672,9 +673,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-020 — Implement Icon and IconButton
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added a decorative or labeled SVG primitive and a named, square icon action that composes Button.
+- PR #22 merged at `836c5bb558652dec92ede2b3f813b3bb8212cbdc`. Its tree matches implementation `98b2d5e3b626a16a9b2431e009873e3b96675567`.
+
+## UI-021 — Implement ButtonGroup and ToggleButton
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added named horizontal and vertical button groups and toggles with native activation and controlled or uncontrolled pressed state.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -717,7 +725,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-021 — Implement ButtonGroup and ToggleButton**, after
-UI-020 is merged and verified.
+**UI-022 — Implement Box and Separator**, after
+UI-021 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

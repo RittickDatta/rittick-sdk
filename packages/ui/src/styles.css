@@ -3,6 +3,7 @@
 @import "./components/typography.css" layer(rittick-typography);
 @import "./components/button.css" layer(rittick-components);
 @import "./components/icon-button.css" layer(rittick-components);
+@import "./components/button-group.css" layer(rittick-components);
 
 @theme {
   --breakpoint-sm: 40rem;

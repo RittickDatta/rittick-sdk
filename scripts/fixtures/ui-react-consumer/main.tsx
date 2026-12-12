@@ -1,6 +1,7 @@
 import {
   Blockquote,
   Button,
+  ButtonGroup,
   Code,
   Heading,
   Icon,
@@ -10,6 +11,7 @@ import {
   Link,
   Text,
   ThemeProvider,
+  ToggleButton,
   useTheme,
   useVisualStyle,
 } from "@rittick/ui";
@@ -101,6 +103,10 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
           </Icon>
         }
       />
+      <ButtonGroup aria-label="Filters" orientation="vertical">
+        <ToggleButton defaultPressed>Unread</ToggleButton>
+        <ToggleButton>Starred</ToggleButton>
+      </ButtonGroup>
     </main>
   );
 }

@@ -22,3 +22,7 @@ export { Icon } from "./components/icon.js";
 export type { IconProps } from "./components/icon.js";
 export { IconButton } from "./components/icon-button.js";
 export type { IconButtonProps } from "./components/icon-button.js";
+export { ButtonGroup } from "./components/button-group.js";
+export type { ButtonGroupProps } from "./components/button-group.js";
+export { ToggleButton } from "./components/toggle-button.js";
+export type { ToggleButtonProps } from "./components/toggle-button.js";
