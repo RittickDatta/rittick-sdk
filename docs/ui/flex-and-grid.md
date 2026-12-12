@@ -44,3 +44,6 @@ to one column, which is also the fallback for invalid numeric counts.
 
 The [Storybook examples](../../packages/ui/src/flex-and-grid.stories.tsx)
 show both components in light and dark across all six visual styles.
+
+In the Storybook Controls panel, **Flex direction** rearranges the heading and
+Details button. Set **Grid columns** to **one** to stack the metric cards.

@@ -33,3 +33,25 @@ for (const mode of ["light", "dark"]) {
     }
   });
 }
+
+test("Storybook controls change Flex direction and Grid columns independently", async ({
+  page,
+}) => {
+  await page.goto("/?path=/story/components-flex-and-grid--light");
+  const preview = page.frameLocator("#storybook-preview-iframe");
+  const panel = preview.getByRole("article").first();
+  const flex = panel.locator("header");
+  const grid = panel.getByRole("region", { name: "Project metrics" });
+
+  await expect(flex).toHaveCSS("flex-direction", "row");
+  await expect(grid).toHaveCSS("grid-template-columns", /^\S+ \S+$/u);
+
+  await page.locator('input[name="control-direction"][value="column"]').check();
+  await expect(flex).toHaveCSS("flex-direction", "column");
+  await expect(grid).toHaveCSS("grid-template-columns", /^\S+ \S+$/u);
+
+  const columns = page.getByRole("row").filter({ hasText: "Grid columns" }).getByRole("combobox");
+  await columns.selectOption({ label: "one" });
+  await expect(grid).toHaveCSS("grid-template-columns", /^\S+$/u);
+  await expect(flex).toHaveCSS("flex-direction", "column");
+});

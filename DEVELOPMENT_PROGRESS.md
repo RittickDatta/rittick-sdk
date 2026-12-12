@@ -2118,3 +2118,11 @@ effective after owner merge and confirmation.
 Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
 to reproduce. Open **Components → Flex and Grid** in Storybook. Apply review
 corrections to the same PR.
+
+### Review correction
+
+Connected the Storybook Flex controls to the rendered header and added a separately
+labeled Grid columns control. A Chromium manager test changes Flex direction to
+column and Grid columns to one, verifying the preview updates independently.
+All 66 unit tests and 20 visual tests passed. The existing screenshots matched.
+Lint, typecheck, Storybook static build, formatting, and whitespace checks passed.
