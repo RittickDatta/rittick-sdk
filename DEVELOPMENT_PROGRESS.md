@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **24**
+- Completed: **25**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **170**
-- Overall completion: **12.31%**
+- Planned: **169**
+- Overall completion: **12.82%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-021`
-- Current active story: `UI-022` (verified, awaiting merge)
-- Next eligible after UI-022 completion: `UI-023`
-- Latest verified merge: `0a7fdde4af2df00c59b5120f4060b6a5b0430ee5`
+- Last completed story: `UI-022`
+- Current active story: `UI-023` (verified, awaiting merge)
+- Next eligible after UI-023 completion: `UI-024`
+- Latest verified merge: `df9981aaa8db30236686ff98acb377719d1a3c77`
 
 ---
 
@@ -2011,7 +2011,7 @@ Apply review corrections to the same PR.
 
 ## UI-022 — Implement Box and Separator
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** PR #24 merged at `df9981aaa8db30236686ff98acb377719d1a3c77`. Its tree matches verified implementation `298c9a9500df7bc38f2d758346a648cf279c2cb7`.
 
 Branch `22/rittick-sdk/ui/implement-box-and-separator` starts at
 `0a7fdde4af2df00c59b5120f4060b6a5b0430ee5`, the verified UI-021 merge. Local main was
@@ -2020,7 +2020,7 @@ fast-forwarded. The story PR and branch history identify the implementation comm
 Box retains the selected native layout element and its ref type, with opt-in
 padding presets. Separator supports visible semantic and decorative rules in
 horizontal and vertical layouts. See the [component documentation](docs/ui/box-and-separator.md).
-Completion becomes effective after owner merge and confirmation.
+The confirmed merge made UI-023 eligible and brought the completed count to twenty-five.
 
 ### Verification and recovery
 
@@ -2045,3 +2045,39 @@ Completion becomes effective after owner merge and confirmation.
 Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
 to reproduce. Use **Components → Box and Separator** in Storybook. Apply review
 corrections to the existing PR.
+
+## UI-023 — Implement Stack, HStack and VStack
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `23/rittick-sdk/ui/implement-stack-hstack-and-vstack` starts at
+`df9981aaa8db30236686ff98acb377719d1a3c77`, the verified UI-022 merge. Local main was
+fast-forwarded. The story PR and branch history identify the implementation commit.
+
+Stack composes Box to retain selectable native semantics, padding, attributes,
+and element-specific refs. HStack and VStack select a fixed axis. Shared
+scoped CSS sets direction, gap, and optional wrapping. See the [Stack documentation](docs/ui/stack.md).
+Completion becomes effective after owner merge and confirmation.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 62 tests
+  with 100% coverage in the configured scope. Tests cover default and fixed
+  axes, native elements and refs, DOM order, layout attributes and server
+  rendering. Lint, formatting, workspace validation, typecheck, targeted
+  strict checking of the updated tests, build, package checks, and Git
+  whitespace checks passed.
+- The packed React consumer passed in Windows Chromium 160.0.8195.19 and
+  verified computed directions, spacing, wrapping and public imports. The
+  72-file archive SHA-256 was
+  `f87066990284681999bdbbdf606331ab543272fca620ea4f1301fc7e26a4f4cd`.
+- All 17 visual tests passed in comparison mode, including two new stack
+  screenshots and a 320 CSS pixel wrap check in both modes. The 15 prior
+  tests passed against unchanged baselines. Storybook static build and
+  startup smoke on port 6196 passed.
+- Browser checks used Windows Chromium. Node 22, Firefox, WebKit, other
+  platforms, and broader accessibility and release checks were outside this run.
+
+Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
+to reproduce. Open **Components → Stack** in Storybook. Apply review corrections
+to the same PR.

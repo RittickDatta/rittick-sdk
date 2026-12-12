@@ -206,6 +206,32 @@ try {
       "1px",
     );
     assert.ok((await verticalRule.boundingBox()).height >= 16);
+    const column = page.getByRole("region", { name: "Workspace layout" });
+    assert.deepEqual(
+      await column.evaluate((element) => {
+        const css = globalThis.getComputedStyle(element);
+        return [css.flexDirection, css.gap];
+      }),
+      ["column", "24px"],
+    );
+    const row = page.getByRole("group", { name: "Workspace indicators" });
+    assert.deepEqual(
+      await row.evaluate((element) => {
+        const css = globalThis.getComputedStyle(element);
+        return [css.flexDirection, css.flexWrap, css.gap];
+      }),
+      ["row", "wrap", "8px"],
+    );
+    const [, second] = await row.locator("span").all();
+    const firstBox = await row.locator("span").first().boundingBox();
+    const secondBox = await second.boundingBox();
+    assert.ok(secondBox.y >= firstBox.y + firstBox.height + 8);
+    assert.equal(
+      await column
+        .getByText("Team activity")
+        .evaluate((element) => globalThis.getComputedStyle(element).gap),
+      "0px",
+    );
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);
