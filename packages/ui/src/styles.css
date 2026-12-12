@@ -4,6 +4,7 @@
 @import "./components/button.css" layer(rittick-components);
 @import "./components/icon-button.css" layer(rittick-components);
 @import "./components/button-group.css" layer(rittick-components);
+@import "./components/box-and-separator.css" layer(rittick-components);
 
 @theme {
   --breakpoint-sm: 40rem;

@@ -648,6 +648,14 @@ composes Button and exposes controlled or uncontrolled state through
 a dashed border in forced colors. See the
 [ButtonGroup and ToggleButton documentation](docs/ui/button-group-and-toggle-button.md).
 
+### Box and Separator — UI-022
+
+`Box` provides a neutral layout wrapper with a constrained set of native
+semantic tags, element-specific ref types, and optional padding. `Separator`
+renders a native rule using the theme border color and supports vertical
+orientation and decorative presentation. Their compiled styles use private
+opt-in selectors. See the [Box and Separator documentation](docs/ui/box-and-separator.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

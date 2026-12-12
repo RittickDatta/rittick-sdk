@@ -1,5 +1,6 @@
 import {
   Blockquote,
+  Box,
   Button,
   ButtonGroup,
   Code,
@@ -9,6 +10,7 @@ import {
   Kbd,
   Label,
   Link,
+  Separator,
   Text,
   ThemeProvider,
   ToggleButton,
@@ -107,6 +109,15 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
         <ToggleButton defaultPressed>Unread</ToggleButton>
         <ToggleButton>Starred</ToggleButton>
       </ButtonGroup>
+      <Box as="section" aria-label="Storage summary" padding="md">
+        <Text>Storage</Text>
+        <Separator />
+        <Box style={{ display: "flex", gap: "0.5rem" }}>
+          <Text as="span">5 GB</Text>
+          <Separator orientation="vertical" decorative />
+          <Text as="span">10 GB</Text>
+        </Box>
+      </Box>
     </main>
   );
 }
