@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **23**
+- Completed: **24**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **171**
-- Overall completion: **11.79%**
+- Planned: **170**
+- Overall completion: **12.31%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-020 — Implement Icon and IconButton**
-- Current active story: **UI-021 — Implement ButtonGroup and ToggleButton**
-- Next eligible after UI-021 completion: **UI-022 — Implement Box and Separator**
+- Last completed story: **UI-021 — Implement ButtonGroup and ToggleButton**
+- Current active story: **UI-022 — Implement Box and Separator**
+- Next eligible after UI-022 completion: **UI-023 — Implement Stack, HStack and VStack**
 
 ## Story summary
 
@@ -46,7 +46,8 @@
 | UI-018  | Implement Code, Kbd and Blockquote                                             | Completed |
 | UI-019  | Implement Button                                                               | Completed |
 | UI-020  | Implement Icon and IconButton                                                  | Completed |
-| UI-021  | Implement ButtonGroup and ToggleButton                                         | Verified  |
+| UI-021  | Implement ButtonGroup and ToggleButton                                         | Completed |
+| UI-022  | Implement Box and Separator                                                    | Verified  |
 
 ---
 
@@ -680,9 +681,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-021 — Implement ButtonGroup and ToggleButton
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added named horizontal and vertical button groups and toggles with native activation and controlled or uncontrolled pressed state.
+- PR #23 merged at `0a7fdde4af2df00c59b5120f4060b6a5b0430ee5`. Its tree matches implementation `5bad0e3247a3d01f0aa58a131c82ed76cd5a15b0`.
+
+## UI-022 — Implement Box and Separator
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added a semantic layout wrapper with padding presets and a native separator with two orientations.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -717,7 +725,7 @@ The completed foundation provides:
 
 Not yet implemented:
 
-- React UI components beyond the implemented typography, button, and icon primitives.
+- React UI components beyond the implemented typography, button, icon, and layout primitives.
 - Broader component and brand-theme visual regression coverage and integration with future overlay components.
 - Full React component-suite and SSR consumer validation.
 - Authentication package.
@@ -725,7 +733,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-022 — Implement Box and Separator**, after
-UI-021 is merged and verified.
+**UI-023 — Implement Stack, HStack and VStack**, after
+UI-022 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

@@ -4,6 +4,7 @@ import { renderToString } from "react-dom/server";
 import { expect, it } from "vitest";
 import {
   Blockquote,
+  Box,
   Button,
   ButtonGroup,
   Code,
@@ -13,6 +14,7 @@ import {
   Kbd,
   Label,
   Link,
+  Separator,
   Text,
   ThemeProvider,
   ToggleButton,
@@ -122,4 +124,14 @@ it("server-renders the group name and initial pressed state", () => {
     /<div [^>]*aria-label="Filters" role="group" data-rittick-button-group="vertical"/u,
   );
   expect(markup).toMatch(/<button [^>]*aria-pressed="true"[^>]*>Unread<\/button>/u);
+});
+
+it("server-renders the selected Box element and separator semantics", () => {
+  const markup = renderToString(
+    <Box as="section" aria-label="Overview">
+      <Separator orientation="vertical" />
+    </Box>,
+  );
+  expect(markup).toMatch(/^<section [^>]*aria-label="Overview"/u);
+  expect(markup).toMatch(/<hr [^>]*aria-orientation="vertical"/u);
 });

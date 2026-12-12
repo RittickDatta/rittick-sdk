@@ -1,0 +1,35 @@
+[data-rittick-box] {
+  box-sizing: border-box;
+  min-inline-size: 0;
+}
+
+[data-rittick-box][data-rittick-padding="sm"] {
+  padding: 0.5rem;
+}
+
+[data-rittick-box][data-rittick-padding="md"] {
+  padding: 1rem;
+}
+
+[data-rittick-box][data-rittick-padding="lg"] {
+  padding: 1.5rem;
+}
+
+[data-rittick-separator] {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  margin: 0;
+  border: 0;
+}
+
+[data-rittick-separator="horizontal"] {
+  inline-size: 100%;
+  border-block-start: 1px solid var(--rittick-border, CanvasText);
+}
+
+[data-rittick-separator="vertical"] {
+  align-self: stretch;
+  inline-size: 0;
+  min-block-size: 1em;
+  border-inline-start: 1px solid var(--rittick-border, CanvasText);
+}

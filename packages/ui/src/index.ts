@@ -26,3 +26,7 @@ export { ButtonGroup } from "./components/button-group.js";
 export type { ButtonGroupProps } from "./components/button-group.js";
 export { ToggleButton } from "./components/toggle-button.js";
 export type { ToggleButtonProps } from "./components/toggle-button.js";
+export { Box } from "./components/box.js";
+export type { BoxProps } from "./components/box.js";
+export { Separator } from "./components/separator.js";
+export type { SeparatorProps } from "./components/separator.js";

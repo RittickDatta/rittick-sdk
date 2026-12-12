@@ -192,6 +192,20 @@ try {
       await starred.evaluate((element) => element === globalThis.document.activeElement),
       true,
     );
+    const storage = page.getByRole("region", { name: "Storage summary" });
+    assert.equal(
+      await storage.evaluate((element) => globalThis.getComputedStyle(element).padding),
+      "16px",
+    );
+    assert.equal(await storage.getByRole("separator").count(), 1);
+    const verticalRule = storage.locator('hr[aria-hidden="true"]');
+    assert.equal(
+      await verticalRule.evaluate(
+        (element) => globalThis.getComputedStyle(element).borderInlineStartWidth,
+      ),
+      "1px",
+    );
+    assert.ok((await verticalRule.boundingBox()).height >= 16);
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);

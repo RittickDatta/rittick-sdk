@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **23**
+- Completed: **24**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **171**
-- Overall completion: **11.79%**
+- Planned: **170**
+- Overall completion: **12.31%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-020`
-- Current active story: `UI-021` (verified, awaiting merge)
-- Next eligible after UI-021 completion: `UI-022`
-- Latest verified merge: `836c5bb558652dec92ede2b3f813b3bb8212cbdc`
+- Last completed story: `UI-021`
+- Current active story: `UI-022` (verified, awaiting merge)
+- Next eligible after UI-022 completion: `UI-023`
+- Latest verified merge: `0a7fdde4af2df00c59b5120f4060b6a5b0430ee5`
 
 ---
 
@@ -1972,7 +1972,7 @@ review corrections to the existing PR.
 
 ## UI-021 — Implement ButtonGroup and ToggleButton
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** PR #23 merged at `0a7fdde4af2df00c59b5120f4060b6a5b0430ee5`. Its tree matches verified implementation `5bad0e3247a3d01f0aa58a131c82ed76cd5a15b0`.
 
 Branch `21/rittick-sdk/ui/implement-button-group-and-toggle-button` starts at
 `836c5bb558652dec92ede2b3f813b3bb8212cbdc`, the verified UI-020 merge. Local main was
@@ -1982,7 +1982,7 @@ ButtonGroup exposes grouping semantics and responsive horizontal or vertical
 layout with native tab order. ToggleButton composes Button with state reflected
 through `aria-pressed` and supports both controlled and uncontrolled use. See
 the [component documentation](docs/ui/button-group-and-toggle-button.md).
-Completion becomes effective after owner merge and confirmation.
+The confirmed merge made UI-022 eligible and brought the completed count to twenty-four.
 
 ### Verification and recovery
 
@@ -2008,3 +2008,40 @@ Completion becomes effective after owner merge and confirmation.
 Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
 to reproduce. Open **Components → ButtonGroup and ToggleButton** in Storybook.
 Apply review corrections to the same PR.
+
+## UI-022 — Implement Box and Separator
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `22/rittick-sdk/ui/implement-box-and-separator` starts at
+`0a7fdde4af2df00c59b5120f4060b6a5b0430ee5`, the verified UI-021 merge. Local main was
+fast-forwarded. The story PR and branch history identify the implementation commit.
+
+Box retains the selected native layout element and its ref type, with opt-in
+padding presets. Separator supports visible semantic and decorative rules in
+horizontal and vertical layouts. See the [component documentation](docs/ui/box-and-separator.md).
+Completion becomes effective after owner merge and confirmation.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 58 tests
+  with 100% coverage in the configured scope. Tests cover Box element
+  semantics, native attributes and refs, Separator orientation, themed
+  borders, decorative semantics, and SSR. Lint, formatting, workspace
+  validation, typecheck, targeted strict checking of the updated tests,
+  package build and checks, and Git whitespace checks passed.
+- The packed React consumer passed in Windows Chromium 160.0.8195.19. It checked
+  Box padding, native semantic separators, and a visible decorative vertical
+  rule. The 69-file archive SHA-256 was
+  `b275e272783149ecfbbc6dd76ff3f2381e91f78912e018f78f9dbcfc5823d312`.
+- All 15 visual tests passed in comparison mode. The two new baselines cover
+  both modes. The corresponding browser tests verify 320 CSS pixel reflow
+  and both orientations across all six styles. The 13 previous tests passed
+  against unchanged baselines. Storybook static build and startup smoke on
+  port 6196 passed.
+- Browser verification used Windows Chromium. Node 22, Firefox, WebKit, other
+  platforms, and broader accessibility and release matrices were outside this run.
+
+Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
+to reproduce. Use **Components → Box and Separator** in Storybook. Apply review
+corrections to the existing PR.
