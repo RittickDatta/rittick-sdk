@@ -51,6 +51,23 @@ try {
       scope.evaluate((element) => globalThis.getComputedStyle(element).backgroundColor);
     assert.equal(await surfaceColor(), "rgb(248, 250, 252)");
     assert.equal(await page.evaluate(() => globalThis.document.documentElement.scrollWidth), 320);
+    const code = scope.locator("code");
+    assert.match(
+      await code.evaluate((element) => globalThis.getComputedStyle(element).fontFamily),
+      /Consolas/u,
+    );
+    const keycap = scope.locator("kbd");
+    assert.equal(
+      await keycap.evaluate((element) => globalThis.getComputedStyle(element).borderTopWidth),
+      "2px",
+    );
+    const quote = scope.locator('blockquote[cite="/source"]');
+    assert.equal(
+      await quote.evaluate(
+        (element) => globalThis.getComputedStyle(element).borderInlineStartStyle,
+      ),
+      "double",
+    );
     const outside = page.locator("#consumer-content");
     assert.deepEqual(
       await outside.evaluate((element) => {

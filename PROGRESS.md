@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **19**
+- Completed: **20**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **175**
-- Overall completion: **9.74%**
+- Planned: **174**
+- Overall completion: **10.26%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-016 — Implement Text and Heading**
-- Current active story: **UI-017 — Implement Label and Link**
-- Next eligible after UI-017 completion: **UI-018 — Implement Code, Kbd and Blockquote**
+- Last completed story: **UI-017 — Implement Label and Link**
+- Current active story: **UI-018 — Implement Code, Kbd and Blockquote**
+- Next eligible after UI-018 completion: **UI-019 — Implement Button**
 
 ## Story summary
 
@@ -42,7 +42,8 @@
 | UI-015B | Implement visual-style inheritance, per-component overrides and portal support | Completed |
 | UI-015C | Build visual-style showcase, brand consistency and regression tests            | Completed |
 | UI-016  | Implement Text and Heading                                                     | Completed |
-| UI-017  | Implement Label and Link                                                       | Verified  |
+| UI-017  | Implement Label and Link                                                       | Completed |
+| UI-018  | Implement Code, Kbd and Blockquote                                             | Verified  |
 
 ---
 
@@ -648,9 +649,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-017 — Implement Label and Link
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added native label association and anchor navigation with scoped theme styling and keyboard focus.
+- PR #19 merged at `cb328535b2625bbea7a1a98c07020271afea7bb8`. Its tree matches implementation `1aea14123c8fa055bfc36f524ebe025ca6729692`.
+
+## UI-018 — Implement Code, Kbd and Blockquote
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added native Code, Kbd, and Blockquote elements with themed typography and forwarded attributes and refs.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -685,7 +693,7 @@ The completed foundation provides:
 
 Not yet implemented:
 
-- React UI components beyond Text, Heading, Label, and Link.
+- React UI components beyond the implemented typography primitives.
 - Broader component and brand-theme visual regression coverage and integration with future overlay components.
 - Full React component-suite and SSR consumer validation.
 - Authentication package.
@@ -693,7 +701,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-018 — Implement Code, Kbd and Blockquote**, after
-UI-017 is merged and verified.
+**UI-019 — Implement Button**, after
+UI-018 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

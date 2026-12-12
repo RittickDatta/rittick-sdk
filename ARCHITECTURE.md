@@ -614,6 +614,14 @@ enforces `noopener` while retaining the caller's other relationship tokens.
 Both components use the shared theme scope and private typography rules. See
 the [Label and Link documentation](docs/ui/label-and-link.md).
 
+### Code, Kbd, and Blockquote — UI-018
+
+These public typography primitives render native `code`, `kbd`, and `blockquote`
+elements and forward attributes and React 19 refs. Code and Kbd use the brand
+monospace font. Blockquote uses the body font, a logical border, and the native
+`cite` attribute. They reuse the theme scope and scoped typography stylesheet.
+See the [component documentation](docs/ui/code-kbd-blockquote.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

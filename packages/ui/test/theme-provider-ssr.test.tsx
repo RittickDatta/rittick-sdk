@@ -3,7 +3,10 @@
 import { renderToString } from "react-dom/server";
 import { expect, it } from "vitest";
 import {
+  Blockquote,
+  Code,
   Heading,
+  Kbd,
   Label,
   Link,
   Text,
@@ -68,4 +71,17 @@ it("renders associated label and safe new-tab link attributes on the server", ()
   );
   expect(markup).toMatch(/<label [^>]*for="email"[^>]*>Email<\/label>/u);
   expect(markup).toMatch(/<a [^>]*href="\/docs"[^>]*rel="noopener"[^>]*>Docs<\/a>/u);
+});
+
+it("server-renders code, keyboard input and quotations with native semantics", () => {
+  const markup = renderToString(
+    <>
+      <Code>{"<example>"}</Code>
+      <Kbd>Enter</Kbd>
+      <Blockquote cite="/source">Quotation</Blockquote>
+    </>,
+  );
+  expect(markup).toMatch(/<code [^>]*>&lt;example&gt;<\/code>/u);
+  expect(markup).toMatch(/<kbd [^>]*>Enter<\/kbd>/u);
+  expect(markup).toMatch(/<blockquote [^>]*cite="\/source"[^>]*>Quotation<\/blockquote>/u);
 });

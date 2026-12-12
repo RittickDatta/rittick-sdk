@@ -62,3 +62,32 @@
 [data-rittick-typography="link"][data-rittick-visual-style="neubrutalism"] {
   text-decoration-thickness: 0.12em;
 }
+
+[data-rittick-typography="code"],
+[data-rittick-typography="kbd"] {
+  background-color: var(--rittick-surface, Canvas);
+  border-radius: 0.25em;
+  font-family: var(--rittick-font-family-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  padding-inline: 0.25em;
+}
+
+[data-rittick-typography="kbd"] {
+  border: 1px solid var(--rittick-border, CanvasText);
+  font-weight: 600;
+}
+
+[data-rittick-typography="blockquote"] {
+  border-inline-start: 0.25rem solid var(--rittick-border, CanvasText);
+  padding-inline-start: 1rem;
+  line-height: 1.5;
+}
+
+[data-rittick-typography="kbd"][data-rittick-visual-style="neubrutalism"] {
+  border-width: 2px;
+  border-radius: 0;
+}
+
+[data-rittick-typography="blockquote"][data-rittick-visual-style="cyberpunk"] {
+  border-inline-start-style: double;
+}
