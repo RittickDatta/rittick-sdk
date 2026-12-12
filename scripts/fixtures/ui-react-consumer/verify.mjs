@@ -97,6 +97,8 @@ try {
     await page.mouse.move(0, 0);
     const loading = page.getByRole("button", { name: "Saving" });
     assert.ok(await loading.isDisabled());
+    assert.equal(await loading.getAttribute("aria-busy"), "true");
+    assert.equal(await control.getAttribute("type"), "button");
     assert.equal(
       await loading.evaluate((element) => globalThis.getComputedStyle(element).boxShadow),
       "none",

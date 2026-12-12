@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **20**
+- Completed: **21**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **174**
-- Overall completion: **10.26%**
+- Planned: **173**
+- Overall completion: **10.77%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-017`
-- Current active story: `UI-018` (verified, awaiting merge)
-- Next eligible after UI-018 completion: `UI-019`
-- Latest verified merge: `cb328535b2625bbea7a1a98c07020271afea7bb8`
+- Last completed story: `UI-018`
+- Current active story: `UI-019` (verified, awaiting merge)
+- Next eligible after UI-019 completion: `UI-020`
+- Latest verified merge: `c009766a855c994cf1ce74ea763e992a4406a0ca`
 
 ---
 
@@ -1848,7 +1848,7 @@ styles. Apply review corrections to the same PR.
 
 ## UI-018 — Implement Code, Kbd and Blockquote
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** PR #20 merged at `c009766a855c994cf1ce74ea763e992a4406a0ca`. Its tree matches verified implementation `48c346bf04a9bee4060fdac09092f2161d237843`.
 
 Branch `18/rittick-sdk/ui/implement-code-kbd-and-blockquote` starts at
 `cb328535b2625bbea7a1a98c07020271afea7bb8`, the verified UI-017 merge. Local main was
@@ -1858,7 +1858,7 @@ The public Code, Kbd, and Blockquote primitives retain native semantics, attribu
 and refs. Code and Kbd use the brand monospace font. Blockquote preserves native
 citation metadata and a logical start border. The shared stylesheet contains
 the scoped recipes. See the [component documentation](docs/ui/code-kbd-blockquote.md).
-Completion becomes effective after owner merge and confirmation.
+The confirmed merge made UI-019 eligible and brought the completed count to twenty-one.
 
 ### Verification and recovery
 
@@ -1883,3 +1883,41 @@ Completion becomes effective after owner merge and confirmation.
 Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
 to reproduce. See **Components → Code Kbd and Blockquote** in Storybook for both
 modes. Apply review corrections to the existing PR.
+
+## UI-019 — Implement Button
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `19/rittick-sdk/ui/implement-button` starts at
+`c009766a855c994cf1ce74ea763e992a4406a0ca`, the verified UI-018 merge. Local main was
+fast-forwarded. The story PR and branch history identify the implementation commit.
+
+The public Button renders a native button and uses the shared control recipe.
+It defaults to the non-submit button type, supports solid and outline variants
+and three sizes, and exposes a disabled busy state for loading. See the
+[Button documentation](docs/ui/button.md). Completion becomes effective after
+owner merge and confirmation.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 45 tests
+  with 100% coverage in the configured scope. Tests cover native button,
+  submit and reset behavior, blocked activation while disabled or loading,
+  restoration, refs, attributes, theme overrides, and server rendering.
+  Lint, typecheck, targeted strict checking of the two updated test files,
+  workspace validation, formatting, and Git whitespace checks passed.
+- The 51-file packed consumer passed in Chromium 160.0.8195.19, including the
+  real Button across six styles, focus, disabled loading, reduced motion and
+  forced colors. Package build and allowlist checks passed. Archive SHA-256
+  `7c9e8466bf8915916c85329cb9ffc32dfc3987bf849cf0c7e667aa797e171ac9`.
+- All nine visual tests passed in comparison mode. Seven prior tests used
+  unchanged baselines. Two new galleries cover Button in light and dark across
+  all styles, including loading and disabled states, target size, hover,
+  focus, outline styling, and Enter and Space activation. Storybook static
+  build and startup smoke on port 6196 passed.
+- Browser verification used Windows Chromium. Node 22, Firefox, WebKit, other
+  platforms, and broader accessibility and release matrices were outside this run.
+
+Reproduce with `npm run test:coverage`, `npm run check:consumer`, and
+`npm run test:visual`. Open **Components → Button** in Storybook for light
+and dark examples. Apply review corrections to the existing PR.

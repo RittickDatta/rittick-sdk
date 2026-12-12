@@ -1,0 +1,26 @@
+[data-rittick-button] {
+  padding: 0.5em 1em;
+  font-family: var(--rittick-font-family, system-ui, sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+[data-rittick-button][data-rittick-size="sm"] {
+  font-size: 0.875rem;
+}
+
+[data-rittick-button][data-rittick-size="lg"] {
+  font-size: 1.125rem;
+}
+
+[data-rittick-button][data-rittick-variant="outline"] {
+  background-color: transparent;
+  background-image: none;
+  backdrop-filter: none;
+}
+
+[data-rittick-button-loading] {
+  margin-inline-start: 0.35em;
+}

@@ -622,6 +622,15 @@ monospace font. Blockquote uses the body font, a logical border, and the native
 `cite` attribute. They reuse the theme scope and scoped typography stylesheet.
 See the [component documentation](docs/ui/code-kbd-blockquote.md).
 
+### Button — UI-019
+
+The public `Button` uses a native button and the shared control appearance recipe.
+Its type defaults to `button`. Explicit submit and reset types retain native form
+behavior. Loading keeps the action name, marks the button busy, and disables native
+activation. Private CSS supplies two variants and three sizes, with shared focus,
+motion, and minimum target rules across styles. See the
+[Button documentation](docs/ui/button.md).
+
 ## Toolchain baseline
 
 ### UI test tooling
