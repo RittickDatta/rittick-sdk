@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **19**
+- Completed: **20**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **175**
-- Overall completion: **9.74%**
+- Planned: **174**
+- Overall completion: **10.26%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-016`
-- Current active story: `UI-017` (verified, awaiting merge)
-- Next eligible after UI-017 completion: `UI-018`
-- Latest verified merge: `86f4f5ad09248645780e8f524881c9faf575a184`
+- Last completed story: `UI-017`
+- Current active story: `UI-018` (verified, awaiting merge)
+- Next eligible after UI-018 completion: `UI-019`
+- Latest verified merge: `cb328535b2625bbea7a1a98c07020271afea7bb8`
 
 ---
 
@@ -1812,7 +1812,7 @@ or select another free port. Apply review corrections to the existing PR.
 
 ## UI-017 — Implement Label and Link
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** PR #19 merged at `cb328535b2625bbea7a1a98c07020271afea7bb8`. Its tree matches verified implementation `1aea14123c8fa055bfc36f524ebe025ca6729692`.
 
 Branch `17/rittick-sdk/ui/implement-label-and-link` starts at
 `86f4f5ad09248645780e8f524881c9faf575a184`, the verified UI-016 merge. Local main was
@@ -1821,8 +1821,7 @@ fast-forwarded. The story PR and branch history identify the implementation comm
 The public Label and Link primitives preserve native association and navigation.
 Link protects new-tab opener isolation while retaining other rel tokens. Both
 reuse the UI-016 typography stylesheet and the shared theme scope. See the
-[component documentation](docs/ui/label-and-link.md). Completion becomes
-effective after owner merge and confirmation.
+[component documentation](docs/ui/label-and-link.md). The confirmed merge made UI-018 eligible and brought the completed count to twenty.
 
 ### Verification and recovery
 
@@ -1846,3 +1845,41 @@ effective after owner merge and confirmation.
 To reproduce, run `npm run test:coverage`, `npm run check:consumer`, and
 `npm run test:visual`. Use the light and dark Storybook stories for the six
 styles. Apply review corrections to the same PR.
+
+## UI-018 — Implement Code, Kbd and Blockquote
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `18/rittick-sdk/ui/implement-code-kbd-and-blockquote` starts at
+`cb328535b2625bbea7a1a98c07020271afea7bb8`, the verified UI-017 merge. Local main was
+fast-forwarded. The story PR and branch history identify the implementation commit.
+
+The public Code, Kbd, and Blockquote primitives retain native semantics, attributes,
+and refs. Code and Kbd use the brand monospace font. Blockquote preserves native
+citation metadata and a logical start border. The shared stylesheet contains
+the scoped recipes. See the [component documentation](docs/ui/code-kbd-blockquote.md).
+Completion becomes effective after owner merge and confirmation.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 41 tests
+  with 100% coverage in the configured scope. The first run found a missing
+  import in the new SSR test. Adding it resolved the failure. Lint, workspace
+  validation, typecheck, formatting, and Git whitespace checks passed.
+  A targeted strict TypeScript check also included the two updated test files
+  and the matcher setup, because the test project inherits an exclusion for
+  `*.test.tsx`.
+- The 48-file packed React consumer passed in Chromium 160.0.8195.19. It verified
+  public imports, native tags and citation metadata, custom monospace typography,
+  style-specific borders, and wrapping at 320 CSS pixels. Package build and
+  allowlist checks passed. Archive SHA-256
+  `915d5612ef15f232da95a40094e0410815437326db2ed252bbfd4438654f77fd`.
+- All seven existing visual tests passed against unchanged UI-015C baselines.
+  Both new stories rendered all six styles at 320 CSS pixels without horizontal
+  overflow. Storybook static build and startup smoke on port 6196 passed.
+- Browser checks used Windows Chromium. Node 22, Firefox, WebKit, other platforms,
+  and the broader accessibility and release matrices were outside this run.
+
+Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
+to reproduce. See **Components → Code Kbd and Blockquote** in Storybook for both
+modes. Apply review corrections to the existing PR.

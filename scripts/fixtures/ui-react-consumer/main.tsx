@@ -1,4 +1,15 @@
-import { Heading, Label, Link, Text, ThemeProvider, useTheme, useVisualStyle } from "@rittick/ui";
+import {
+  Blockquote,
+  Code,
+  Heading,
+  Kbd,
+  Label,
+  Link,
+  Text,
+  ThemeProvider,
+  useTheme,
+  useVisualStyle,
+} from "@rittick/ui";
 import type { ResolvedColorMode, VisualStyle } from "@rittick/ui";
 import "@rittick/ui/styles.css";
 import { useState } from "react";
@@ -76,6 +87,13 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
         aria-invalid="true"
       />
       <Link href="#email-field">Jump to email</Link>
+      <Text>
+        <Code>this-is-a-long-inline-token-that-must-wrap-in-a-narrow-consumer</Code>{" "}
+        <Kbd visualStyle="neubrutalism">Enter</Kbd>
+      </Text>
+      <Blockquote cite="/source" visualStyle="cyberpunk">
+        A quoted example
+      </Blockquote>
     </main>
   );
 }
@@ -84,7 +102,7 @@ function App() {
   const [mode, setMode] = useState<ResolvedColorMode>("light");
 
   return (
-    <ThemeProvider colorMode={mode}>
+    <ThemeProvider colorMode={mode} brand={{ fontFamilyMono: "Consolas, monospace" }}>
       <ThemeExample
         onToggle={() => setMode((current) => (current === "light" ? "dark" : "light"))}
       />

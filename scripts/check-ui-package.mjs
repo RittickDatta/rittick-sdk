@@ -61,9 +61,18 @@ const actualFiles = readdirSync(fileURLToPath(distDirectory)).sort();
 assert.deepEqual(actualFiles, expectedFiles, "Unexpected files in the UI-003 build output");
 const componentFiles = readdirSync(fileURLToPath(new URL("components/", distDirectory))).sort();
 assert.deepEqual(componentFiles, [
+  "blockquote.d.ts",
+  "blockquote.js",
+  "blockquote.js.map",
+  "code.d.ts",
+  "code.js",
+  "code.js.map",
   "heading.d.ts",
   "heading.js",
   "heading.js.map",
+  "kbd.d.ts",
+  "kbd.js",
+  "kbd.js.map",
   "label.d.ts",
   "label.js",
   "label.js.map",
@@ -144,6 +153,11 @@ assert.deepEqual(
     "[data-rittick-typography=link]",
     "[data-rittick-typography=link]:hover",
     "[data-rittick-typography=link][data-rittick-visual-style=neubrutalism]",
+    "[data-rittick-typography=code]",
+    "[data-rittick-typography=kbd]",
+    "[data-rittick-typography=blockquote]",
+    "[data-rittick-typography=kbd][data-rittick-visual-style=neubrutalism]",
+    "[data-rittick-typography=blockquote][data-rittick-visual-style=cyberpunk]",
     "[data-rittick-theme]",
     "[data-rittick-container]",
     "[data-rittick-focus]:focus-visible",
@@ -174,7 +188,10 @@ assert.ok(sourceMap.sources.includes("../src/index.ts"));
 const publicModule = await import("@rittick/ui");
 
 assert.deepEqual(Object.keys(publicModule).sort(), [
+  "Blockquote",
+  "Code",
   "Heading",
+  "Kbd",
   "Label",
   "Link",
   "Text",
@@ -211,7 +228,7 @@ for (const module of ["theme-portal", "theme-scope"]) {
   });
 }
 
-for (const component of ["heading", "label", "link", "text"]) {
+for (const component of ["blockquote", "code", "heading", "kbd", "label", "link", "text"]) {
   await assert.rejects(import(`@rittick/ui/dist/components/${component}.js`), {
     code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
   });
