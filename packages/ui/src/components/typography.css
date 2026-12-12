@@ -43,3 +43,22 @@
 [data-rittick-typography="heading"][data-rittick-visual-style="neubrutalism"] {
   font-weight: 800;
 }
+
+[data-rittick-typography="label"] {
+  font-weight: 600;
+}
+
+[data-rittick-typography="link"] {
+  color: var(--rittick-focus, LinkText);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+
+  @media (forced-colors: active) {
+    color: LinkText;
+  }
+}
+
+[data-rittick-typography="link"]:hover,
+[data-rittick-typography="link"][data-rittick-visual-style="neubrutalism"] {
+  text-decoration-thickness: 0.12em;
+}

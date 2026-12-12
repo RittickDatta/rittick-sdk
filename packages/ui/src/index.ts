@@ -6,3 +6,7 @@ export { Heading } from "./components/heading.js";
 export type { HeadingProps } from "./components/heading.js";
 export { Text } from "./components/text.js";
 export type { TextProps } from "./components/text.js";
+export { Label } from "./components/label.js";
+export type { LabelProps } from "./components/label.js";
+export { Link } from "./components/link.js";
+export type { LinkProps } from "./components/link.js";

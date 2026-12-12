@@ -121,6 +121,27 @@ try {
     for (const [, shadow, texture, blur] of await appearances()) {
       assert.deepEqual([shadow, texture, blur], ["none", "none", "none"]);
     }
+    const label = scope.locator('label[for="email-field"]');
+    await label.click();
+    assert.equal(
+      await field.evaluate((element) => element === globalThis.document.activeElement),
+      true,
+    );
+    const link = page.getByRole("link", { name: "Jump to email" });
+    await page.keyboard.press("Tab");
+    assert.equal(
+      await link.evaluate((element) => element === globalThis.document.activeElement),
+      true,
+    );
+    assert.deepEqual(
+      await link.evaluate((element) => {
+        const style = globalThis.getComputedStyle(element);
+        return [style.outlineStyle, style.textDecorationLine];
+      }),
+      ["solid", "underline"],
+    );
+    await page.keyboard.press("Enter");
+    await page.waitForURL(/#email-field$/u);
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);

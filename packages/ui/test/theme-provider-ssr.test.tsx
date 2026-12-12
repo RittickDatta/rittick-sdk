@@ -2,7 +2,15 @@
 
 import { renderToString } from "react-dom/server";
 import { expect, it } from "vitest";
-import { Heading, Text, ThemeProvider, useTheme, useVisualStyle } from "../src/index.js";
+import {
+  Heading,
+  Label,
+  Link,
+  Text,
+  ThemeProvider,
+  useTheme,
+  useVisualStyle,
+} from "../src/index.js";
 
 import { ThemePortal } from "../src/theme/theme-portal.js";
 
@@ -47,4 +55,17 @@ it("renders native typography elements and style scopes without browser globals"
   expect(markup).toMatch(/<h1 [^>]*data-rittick-typography="heading"[^>]*>Heading<\/h1>/u);
   expect(markup).toMatch(/<span [^>]*data-rittick-tone="muted"[^>]*>Description<\/span>/u);
   expect(markup).toContain('data-rittick-color-mode="dark"');
+});
+
+it("renders associated label and safe new-tab link attributes on the server", () => {
+  const markup = renderToString(
+    <>
+      <Label htmlFor="email">Email</Label>
+      <Link href="/docs" target="_blank">
+        Docs
+      </Link>
+    </>,
+  );
+  expect(markup).toMatch(/<label [^>]*for="email"[^>]*>Email<\/label>/u);
+  expect(markup).toMatch(/<a [^>]*href="\/docs"[^>]*rel="noopener"[^>]*>Docs<\/a>/u);
 });
