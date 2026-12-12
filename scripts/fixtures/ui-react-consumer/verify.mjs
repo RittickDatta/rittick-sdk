@@ -248,6 +248,25 @@ try {
       }),
       ["grid", 2, "8px", "center"],
     );
+    const container = page.getByRole("region", { name: "Container layout" });
+    assert.equal(
+      await container.evaluate(
+        (element) => globalThis.getComputedStyle(element).paddingInlineStart,
+      ),
+      "16px",
+    );
+    const fixed = container.locator('[data-rittick-spacer="fixed"]');
+    const flexible = container.locator('[data-rittick-spacer="flexible"]');
+    assert.equal((await fixed.boundingBox()).height, 12);
+    assert.ok((await flexible.boundingBox()).width > 100);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    assert.equal((await container.boundingBox()).width, 640);
+    assert.equal(
+      await container.evaluate(
+        (element) => globalThis.getComputedStyle(element).paddingInlineStart,
+      ),
+      "32px",
+    );
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);
