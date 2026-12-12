@@ -27,3 +27,25 @@ for (const mode of ["light", "dark"]) {
     expect(second.y).toBeGreaterThanOrEqual(first.y + first.height + 8);
   });
 }
+
+test("Stack controls update layout in the live Storybook preview", async ({ page }) => {
+  await page.goto("/?path=/story/components-stack--dark");
+  const preview = page.frameLocator("#storybook-preview-iframe");
+  const section = preview.getByRole("region", { name: "Workspace settings" }).first();
+  const details = section.getByRole("group", { name: "Team member details" });
+  const actions = section.getByRole("group", { name: "Workspace actions" });
+
+  await expect(section).toHaveCSS("padding", "8px");
+  await expect(details).toHaveCSS("flex-direction", "row");
+  await page.locator('input[name="control-padding"][value="lg"]').check();
+  await expect(section).toHaveCSS("padding", "24px");
+  await page.locator('input[name="control-gap"][value="md"]').check();
+  await expect(section).toHaveCSS("gap", "16px");
+  await page.locator('input[name="control-direction"][value="column"]').check();
+  await expect(details).toHaveCSS("flex-direction", "column");
+  await page.locator('input[name="control-as"][value="div"]').check();
+  await expect(section).toHaveJSProperty("tagName", "DIV");
+  await page.getByRole("switch", { name: "wrap" }).focus();
+  await page.keyboard.press("Space");
+  await expect(actions).toHaveCSS("flex-wrap", "nowrap");
+});
