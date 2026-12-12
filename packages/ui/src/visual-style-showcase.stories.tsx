@@ -1,28 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import type { CSSProperties } from "react";
 import { VisualStyleShowcase } from "../.storybook/visual-style-showcase.js";
-import { useTheme } from "./index.js";
+import { useThemeScope } from "./theme/theme-scope.js";
 import type { ResolvedColorMode } from "./index.js";
 
 function SurfaceExample() {
-  const { brand, semantic, visualStyle } = useTheme();
-  const variables: CSSProperties & Record<`--rittick-${string}`, string> = {
-    "--rittick-primary": brand.primary,
-    "--rittick-accent": brand.accent,
-    "--rittick-background": semantic.background,
-    "--rittick-surface": semantic.surface,
-    "--rittick-foreground": semantic.foreground,
-    "--rittick-border": semantic.border,
-    "--rittick-muted": semantic.muted,
-    "--rittick-danger": semantic.danger,
-    "--rittick-focus": semantic.focus,
-  };
+  const scope = useThemeScope();
+  const visualStyle = scope["data-rittick-visual-style"];
   return (
-    <div
-      data-rittick-appearance="surface"
-      data-rittick-visual-style={visualStyle}
-      style={variables}
-    >
+    <div {...scope} data-rittick-appearance="surface">
       <div style={{ display: "grid", gap: "0.75rem" }}>
         <button
           type="button"

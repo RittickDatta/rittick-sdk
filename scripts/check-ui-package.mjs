@@ -63,9 +63,15 @@ assert.deepEqual(themeFiles, [
   "color-modes.d.ts",
   "color-modes.js",
   "color-modes.js.map",
+  "theme-portal.d.ts",
+  "theme-portal.js",
+  "theme-portal.js.map",
   "theme-provider.d.ts",
   "theme-provider.js",
   "theme-provider.js.map",
+  "theme-scope.d.ts",
+  "theme-scope.js",
+  "theme-scope.js.map",
   "tokens.d.ts",
   "tokens.js",
   "tokens.js.map",
@@ -114,6 +120,7 @@ assert.deepEqual(
     "[data-rittick-target]",
     "[data-rittick-motion-preference=reduce]",
     "[data-rittick-motion-preference=full]",
+    "[data-rittick-motion-preference=system]",
     "[data-rittick-motion]",
   ]),
   "Compiled CSS must contain only opt-in library selectors",
@@ -159,5 +166,11 @@ await assert.rejects(import("@rittick/ui/dist/styling.js"), {
 await assert.rejects(import("@rittick/ui/dist/theme/visual-style-recipe.js"), {
   code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
 });
+
+for (const module of ["theme-portal", "theme-scope"]) {
+  await assert.rejects(import(`@rittick/ui/dist/theme/${module}.js`), {
+    code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+  });
+}
 
 console.log("UI-003 package checks passed");

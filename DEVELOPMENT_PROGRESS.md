@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **15**
+- Completed: **16**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **179**
-- Overall completion: **7.69%**
+- Planned: **178**
+- Overall completion: **8.21%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-015`
-- Current active story: `UI-015A` (verified, awaiting merge)
-- Next eligible after UI-015A completion: `UI-015B`
-- Latest verified merge: `764c96fe572a4ba2672b6b7111107f6405b5b447`
+- Last completed story: `UI-015A`
+- Current active story: `UI-015B` (verified, awaiting merge)
+- Next eligible after UI-015B completion: `UI-015C`
+- Latest verified merge: `4443f96c46af03d85751616a1efa14d9f82bab2b`
 
 ---
 
@@ -1657,7 +1657,7 @@ and made UI-015A eligible.
 
 ## UI-015A — Implement six visual-style token systems and component appearance recipes
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** PR #15 merged at `4443f96c46af03d85751616a1efa14d9f82bab2b`. Its tree matches verified implementation `f7441d509bef0185a069b5a6fdf8ad050142bf4f`.
 
 Branch `15a/rittick-sdk/ui/implement-visual-style-tokens-and-recipes` starts at
 `764c96fe572a4ba2672b6b7111107f6405b5b447`, the verified UI-015 merge. The story PR
@@ -1668,7 +1668,7 @@ The six palettes of appearance tokens share surface, control, and field recipes.
 The stylesheet consumes inherited brand and semantic CSS variables and reuses
 UI-013 opt-ins for focus, target size, and reduced motion. Styling tokens are
 separate from behavior and the existing public entry points are unchanged.
-Completion becomes effective after owner merge and confirmation.
+The confirmed merge made UI-015B eligible and brought the completed count to sixteen.
 
 ### Verification and recovery
 
@@ -1694,3 +1694,41 @@ Completion becomes effective after owner merge and confirmation.
 To reproduce, run `npm run build`, `npm run check:package`, and the consumer and
 Storybook commands above. Use the temporary fixture path printed by the consumer
 script to diagnose a failure. Apply revisions to the same PR.
+
+## UI-015B — Implement visual-style inheritance, per-component overrides and portal support
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `15b/rittick-sdk/ui/implement-visual-style-inheritance-and-portals` starts at
+`4443f96c46af03d85751616a1efa14d9f82bab2b`, the verified UI-015A merge. The story PR
+and branch history identify the implementation commit. Local main was fast-forwarded.
+
+The private scope hook projects the existing theme and optional component style into
+DOM attributes and CSS variables. The internal React portal uses the scope at its
+destination and mounts after server hydration. It uses the existing React DOM peer.
+Completion becomes effective after owner merge and confirmation.
+
+### Verification and recovery
+
+- On Node 24.16.0 with npm 12.2.0, `npm test` and `npm run test:coverage` passed
+  all 28 tests with 100% coverage in the configured scope. New coverage includes
+  override isolation, nested theme values, default and custom hosts, pending host
+  resolution, cleanup, focus retention during updates, server rendering, and hydration.
+- Lint, formatting, workspace validation, package build and checks, and Git whitespace
+  checks passed. The first typecheck found an explicitly undefined optional prop in
+  the Storybook example. Omitting that prop for the default host fixed the check.
+- `npm run check:consumer` passed in Edge 159.0.4402.55. The 27-file packed artifact
+  had SHA-256 `c6154aeb5b517daa5edbc177d246bb2be094a463c491dfc3d468786cab5498b4`.
+- `npm run build-storybook` and `npm run storybook -- --smoke-test --ci --exact-port`
+  passed. Both built **Development → Theme Portal** stories passed an Edge check
+  for host placement, computed style and theme, keyboard focus, and OS motion
+  preference. The custom host check verified that its reduced-motion setting
+  did not override the portal's system preference.
+- Storybook retains its existing preview chunk-size warning. Node 22, Firefox,
+  WebKit, and the broader accessibility and release matrices were outside this run.
+  Modal focus and dismissal behavior will be verified with the overlay components.
+
+To reproduce, run `npm test`, `npm run test:coverage`, `npm run build`,
+`npm run check:package`, and `npm run check:consumer` with Edge selected through
+`RITTICK_BROWSER_CHANNEL=msedge`. Use the Storybook examples for both host types.
+Apply review corrections to the existing PR.
