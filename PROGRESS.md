@@ -3,41 +3,42 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **14**
+- Completed: **15**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **180**
-- Overall completion: **7.18%**
+- Planned: **179**
+- Overall completion: **7.69%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-014 — Create component documentation and visual-style showcase template**
-- Current active story: **UI-015 — Validate package in a clean React consumer application**
-- Next eligible after UI-015 completion: **UI-015A — Implement six visual-style token systems and component appearance recipes**
+- Last completed story: **UI-015 — Validate package in a clean React consumer application**
+- Current active story: **UI-015A — Implement six visual-style token systems and component appearance recipes**
+- Next eligible after UI-015A completion: **UI-015B — Implement visual-style inheritance, per-component overrides and portal support**
 
 ## Story summary
 
-| Story  | Description                                                                | Status    |
-| ------ | -------------------------------------------------------------------------- | --------- |
-| UI-001 | Initialize repository and npm project                                      | Completed |
-| UI-002 | Configure strict TypeScript                                                | Completed |
-| UI-003 | Configure library build and package exports                                | Completed |
-| UI-004 | Configure ESLint and Prettier                                              | Completed |
-| UI-005 | Configure Vitest and React Testing Library                                 | Completed |
-| UI-006 | Configure Storybook                                                        | Completed |
-| UI-007 | Establish package architecture, public API and visual-style conventions    | Completed |
-| UI-008 | Define foundational brand, semantic and visual-style design tokens         | Completed |
-| UI-009 | Implement light and dark themes                                            | Completed |
-| UI-010 | Implement ThemeProvider and theme/visual-style hooks; Claymorphism default | Completed |
-| UI-011 | Configure Tailwind CSS v4 and compiled CSS distribution                    | Completed |
-| UI-012 | Implement styling, variant and visual-style resolution utilities           | Completed |
-| UI-013 | Define responsive, accessibility and reduced-motion foundations            | Completed |
-| UI-014 | Create component documentation and visual-style showcase template          | Completed |
-| UI-015 | Validate package in a clean React consumer application                     | Verified  |
+| Story   | Description                                                                | Status    |
+| ------- | -------------------------------------------------------------------------- | --------- |
+| UI-001  | Initialize repository and npm project                                      | Completed |
+| UI-002  | Configure strict TypeScript                                                | Completed |
+| UI-003  | Configure library build and package exports                                | Completed |
+| UI-004  | Configure ESLint and Prettier                                              | Completed |
+| UI-005  | Configure Vitest and React Testing Library                                 | Completed |
+| UI-006  | Configure Storybook                                                        | Completed |
+| UI-007  | Establish package architecture, public API and visual-style conventions    | Completed |
+| UI-008  | Define foundational brand, semantic and visual-style design tokens         | Completed |
+| UI-009  | Implement light and dark themes                                            | Completed |
+| UI-010  | Implement ThemeProvider and theme/visual-style hooks; Claymorphism default | Completed |
+| UI-011  | Configure Tailwind CSS v4 and compiled CSS distribution                    | Completed |
+| UI-012  | Implement styling, variant and visual-style resolution utilities           | Completed |
+| UI-013  | Define responsive, accessibility and reduced-motion foundations            | Completed |
+| UI-014  | Create component documentation and visual-style showcase template          | Completed |
+| UI-015  | Validate package in a clean React consumer application                     | Completed |
+| UI-015A | Implement six visual-style token systems and component appearance recipes  | Verified  |
 
 ---
 
@@ -602,13 +603,21 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-015 — Validate package in a clean React consumer application
 
-**Status: Verified, awaiting owner merge and merge confirmation.**
+**Status: Completed.**
 
 - Added a repeatable check that packs the UI library and installs it in a React 19 and Vite app
   outside the workspace.
 - The clean consumer verified public imports and declarations, shared React peers, theme
   switching, nested style selection, the scoped CSS, keyboard focus, and 320px reflow.
-- Completion becomes effective after the owner merges the story PR and the merge is confirmed.
+- PR #14 merged at `764c96fe572a4ba2672b6b7111107f6405b5b447`. The merged tree matches the verified implementation `24594c9596b7b788f9dddb4bbd6b56b53c5f84eb`.
+
+## UI-015A — Implement six visual-style token systems and component appearance recipes
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added six opt-in style token sets and shared appearance recipes for surfaces, controls, and fields.
+- Storybook uses the compiled stylesheet with the same recipes in light and dark modes.
+- Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
 
@@ -643,14 +652,14 @@ The completed foundation provides:
 Not yet implemented:
 
 - React UI components.
-- Runtime theme modes and six visual-style systems.
+- Portal theme integration and visual regression coverage.
 - Full React component-suite and SSR consumer validation.
 - Authentication package.
 - CI and publishing workflows.
 
 ## Next story
 
-**UI-015A — Implement six visual-style token systems and component appearance recipes**, after
-UI-015 is merged and verified.
+**UI-015B — Implement visual-style inheritance, per-component overrides and portal support**, after
+UI-015A is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

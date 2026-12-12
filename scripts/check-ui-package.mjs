@@ -88,11 +88,26 @@ assert.doesNotMatch(stylesheet, /@(?:import|apply|theme|variant)\b/u);
 const selectors = new Set(
   [...stylesheet.matchAll(/([^{}]+)\{/gu)]
     .map(([, selector]) => selector.trim().replace(/["']/gu, ""))
-    .filter((selector) => !selector.startsWith("@")),
+    .filter((selector) => !selector.startsWith("@"))
+    .flatMap((selector) => selector.split(",")),
 );
 assert.deepEqual(
   selectors,
   new Set([
+    "[data-rittick-appearance][data-rittick-visual-style]",
+    ...["neumorphism", "skeuomorphism", "glassmorphism", "cyberpunk", "neubrutalism"].map(
+      (style) => `[data-rittick-appearance][data-rittick-visual-style=${style}]`,
+    ),
+    "[data-rittick-appearance]",
+    "[data-rittick-appearance=surface]",
+    "[data-rittick-appearance=control]",
+    "[data-rittick-appearance=field]",
+    "[data-rittick-appearance=control]:enabled:not([aria-busy=true]):hover",
+    "[data-rittick-appearance=control]:enabled:not([aria-busy=true]):active",
+    "[data-rittick-appearance=control][aria-busy=true]",
+    "[data-rittick-appearance=control]:disabled",
+    "[data-rittick-appearance=field]:disabled",
+    "[data-rittick-appearance=field][aria-invalid=true]:enabled",
     "[data-rittick-theme]",
     "[data-rittick-container]",
     "[data-rittick-focus]:focus-visible",
