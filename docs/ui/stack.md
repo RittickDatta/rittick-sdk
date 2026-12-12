@@ -36,3 +36,7 @@ navigation. Turn on wrapping for rows that must fit narrow containers.
 
 The [Storybook examples](../../packages/ui/src/stack.stories.tsx) show
 nested and wrapping stacks across all six styles in light and dark.
+
+In Storybook, the Stack controls apply to the workspace example. `as`,
+`padding`, and `gap` customize the outer stack. `direction` changes the team
+member details, and `wrap` controls whether the action buttons wrap.

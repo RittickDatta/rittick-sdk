@@ -2081,3 +2081,13 @@ Completion becomes effective after owner merge and confirmation.
 Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
 to reproduce. Open **Components → Stack** in Storybook. Apply review corrections
 to the same PR.
+
+### Post-merge Storybook correction
+
+On the original UI-023 branch, connected the Storybook controls for element,
+padding, gap, direction, and wrapping to the rendered stacks. Added a Chromium
+regression that changes the controls through the Storybook manager and checks
+the live preview. Package implementation files and screenshot baselines were
+unchanged.
+The correction passed 62 unit tests and 18 visual tests, including the live
+Controls regression, plus lint, typecheck, formatting, and the static build.
