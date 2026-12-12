@@ -78,7 +78,7 @@ try {
     );
 
     const controls = scope.locator(
-      '[data-rittick-appearance="control"]:enabled:not([data-rittick-icon-button])',
+      '[data-rittick-appearance="control"]:enabled:not([data-rittick-icon-button]):not([data-rittick-toggle-button])',
     );
     const appearances = () =>
       controls.evaluateAll((elements) =>
@@ -172,6 +172,26 @@ try {
     assert.ok(await busyIcon.isDisabled());
     assert.equal(await busyIcon.getAttribute("aria-busy"), "true");
     assert.equal(await busyIcon.locator("svg").isVisible(), false);
+    const group = page.getByRole("group", { name: "Filters" });
+    const unread = group.getByRole("button", { name: "Unread", pressed: true });
+    const starred = group.getByRole("button", { name: "Starred" });
+    assert.equal(
+      await group.evaluate((element) => globalThis.getComputedStyle(element).flexDirection),
+      "column",
+    );
+    assert.equal(
+      await unread.evaluate((element) => globalThis.getComputedStyle(element).borderTopStyle),
+      "dashed",
+    );
+    await unread.focus();
+    await page.keyboard.press("Space");
+    await group.getByRole("button", { name: "Unread", pressed: false }).waitFor();
+    assert.equal(await starred.getAttribute("aria-pressed"), "false");
+    await page.keyboard.press("Tab");
+    assert.equal(
+      await starred.evaluate((element) => element === globalThis.document.activeElement),
+      true,
+    );
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);

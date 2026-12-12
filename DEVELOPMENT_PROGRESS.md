@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **22**
+- Completed: **23**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **172**
-- Overall completion: **11.28%**
+- Planned: **171**
+- Overall completion: **11.79%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-019`
-- Current active story: `UI-020` (verified, awaiting merge)
-- Next eligible after UI-020 completion: `UI-021`
-- Latest verified merge: `d6f2e89ee0145bbc8ae32e7a85107365d2307721`
+- Last completed story: `UI-020`
+- Current active story: `UI-021` (verified, awaiting merge)
+- Next eligible after UI-021 completion: `UI-022`
+- Latest verified merge: `836c5bb558652dec92ede2b3f813b3bb8212cbdc`
 
 ---
 
@@ -1935,7 +1935,7 @@ consumer in Windows Chromium 160.0.8195.19. The corrected tarball SHA-256 was
 
 ## UI-020 — Implement Icon and IconButton
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** PR #22 merged at `836c5bb558652dec92ede2b3f813b3bb8212cbdc`. Its tree matches verified implementation `98b2d5e3b626a16a9b2431e009873e3b96675567`.
 
 Branch `20/rittick-sdk/ui/implement-icon-and-icon-button` starts at
 `d6f2e89ee0145bbc8ae32e7a85107365d2307721`, the verified UI-019 merge. Local main was
@@ -1944,7 +1944,7 @@ fast-forwarded. The story PR and branch history identify the implementation comm
 Icon renders caller-supplied SVG children with inherited stroke and optional image
 semantics. IconButton composes Button with a required accessible label, decorative
 artwork, and square targets. See the [component documentation](docs/ui/icon-and-icon-button.md).
-Completion becomes effective after owner merge and confirmation.
+The confirmed merge made UI-021 eligible and brought the completed count to twenty-three.
 
 ### Verification and recovery
 
@@ -1969,3 +1969,42 @@ Completion becomes effective after owner merge and confirmation.
 Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
 to reproduce. Open **Components → Icon and IconButton** in Storybook. Apply
 review corrections to the existing PR.
+
+## UI-021 — Implement ButtonGroup and ToggleButton
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `21/rittick-sdk/ui/implement-button-group-and-toggle-button` starts at
+`836c5bb558652dec92ede2b3f813b3bb8212cbdc`, the verified UI-020 merge. Local main was
+fast-forwarded. The story PR and branch history identify the implementation commit.
+
+ButtonGroup exposes grouping semantics and responsive horizontal or vertical
+layout with native tab order. ToggleButton composes Button with state reflected
+through `aria-pressed` and supports both controlled and uncontrolled use. See
+the [component documentation](docs/ui/button-group-and-toggle-button.md).
+Completion becomes effective after owner merge and confirmation.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 54 tests
+  with 100% coverage in the configured scope. Tests cover native group semantics,
+  independent toggles, controlled and uncontrolled state, canceled events,
+  disabled and loading activation, refs, and SSR. Lint, typecheck, targeted
+  strict checking of the updated tests, workspace validation, formatting, and
+  Git whitespace checks passed.
+- The packed React consumer passed in Windows Chromium 160.0.8195.19. It verified
+  vertical layout, a visible pressed border in forced colors, Space activation,
+  and native Tab order. Package build and allowlist checks passed. The 63-file
+  archive SHA-256 was
+  `d6874ea6ad4d48cceb0ae7a676f23bffe5fd0ad9ad24659bc05f7b985349d562`.
+- All 13 visual tests passed in comparison mode, including two new baselines
+  covering both orientations, independent pressed states, Enter and Space,
+  and visible focus across six styles in light and dark. The 11 earlier
+  tests passed against unchanged baselines. Storybook static build and startup
+  smoke on port 6196 passed.
+- Browser checks used Windows Chromium. Node 22, Firefox, WebKit, other platforms,
+  and broader accessibility and release matrices were outside this run.
+
+Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
+to reproduce. Open **Components → ButtonGroup and ToggleButton** in Storybook.
+Apply review corrections to the same PR.

@@ -5,6 +5,7 @@ import { expect, it } from "vitest";
 import {
   Blockquote,
   Button,
+  ButtonGroup,
   Code,
   Heading,
   Icon,
@@ -14,6 +15,7 @@ import {
   Link,
   Text,
   ThemeProvider,
+  ToggleButton,
   useTheme,
   useVisualStyle,
 } from "../src/index.js";
@@ -108,4 +110,16 @@ it("server-renders the icon action name and a decorative SVG", () => {
   );
   expect(markup).toMatch(/<button [^>]*aria-label="Add"[^>]*>/u);
   expect(markup).toMatch(/<svg [^>]*aria-hidden="true"[^>]*>/u);
+});
+
+it("server-renders the group name and initial pressed state", () => {
+  const markup = renderToString(
+    <ButtonGroup aria-label="Filters" orientation="vertical">
+      <ToggleButton defaultPressed>Unread</ToggleButton>
+    </ButtonGroup>,
+  );
+  expect(markup).toMatch(
+    /<div [^>]*aria-label="Filters" role="group" data-rittick-button-group="vertical"/u,
+  );
+  expect(markup).toMatch(/<button [^>]*aria-pressed="true"[^>]*>Unread<\/button>/u);
 });

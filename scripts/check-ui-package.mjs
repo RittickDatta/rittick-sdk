@@ -64,6 +64,9 @@ assert.deepEqual(componentFiles, [
   "blockquote.d.ts",
   "blockquote.js",
   "blockquote.js.map",
+  "button-group.d.ts",
+  "button-group.js",
+  "button-group.js.map",
   "button.d.ts",
   "button.js",
   "button.js.map",
@@ -91,6 +94,9 @@ assert.deepEqual(componentFiles, [
   "text.d.ts",
   "text.js",
   "text.js.map",
+  "toggle-button.d.ts",
+  "toggle-button.js",
+  "toggle-button.js.map",
 ]);
 const themeFiles = readdirSync(fileURLToPath(new URL("theme/", distDirectory))).sort();
 assert.deepEqual(themeFiles, [
@@ -178,6 +184,10 @@ assert.deepEqual(
     "[data-rittick-icon-slot]",
     "[data-rittick-icon-button][aria-busy=true]:has([data-rittick-button-loading]) [data-rittick-icon-slot]",
     "[data-rittick-icon-button] [data-rittick-button-loading]",
+    "[data-rittick-button-group]",
+    "[data-rittick-button-group=vertical]",
+    "[data-rittick-toggle-button][aria-pressed=true]",
+    "[data-rittick-toggle-button][aria-pressed=true]:enabled:not(:active)",
     "[data-rittick-theme]",
     "[data-rittick-container]",
     "[data-rittick-focus]:focus-visible",
@@ -210,6 +220,7 @@ const publicModule = await import("@rittick/ui");
 assert.deepEqual(Object.keys(publicModule).sort(), [
   "Blockquote",
   "Button",
+  "ButtonGroup",
   "Code",
   "Heading",
   "Icon",
@@ -219,6 +230,7 @@ assert.deepEqual(Object.keys(publicModule).sort(), [
   "Link",
   "Text",
   "ThemeProvider",
+  "ToggleButton",
   "useTheme",
   "useVisualStyle",
 ]);
@@ -254,6 +266,7 @@ for (const module of ["theme-portal", "theme-scope"]) {
 for (const component of [
   "blockquote",
   "button",
+  "button-group",
   "code",
   "heading",
   "icon",
@@ -262,6 +275,7 @@ for (const component of [
   "label",
   "link",
   "text",
+  "toggle-button",
 ]) {
   await assert.rejects(import(`@rittick/ui/dist/components/${component}.js`), {
     code: "ERR_PACKAGE_PATH_NOT_EXPORTED",

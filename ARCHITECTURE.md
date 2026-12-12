@@ -639,6 +639,15 @@ composes Button, requires an accessible action name, and hides the icon from
 assistive technology. Scoped styles keep the target square across sizes and
 while loading. See the [Icon and IconButton documentation](docs/ui/icon-and-icon-button.md).
 
+### ButtonGroup and ToggleButton — UI-021
+
+`ButtonGroup` provides group semantics and horizontal or vertical layout with
+native child focus order. It does not own selection state. `ToggleButton`
+composes Button and exposes controlled or uncontrolled state through
+`aria-pressed`. Pressed styling preserves the shared focus treatment and uses
+a dashed border in forced colors. See the
+[ButtonGroup and ToggleButton documentation](docs/ui/button-group-and-toggle-button.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

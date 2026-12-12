@@ -1,0 +1,31 @@
+[data-rittick-button-group] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+
+[data-rittick-button-group="vertical"] {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+[data-rittick-toggle-button][aria-pressed="true"] {
+  border-color: currentColor;
+  background-color: color-mix(
+    in srgb,
+    var(--rittick-foreground, CanvasText) 12%,
+    var(--rittick-surface, Canvas)
+  );
+
+  @media (forced-colors: active) {
+    border-style: dashed;
+  }
+}
+
+[data-rittick-toggle-button][aria-pressed="true"]:enabled:not(:active) {
+  @media (forced-colors: none) {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+}
