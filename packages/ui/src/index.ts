@@ -32,3 +32,7 @@ export { Separator } from "./components/separator.js";
 export type { SeparatorProps } from "./components/separator.js";
 export { HStack, Stack, VStack } from "./components/stack.js";
 export type { HStackProps, StackProps, VStackProps } from "./components/stack.js";
+export { Flex } from "./components/flex.js";
+export type { FlexProps } from "./components/flex.js";
+export { Grid } from "./components/grid.js";
+export type { GridProps } from "./components/grid.js";

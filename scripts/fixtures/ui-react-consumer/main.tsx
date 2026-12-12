@@ -4,6 +4,8 @@ import {
   Button,
   ButtonGroup,
   Code,
+  Flex,
+  Grid,
   Heading,
   HStack,
   Icon,
@@ -137,6 +139,18 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
           Team activity
         </Stack>
       </VStack>
+      <Flex
+        as="section"
+        aria-label="Flex and grid layout"
+        direction="column"
+        gap="sm"
+        align="stretch"
+      >
+        <Grid as="section" aria-label="Project counts" columns={2} gap="sm" justify="center">
+          <Text>Open</Text>
+          <Text>Completed</Text>
+        </Grid>
+      </Flex>
     </main>
   );
 }

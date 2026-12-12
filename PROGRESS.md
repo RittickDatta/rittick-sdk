@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **25**
+- Completed: **26**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **169**
-- Overall completion: **12.82%**
+- Planned: **168**
+- Overall completion: **13.33%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-022 — Implement Box and Separator**
-- Current active story: **UI-023 — Implement Stack, HStack and VStack**
-- Next eligible after UI-023 completion: **UI-024 — Implement Flex and Grid**
+- Last completed story: **UI-023 — Implement Stack, HStack and VStack**
+- Current active story: **UI-024 — Implement Flex and Grid**
+- Next eligible after UI-024 completion: **UI-025 — Implement Container and Spacer**
 
 ## Story summary
 
@@ -48,7 +48,8 @@
 | UI-020  | Implement Icon and IconButton                                                  | Completed |
 | UI-021  | Implement ButtonGroup and ToggleButton                                         | Completed |
 | UI-022  | Implement Box and Separator                                                    | Completed |
-| UI-023  | Implement Stack, HStack and VStack                                             | Verified  |
+| UI-023  | Implement Stack, HStack and VStack                                             | Completed |
+| UI-024  | Implement Flex and Grid                                                        | Verified  |
 
 ---
 
@@ -696,9 +697,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-023 — Implement Stack, HStack and VStack
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added Box-based stack primitives with fixed-axis variants, spacing presets, and optional wrapping.
+- PR #25 merged at `c5ad27a70c3c74f45103ee90e39c28a87652ecf0`. Its tree matches implementation `7716689da4baf10c29073316cfbddcb6b304151d`.
+
+## UI-024 — Implement Flex and Grid
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added Flex alignment and wrapping and Grid track configuration, with shared spacing and native element semantics.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -741,7 +749,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-024 — Implement Flex and Grid**, after
-UI-023 is merged and verified.
+**UI-025 — Implement Container and Spacer**, after
+UI-024 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.
