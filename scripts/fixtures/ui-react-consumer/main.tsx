@@ -3,6 +3,9 @@ import {
   Box,
   Button,
   ButtonGroup,
+  Card,
+  CardContent,
+  CardTitle,
   Code,
   Container,
   Flex,
@@ -161,6 +164,10 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
           <Text>Last</Text>
         </Flex>
       </Container>
+      <Card as="article" aria-labelledby="plan-title" visualStyle="glassmorphism">
+        <CardTitle id="plan-title">Plan overview</CardTitle>
+        <CardContent>8 seats in use</CardContent>
+      </Card>
     </main>
   );
 }

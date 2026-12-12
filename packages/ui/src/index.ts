@@ -40,3 +40,19 @@ export { Container } from "./components/container.js";
 export type { ContainerProps } from "./components/container.js";
 export { Spacer } from "./components/spacer.js";
 export type { SpacerProps } from "./components/spacer.js";
+export {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "./components/card.js";
+export type {
+  CardContentProps,
+  CardDescriptionProps,
+  CardFooterProps,
+  CardHeaderProps,
+  CardProps,
+  CardTitleProps,
+} from "./components/card.js";

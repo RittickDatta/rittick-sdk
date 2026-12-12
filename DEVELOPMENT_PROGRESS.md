@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **27**
+- Completed: **28**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **167**
-- Overall completion: **13.85%**
+- Planned: **166**
+- Overall completion: **14.36%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-024`
-- Current active story: `UI-025` (verified, awaiting merge)
-- Next eligible after UI-025 completion: `UI-026`
-- Latest verified story merge: `f104954b52bfbc587bb641fd359781997ebdfdf1`
+- Last completed story: `UI-025`
+- Current active story: `UI-026` (verified, awaiting merge)
+- Next eligible after UI-026 completion: `UI-027`
+- Latest verified story merge: `9fbc472391b78d753b5ac3becbaaf8b3e7a1588e`
 
 ---
 
@@ -2138,7 +2138,7 @@ Lint, typecheck, Storybook static build, formatting, and whitespace checks passe
 
 ## UI-025 — Implement Container and Spacer
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** PR #29 merged at `9fbc472391b78d753b5ac3becbaaf8b3e7a1588e`. Its tree matches verified implementation `2e24afd451d519bb94989367976723b6ae9f974d`.
 
 Branch `25/rittick-sdk/ui/implement-container-and-spacer` starts at
 `8084ae81c57ab0f91e58aaf2883f8f96ca35a87f`, synchronized main. The verified UI-024 merge is in its ancestry and the
@@ -2147,7 +2147,7 @@ base also includes the Storybook Controls follow-ups.
 Container composes Box with width presets, logical centering, and the responsive
 gutter rule. Spacer is decorative and supports a fixed logical length or flex
 growth. See the [component documentation](docs/ui/container-and-spacer.md).
-Completion becomes effective after owner merge and confirmation.
+The confirmed merge made UI-026 eligible and brought the completed count to twenty-eight.
 
 ### Verification and recovery
 
@@ -2172,3 +2172,39 @@ Completion becomes effective after owner merge and confirmation.
 Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
 to reproduce. Open **Components → Container and Spacer** in Storybook. Apply
 review corrections to the same PR.
+
+## UI-026 — Implement Card and composable subcomponents
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `26/rittick-sdk/ui/implement-card-and-composable-subcomponents` starts at
+`9fbc472391b78d753b5ac3becbaaf8b3e7a1588e`, the verified UI-025 merge. Local main
+was fast-forwarded. The story PR and branch history identify the implementation
+commit.
+
+Card uses the shared surface recipe with semantic Box elements and scoped theme
+values. Header, title, description, content, and footer reuse existing layout and
+typography primitives. See the [Card documentation](docs/ui/card.md).
+Completion becomes effective after owner merge and confirmation.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 73 tests
+  with 100% coverage in scope. Tests cover optional composition, native
+  semantics and refs, local theme overrides, and SSR. Lint, formatting,
+  typecheck, targeted strict checking of the new and updated tests, workspace
+  validation, package build and verification, and Git whitespace checks passed.
+- The 87-file packed React consumer passed in Windows Chromium 160.0.8195.19
+  with semantic heading and article markup, computed layout, and a scoped
+  Glassmorphism override. Archive SHA-256
+  `21aa3b00d136a3e7d7fe866f19b0a7c39c8f2acfe47f3267fec6aba1f1a48bdd`.
+- All 33 visual tests passed in comparison mode. The 30 prior tests used
+  their existing baselines. Three new tests cover six styles in both modes,
+  320 CSS pixel reflow, forced colors, and live title, description and footer
+  controls. Storybook static build and startup smoke on port 6196 passed.
+- Browser checks used Windows Chromium. Node 22, Firefox, WebKit, other
+  platforms, and the broader release matrix were outside this run.
+
+Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
+to reproduce. Open **Components → Card** in Storybook. Apply review corrections
+to the same PR.

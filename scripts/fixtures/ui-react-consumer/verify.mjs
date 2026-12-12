@@ -68,6 +68,15 @@ try {
       ),
       "double",
     );
+    const card = page.getByRole("article", { name: "Plan overview" });
+    assert.equal(await card.getByRole("heading", { level: 2, name: "Plan overview" }).count(), 1);
+    assert.deepEqual(
+      await card.evaluate((element) => {
+        const css = globalThis.getComputedStyle(element);
+        return [css.display, css.gap, css.backdropFilter];
+      }),
+      ["grid", "16px", "blur(8px)"],
+    );
     const outside = page.locator("#consumer-content");
     assert.deepEqual(
       await outside.evaluate((element) => {
