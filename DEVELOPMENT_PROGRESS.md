@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **16**
+- Completed: **17**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **178**
-- Overall completion: **8.21%**
+- Planned: **177**
+- Overall completion: **8.72%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-015A`
-- Current active story: `UI-015B` (verified, awaiting merge)
-- Next eligible after UI-015B completion: `UI-015C`
-- Latest verified merge: `4443f96c46af03d85751616a1efa14d9f82bab2b`
+- Last completed story: `UI-015B`
+- Current active story: `UI-015C` (verified, awaiting merge)
+- Next eligible after UI-015C completion: `UI-016`
+- Latest verified merge: `8d5c15067fb3bfe4174f09954b4db3c4eec63091`
 
 ---
 
@@ -1697,7 +1697,7 @@ script to diagnose a failure. Apply revisions to the same PR.
 
 ## UI-015B — Implement visual-style inheritance, per-component overrides and portal support
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** PR #16 merged at `8d5c15067fb3bfe4174f09954b4db3c4eec63091`. Its tree matches verified implementation `fbee56063efb863306c2d0ce59f011c7e331343a`.
 
 Branch `15b/rittick-sdk/ui/implement-visual-style-inheritance-and-portals` starts at
 `4443f96c46af03d85751616a1efa14d9f82bab2b`, the verified UI-015A merge. The story PR
@@ -1706,7 +1706,7 @@ and branch history identify the implementation commit. Local main was fast-forwa
 The private scope hook projects the existing theme and optional component style into
 DOM attributes and CSS variables. The internal React portal uses the scope at its
 destination and mounts after server hydration. It uses the existing React DOM peer.
-Completion becomes effective after owner merge and confirmation.
+The confirmed merge made UI-015C eligible and brought the completed count to seventeen.
 
 ### Verification and recovery
 
@@ -1732,3 +1732,41 @@ To reproduce, run `npm test`, `npm run test:coverage`, `npm run build`,
 `npm run check:package`, and `npm run check:consumer` with Edge selected through
 `RITTICK_BROWSER_CHANNEL=msedge`. Use the Storybook examples for both host types.
 Apply review corrections to the existing PR.
+
+## UI-015C — Build visual-style showcase, brand consistency and regression tests
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `15c/rittick-sdk/ui/build-visual-style-showcase-and-regression-tests` starts at
+`8d5c15067fb3bfe4174f09954b4db3c4eec63091`, the verified UI-015B merge. Local main was
+fast-forwarded. The story PR and branch history identify the implementation commit.
+
+Storybook compares a single set of controls across all six styles in both modes and
+under a custom brand. The development-only Playwright suite checks the production
+stylesheet through static Storybook and compares gallery and interaction baselines.
+Completion becomes effective after owner merge and confirmation.
+
+### Verification and recovery
+
+- `@playwright/test@1.66.0` is pinned as a root development dependency. After
+  `npm ci` and `npx playwright install chromium`, baseline creation and the
+  follow-up `npm run test:visual` comparison passed all seven tests on Windows
+  using Chromium 160.0.8195.19. The suite compares 17 PNGs covering four galleries,
+  focus and hover for every style in both modes, and narrow-screen forced colors
+  with reduced motion. It also checks actual brand colors, both font families,
+  and semantic error colors.
+- On Node 24.16.0 with npm 12.2.0, all 28 existing tests passed, with 100% coverage
+  in the configured scope. Lint, formatting, workspace validation, typecheck,
+  package build and checks, Storybook static build and startup smoke, and Git
+  whitespace checks passed.
+- The standalone React consumer passed in the same Chromium version. The 27-file
+  tarball matched UI-015B byte for byte. SHA-256
+  `c6154aeb5b517daa5edbc177d246bb2be094a463c491dfc3d468786cab5498b4`.
+- Pixel baselines cover Windows Chromium. Node 22, Firefox, WebKit, other operating
+  systems, and broader accessibility and release matrices were outside this run.
+  Storybook retains its existing preview chunk-size warning.
+
+Open **Development → Visual Style Showcase** for the four stories. Inspect image
+diffs under `test-results/visual` on failure. On the baseline platform, review
+intentional changes after `npm run test:visual -- --update-snapshots`, then rerun
+`npm run test:visual` in comparison mode. Apply review corrections to the same PR.
