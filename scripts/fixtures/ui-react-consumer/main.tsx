@@ -1,4 +1,4 @@
-import { Heading, Text, ThemeProvider, useTheme, useVisualStyle } from "@rittick/ui";
+import { Heading, Label, Link, Text, ThemeProvider, useTheme, useVisualStyle } from "@rittick/ui";
 import type { ResolvedColorMode, VisualStyle } from "@rittick/ui";
 import "@rittick/ui/styles.css";
 import { useState } from "react";
@@ -67,13 +67,15 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
       >
         Saving
       </button>
+      <Label htmlFor="email-field">Email</Label>
       <input
-        aria-label="Email"
+        id="email-field"
         type="email"
         data-rittick-appearance="field"
         data-rittick-visual-style="glassmorphism"
         aria-invalid="true"
       />
+      <Link href="#email-field">Jump to email</Link>
     </main>
   );
 }

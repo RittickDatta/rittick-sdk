@@ -605,6 +605,15 @@ theme scope provides brand font and semantic text colors. Private CSS selectors
 apply sizes, muted tone, and style-specific heading treatments. See the
 [typography documentation](docs/ui/typography.md) for the public contract.
 
+### Labels and links — UI-017
+
+The public `Label` and `Link` primitives forward native attributes and React 19
+refs. Labels use the browser's control association. Links require an `href` and
+keep native navigation, shared visible focus, and underlines. A new-tab link
+enforces `noopener` while retaining the caller's other relationship tokens.
+Both components use the shared theme scope and private typography rules. See
+the [Label and Link documentation](docs/ui/label-and-link.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

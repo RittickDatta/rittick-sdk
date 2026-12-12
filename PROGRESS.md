@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **18**
+- Completed: **19**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **176**
-- Overall completion: **9.23%**
+- Planned: **175**
+- Overall completion: **9.74%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-015C — Build visual-style showcase, brand consistency and regression tests**
-- Current active story: **UI-016 — Implement Text and Heading**
-- Next eligible after UI-016 completion: **UI-017 — Implement Label and Link**
+- Last completed story: **UI-016 — Implement Text and Heading**
+- Current active story: **UI-017 — Implement Label and Link**
+- Next eligible after UI-017 completion: **UI-018 — Implement Code, Kbd and Blockquote**
 
 ## Story summary
 
@@ -41,7 +41,8 @@
 | UI-015A | Implement six visual-style token systems and component appearance recipes      | Completed |
 | UI-015B | Implement visual-style inheritance, per-component overrides and portal support | Completed |
 | UI-015C | Build visual-style showcase, brand consistency and regression tests            | Completed |
-| UI-016  | Implement Text and Heading                                                     | Verified  |
+| UI-016  | Implement Text and Heading                                                     | Completed |
+| UI-017  | Implement Label and Link                                                       | Verified  |
 
 ---
 
@@ -640,9 +641,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-016 — Implement Text and Heading
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added native Text and Heading primitives with themed styles, independent sizing, and forwarded attributes and refs.
+- PR #18 merged at `86f4f5ad09248645780e8f524881c9faf575a184`. Its tree matches implementation `6ec41a9b20707622b86577813babaa860a5449a6`.
+
+## UI-017 — Implement Label and Link
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added native label association and anchor navigation with scoped theme styling and keyboard focus.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -677,7 +685,7 @@ The completed foundation provides:
 
 Not yet implemented:
 
-- React UI components beyond Text and Heading.
+- React UI components beyond Text, Heading, Label, and Link.
 - Broader component and brand-theme visual regression coverage and integration with future overlay components.
 - Full React component-suite and SSR consumer validation.
 - Authentication package.
@@ -685,7 +693,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-017 — Implement Label and Link**, after
-UI-016 is merged and verified.
+**UI-018 — Implement Code, Kbd and Blockquote**, after
+UI-017 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

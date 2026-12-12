@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **18**
+- Completed: **19**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **176**
-- Overall completion: **9.23%**
+- Planned: **175**
+- Overall completion: **9.74%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-015C`
-- Current active story: `UI-016` (verified, awaiting merge)
-- Next eligible after UI-016 completion: `UI-017`
-- Latest verified merge: `4a56f4d1b5bc890784513aeabc4520093fc4f694`
+- Last completed story: `UI-016`
+- Current active story: `UI-017` (verified, awaiting merge)
+- Next eligible after UI-017 completion: `UI-018`
+- Latest verified merge: `86f4f5ad09248645780e8f524881c9faf575a184`
 
 ---
 
@@ -1773,7 +1773,7 @@ intentional changes after `npm run test:visual -- --update-snapshots`, then reru
 
 ## UI-016 — Implement Text and Heading
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** PR #18 merged at `86f4f5ad09248645780e8f524881c9faf575a184`. Its tree matches verified implementation `6ec41a9b20707622b86577813babaa860a5449a6`.
 
 Branch `16/rittick-sdk/ui/implement-text-and-heading` starts at
 `4a56f4d1b5bc890784513aeabc4520093fc4f694`, the verified UI-015C merge. Local main was
@@ -1782,8 +1782,7 @@ fast-forwarded. The story PR and branch history identify the implementation comm
 The root entry point exports native Text and Heading components and their prop types.
 They use the shared theme scope, scoped compiled typography recipes, native element
 semantics, and forwarded React 19 refs. [Typography documentation](docs/ui/typography.md)
-covers the public API and both Storybook modes. Completion becomes effective after
-owner merge and confirmation.
+covers the public API and both Storybook modes. The confirmed merge made UI-017 eligible and brought the completed count to nineteen.
 
 ### Verification and recovery
 
@@ -1810,3 +1809,40 @@ Run `npm run check:consumer` and `npm run test:visual` after installing Playwrig
 Chromium. Open **Components → Typography** in Storybook. If its default port is
 occupied, run `npm run storybook -- --smoke-test --ci --exact-port --port 6196`
 or select another free port. Apply review corrections to the existing PR.
+
+## UI-017 — Implement Label and Link
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `17/rittick-sdk/ui/implement-label-and-link` starts at
+`86f4f5ad09248645780e8f524881c9faf575a184`, the verified UI-016 merge. Local main was
+fast-forwarded. The story PR and branch history identify the implementation commit.
+
+The public Label and Link primitives preserve native association and navigation.
+Link protects new-tab opener isolation while retaining other rel tokens. Both
+reuse the UI-016 typography stylesheet and the shared theme scope. See the
+[component documentation](docs/ui/label-and-link.md). Completion becomes
+effective after owner merge and confirmation.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 37 tests
+  with 100% coverage in the configured scope. The new tests verify label
+  association, link attributes and native semantics, forwarded refs and events,
+  new-tab relationship tokens, local theme overrides, and server rendering.
+  Lint, formatting, workspace validation, typecheck, package build and checks,
+  and Git whitespace checks passed.
+- The 39-file packed React consumer passed in Chromium 160.0.8195.19. It verified
+  that clicking Label focuses the input and that Tab and Enter focus and activate
+  Link in forced colors. The archive SHA-256 was
+  `1fb9a7ca63e333537225b1e57e39c6c4cf4db1e73cf8f4f87a0dc3c3f04cb5c7`.
+- All seven existing visual tests passed against the UI-015C baselines. Both
+  **Components → Label and Link** stories rendered all six styles at 320 CSS
+  pixels without horizontal overflow in Windows Chromium. Static Storybook
+  build and startup smoke on port 6196 passed.
+- Node 22, Firefox, WebKit, other platforms, and the broader accessibility and
+  release matrices were outside this run.
+
+To reproduce, run `npm run test:coverage`, `npm run check:consumer`, and
+`npm run test:visual`. Use the light and dark Storybook stories for the six
+styles. Apply review corrections to the same PR.

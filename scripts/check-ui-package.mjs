@@ -64,6 +64,12 @@ assert.deepEqual(componentFiles, [
   "heading.d.ts",
   "heading.js",
   "heading.js.map",
+  "label.d.ts",
+  "label.js",
+  "label.js.map",
+  "link.d.ts",
+  "link.js",
+  "link.js.map",
   "text.d.ts",
   "text.js",
   "text.js.map",
@@ -134,6 +140,10 @@ assert.deepEqual(
     "[data-rittick-typography=heading][data-rittick-size=lg]",
     "[data-rittick-typography=heading][data-rittick-visual-style=cyberpunk]",
     "[data-rittick-typography=heading][data-rittick-visual-style=neubrutalism]",
+    "[data-rittick-typography=label]",
+    "[data-rittick-typography=link]",
+    "[data-rittick-typography=link]:hover",
+    "[data-rittick-typography=link][data-rittick-visual-style=neubrutalism]",
     "[data-rittick-theme]",
     "[data-rittick-container]",
     "[data-rittick-focus]:focus-visible",
@@ -165,6 +175,8 @@ const publicModule = await import("@rittick/ui");
 
 assert.deepEqual(Object.keys(publicModule).sort(), [
   "Heading",
+  "Label",
+  "Link",
   "Text",
   "ThemeProvider",
   "useTheme",
@@ -199,7 +211,7 @@ for (const module of ["theme-portal", "theme-scope"]) {
   });
 }
 
-for (const component of ["heading", "text"]) {
+for (const component of ["heading", "label", "link", "text"]) {
   await assert.rejects(import(`@rittick/ui/dist/components/${component}.js`), {
     code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
   });
