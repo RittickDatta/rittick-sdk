@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **21**
+- Completed: **22**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **173**
-- Overall completion: **10.77%**
+- Planned: **172**
+- Overall completion: **11.28%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-018`
-- Current active story: `UI-019` (verified, awaiting merge)
-- Next eligible after UI-019 completion: `UI-020`
-- Latest verified merge: `c009766a855c994cf1ce74ea763e992a4406a0ca`
+- Last completed story: `UI-019`
+- Current active story: `UI-020` (verified, awaiting merge)
+- Next eligible after UI-020 completion: `UI-021`
+- Latest verified merge: `d6f2e89ee0145bbc8ae32e7a85107365d2307721`
 
 ---
 
@@ -1886,7 +1886,7 @@ modes. Apply review corrections to the existing PR.
 
 ## UI-019 — Implement Button
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** PR #21 merged at `d6f2e89ee0145bbc8ae32e7a85107365d2307721`. Its tree matches final review commit `a3d344bceae53240ddb8c1140b92458d90e192ba`.
 
 Branch `19/rittick-sdk/ui/implement-button` starts at
 `c009766a855c994cf1ce74ea763e992a4406a0ca`, the verified UI-018 merge. Local main was
@@ -1895,8 +1895,7 @@ fast-forwarded. The story PR and branch history identify the implementation comm
 The public Button renders a native button and uses the shared control recipe.
 It defaults to the non-submit button type, supports solid and outline variants
 and three sizes, and exposes a disabled busy state for loading. See the
-[Button documentation](docs/ui/button.md). Completion becomes effective after
-owner merge and confirmation.
+[Button documentation](docs/ui/button.md). The confirmed merge made UI-020 eligible and brought the completed count to twenty-two.
 
 ### Verification and recovery
 
@@ -1933,3 +1932,40 @@ The corrected branch passed 45 tests, nine visual tests in comparison mode, lint
 typecheck, workspace validation, package verification, and the packed React
 consumer in Windows Chromium 160.0.8195.19. The corrected tarball SHA-256 was
 `b2c56a46343581e1abc4742c720ab1a91e6386faff4bd8367cc23120909ac50b`.
+
+## UI-020 — Implement Icon and IconButton
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `20/rittick-sdk/ui/implement-icon-and-icon-button` starts at
+`d6f2e89ee0145bbc8ae32e7a85107365d2307721`, the verified UI-019 merge. Local main was
+fast-forwarded. The story PR and branch history identify the implementation commit.
+
+Icon renders caller-supplied SVG children with inherited stroke and optional image
+semantics. IconButton composes Button with a required accessible label, decorative
+artwork, and square targets. See the [component documentation](docs/ui/icon-and-icon-button.md).
+Completion becomes effective after owner merge and confirmation.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 49 tests
+  with 100% coverage in the configured scope. Tests cover SVG dimensions,
+  decorative and named image semantics, action labels, theme inheritance, refs,
+  loading and disabled activation, and server rendering. Lint, workspace,
+  typecheck, targeted strict checking of updated tests, formatting, and Git
+  whitespace checks passed.
+- The 57-file packed React consumer passed in Chromium 160.0.8195.19. It checked
+  square targets, hidden artwork, loading semantics, and prior controls. Package
+  build and allowlist checks passed. Archive SHA-256
+  `a06a029ca7fd2ce79ce2d3d93a86a143da314a134d7242e2a3ac53d90d0b7989`.
+- All 11 visual tests passed in comparison mode against nine prior tests and
+  two new light and dark Icon and IconButton baselines. The icon tests verify
+  inherited stroke, labeled image semantics, 28-pixel small targets, disabled
+  and loading states, and focus order in all six styles. Storybook static
+  build and startup smoke on port 6196 passed.
+- Browser verification used Windows Chromium. Node 22, Firefox, WebKit, other
+  platforms, and broader accessibility and release matrices were outside this run.
+
+Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
+to reproduce. Open **Components → Icon and IconButton** in Storybook. Apply
+review corrections to the existing PR.
