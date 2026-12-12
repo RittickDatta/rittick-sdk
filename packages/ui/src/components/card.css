@@ -1,0 +1,5 @@
+[data-rittick-card] {
+  display: grid;
+  gap: 1rem;
+  font-family: var(--rittick-font-family, system-ui, sans-serif);
+}

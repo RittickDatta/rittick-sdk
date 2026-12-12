@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **27**
+- Completed: **28**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **167**
-- Overall completion: **13.85%**
+- Planned: **166**
+- Overall completion: **14.36%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-024 — Implement Flex and Grid**
-- Current active story: **UI-025 — Implement Container and Spacer**
-- Next eligible after UI-025 completion: **UI-026 — Implement Card and composable subcomponents**
+- Last completed story: **UI-025 — Implement Container and Spacer**
+- Current active story: **UI-026 — Implement Card and composable subcomponents**
+- Next eligible after UI-026 completion: **UI-027 — Implement Avatar and AvatarGroup**
 
 ## Story summary
 
@@ -50,7 +50,8 @@
 | UI-022  | Implement Box and Separator                                                    | Completed |
 | UI-023  | Implement Stack, HStack and VStack                                             | Completed |
 | UI-024  | Implement Flex and Grid                                                        | Completed |
-| UI-025  | Implement Container and Spacer                                                 | Verified  |
+| UI-025  | Implement Container and Spacer                                                 | Completed |
+| UI-026  | Implement Card and composable subcomponents                                    | Verified  |
 
 ---
 
@@ -712,9 +713,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-025 — Implement Container and Spacer
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added centered containers with width presets and responsive gutters and decorative fixed or flexible spacers.
+- PR #29 merged at `9fbc472391b78d753b5ac3becbaaf8b3e7a1588e`. Its tree matches implementation `2e24afd451d519bb94989367976723b6ae9f974d`.
+
+## UI-026 — Implement Card and composable subcomponents
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added Card and optional header, title, description, content, and footer components.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -757,7 +765,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-026 — Implement Card and composable subcomponents**, after
-UI-025 is merged and verified.
+**UI-027 — Implement Avatar and AvatarGroup**, after
+UI-026 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

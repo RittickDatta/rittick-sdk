@@ -677,6 +677,12 @@ the responsive inline gutters introduced in UI-013. `Spacer` is a decorative
 div with either a fixed logical length or flex growth. See the
 [Container and Spacer documentation](docs/ui/container-and-spacer.md).
 
+### Card — UI-026
+
+`Card` composes Box with the existing scoped surface recipe and vertical spacing.
+Optional parts compose Stack, Heading, Text, and Box. The root accepts native
+semantics and a local visual-style override. See the [Card documentation](docs/ui/card.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

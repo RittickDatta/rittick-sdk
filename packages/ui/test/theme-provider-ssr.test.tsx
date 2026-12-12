@@ -7,6 +7,8 @@ import {
   Box,
   Button,
   ButtonGroup,
+  Card,
+  CardTitle,
   Code,
   Container,
   Flex,
@@ -180,4 +182,14 @@ it("server-renders the container element and a decorative fixed spacer", () => {
   expect(markup).toMatch(
     /<div aria-hidden="true" data-rittick-spacer="fixed" style="block-size:1rem"><\/div>/u,
   );
+});
+
+it("server-renders a semantic card and heading with a scoped surface", () => {
+  const markup = renderToString(
+    <Card as="article" aria-label="Workspace">
+      <CardTitle>Workspace</CardTitle>
+    </Card>,
+  );
+  expect(markup).toMatch(/^<article [^>]*data-rittick-appearance="surface"/u);
+  expect(markup).toMatch(/<h2 [^>]*>Workspace<\/h2>/u);
 });
