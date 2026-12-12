@@ -32,11 +32,20 @@ try {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(`http://127.0.0.1:${address.port}`);
 
-    await page.getByRole("heading", { name: "Packed UI consumer" }).waitFor();
+    const heading = page.getByRole("heading", { name: "Packed UI consumer", level: 1 });
+    await heading.waitFor();
+    const headingStyles = await heading.evaluate((element) => {
+      const style = globalThis.getComputedStyle(element);
+      return [style.fontSize, style.letterSpacing];
+    });
+    assert.deepEqual(headingStyles, ["32px", "1.28px"]);
     await page.getByText("light", { exact: true }).waitFor();
     await page.getByText("Default style: claymorphism", { exact: true }).waitFor();
     await page.getByText("Nested style: glassmorphism", { exact: true }).waitFor();
 
+    const text = page.getByText("Nested style: glassmorphism", { exact: true });
+    const textColor = () => text.evaluate((element) => globalThis.getComputedStyle(element).color);
+    assert.equal(await textColor(), "rgb(71, 85, 105)");
     const scope = page.getByRole("main");
     const surfaceColor = () =>
       scope.evaluate((element) => globalThis.getComputedStyle(element).backgroundColor);
@@ -94,6 +103,7 @@ try {
     await page.keyboard.press("Enter");
     await page.getByText("dark", { exact: true }).waitFor();
     assert.equal(await surfaceColor(), "rgb(15, 23, 42)");
+    assert.equal(await textColor(), "rgb(203, 213, 225)");
     await page.getByText("Nested style: glassmorphism", { exact: true }).waitFor();
     assert.equal(
       new Set((await appearances()).map((appearance) => JSON.stringify(appearance))).size,

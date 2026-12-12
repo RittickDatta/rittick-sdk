@@ -596,6 +596,15 @@ the PNG changes, then run comparison mode again. Failure artifacts are written
 under `test-results/visual`. Broader browser, component, and release matrices remain
 separate roadmap work.
 
+### Typography — UI-016
+
+The public `Text` and `Heading` primitives render native paragraph, span, and
+heading tags. Heading level and appearance size are independent. They forward
+native attributes, React 19 refs, class names, and inline styles. The shared
+theme scope provides brand font and semantic text colors. Private CSS selectors
+apply sizes, muted tone, and style-specific heading treatments. See the
+[typography documentation](docs/ui/typography.md) for the public contract.
+
 ## Toolchain baseline
 
 ### UI test tooling

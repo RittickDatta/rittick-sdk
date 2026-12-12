@@ -1,5 +1,6 @@
 @import "tailwindcss/utilities.css" source(none);
 @import "./theme/visual-styles.css" layer(rittick-appearance);
+@import "./components/typography.css" layer(rittick-typography);
 
 @theme {
   --breakpoint-sm: 40rem;

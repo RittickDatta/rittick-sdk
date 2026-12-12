@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **17**
+- Completed: **18**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **177**
-- Overall completion: **8.72%**
+- Planned: **176**
+- Overall completion: **9.23%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-015B — Implement visual-style inheritance, per-component overrides and portal support**
-- Current active story: **UI-015C — Build visual-style showcase, brand consistency and regression tests**
-- Next eligible after UI-015C completion: **UI-016 — Implement Text and Heading**
+- Last completed story: **UI-015C — Build visual-style showcase, brand consistency and regression tests**
+- Current active story: **UI-016 — Implement Text and Heading**
+- Next eligible after UI-016 completion: **UI-017 — Implement Label and Link**
 
 ## Story summary
 
@@ -40,7 +40,8 @@
 | UI-015  | Validate package in a clean React consumer application                         | Completed |
 | UI-015A | Implement six visual-style token systems and component appearance recipes      | Completed |
 | UI-015B | Implement visual-style inheritance, per-component overrides and portal support | Completed |
-| UI-015C | Build visual-style showcase, brand consistency and regression tests            | Verified  |
+| UI-015C | Build visual-style showcase, brand consistency and regression tests            | Completed |
+| UI-016  | Implement Text and Heading                                                     | Verified  |
 
 ---
 
@@ -631,10 +632,17 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-015C — Build visual-style showcase, brand consistency and regression tests
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Expanded Storybook with default and custom brand comparisons in light and dark modes.
 - Added Playwright visual baselines and browser checks for all six styles.
+- PR #17 merged at `4a56f4d1b5bc890784513aeabc4520093fc4f694`. Its tree matches implementation `f0f38ce85a9a33f340b67694bdb6a48249ccba06`.
+
+## UI-016 — Implement Text and Heading
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added native Text and Heading primitives with themed styles, independent sizing, and forwarded attributes and refs.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -669,7 +677,7 @@ The completed foundation provides:
 
 Not yet implemented:
 
-- React UI components.
+- React UI components beyond Text and Heading.
 - Broader component and brand-theme visual regression coverage and integration with future overlay components.
 - Full React component-suite and SSR consumer validation.
 - Authentication package.
@@ -677,7 +685,7 @@ Not yet implemented:
 
 ## Next story
 
-**UI-016 — Implement Text and Heading**, after
-UI-015C is merged and verified.
+**UI-017 — Implement Label and Link**, after
+UI-016 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

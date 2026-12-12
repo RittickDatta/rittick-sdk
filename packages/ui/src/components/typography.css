@@ -1,0 +1,45 @@
+[data-rittick-typography] {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--rittick-foreground, CanvasText);
+  font-family: var(--rittick-font-family, system-ui, sans-serif);
+}
+
+[data-rittick-typography][data-rittick-tone="muted"] {
+  color: var(--rittick-muted, CanvasText);
+}
+
+[data-rittick-typography="text"] {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+[data-rittick-typography="text"][data-rittick-size="sm"] {
+  font-size: 0.875rem;
+}
+
+[data-rittick-typography="text"][data-rittick-size="lg"] {
+  font-size: 1.125rem;
+}
+
+[data-rittick-typography="heading"] {
+  font-size: 1.5rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+[data-rittick-typography="heading"][data-rittick-size="sm"] {
+  font-size: 1.25rem;
+}
+
+[data-rittick-typography="heading"][data-rittick-size="lg"] {
+  font-size: 2rem;
+}
+
+[data-rittick-typography="heading"][data-rittick-visual-style="cyberpunk"] {
+  letter-spacing: 0.04em;
+}
+
+[data-rittick-typography="heading"][data-rittick-visual-style="neubrutalism"] {
+  font-weight: 800;
+}
