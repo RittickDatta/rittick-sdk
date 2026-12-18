@@ -92,6 +92,20 @@ try {
       await contributors.getByRole("img", { name: "1 more person" }).textContent(),
       "+1",
     );
+    const media = page.locator("#consumer-media");
+    const mediaImage = media.getByRole("img", { name: "Responsive sample" });
+    await mediaImage.evaluate((image) => image.decode());
+    const frameBounds = await media.boundingBox();
+    assert.ok(frameBounds.width > 0 && frameBounds.width <= 320);
+    assert.equal(frameBounds.width / frameBounds.height, 2);
+    assert.deepEqual(await mediaImage.boundingBox(), frameBounds);
+    assert.deepEqual(
+      await mediaImage.evaluate((image) => [
+        image.currentSrc.startsWith("data:image/gif;"),
+        globalThis.getComputedStyle(image).objectFit,
+      ]),
+      [true, "contain"],
+    );
     const outside = page.locator("#consumer-content");
     assert.deepEqual(
       await outside.evaluate((element) => {

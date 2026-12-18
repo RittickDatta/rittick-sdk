@@ -2214,7 +2214,11 @@ to the same PR.
 
 ## UI-027 — Implement Avatar and AvatarGroup
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
+
+GitHub confirmed PR #31 merged at `94cfc312032dd3298ee2ac3f6f3ff29da305649a`.
+The merged tree matches verified implementation `2330ab6816d7f806132192674c51c36c90624420`.
+Local main was fast-forwarded. The verified merge brought the completed count to 30.
 
 Branch `27/rittick-sdk/ui/implement-avatar-and-avatar-group` starts at
 `3835181542969eb08af445fdbfd5f1fd1c29bc6f`, the verified UI-026 merge.
@@ -2244,4 +2248,41 @@ No dependencies or package boundaries changed.
 
 Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
 to reproduce. Open **Components → Avatar and AvatarGroup** in Storybook.
+Apply review corrections to the same PR.
+
+## UI-028 — Implement AspectRatio and responsive Image
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `28/rittick-sdk/ui/implement-aspect-ratio-and-responsive-image` starts at
+`94cfc312032dd3298ee2ac3f6f3ff29da305649a`, the verified UI-027 merge.
+The story PR and branch history identify the implementation commit.
+Completion becomes effective on verified merge of the story PR.
+
+AspectRatio uses a positive numeric width-to-height ratio with a square fallback.
+Image requires alt text, accepts native responsive attributes, and uses the
+compiled stylesheet to shrink within its container or fill an AspectRatio frame.
+The package root exports both components and prop types.
+See [AspectRatio and Image](docs/ui/media.md). No dependencies were added.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 86 tests
+  including the 78 prior tests. Coverage was 100% for lines and 97.79% for branches.
+  New tests cover refs, ratio defaults and invalid values, native image
+  attributes, decorative semantics, and server rendering.
+- Lint, formatting, workspace validation, typecheck, build, package validation,
+  and Git whitespace checks passed. The packed React consumer passed in
+  Windows Chromium 160.0.8195.19 and verified source selection, frame sizing, and
+  object fit. The initial package validation exposed missing CSS selectors in the
+  package check allowlist. The corrected allowlist passed.
+- `npm run test:visual` built and served Storybook and passed all 38 tests,
+  including 36 existing tests with their original baselines and two new checks
+  for narrow-viewport resizing and live controls. The sandboxed run could not
+  launch Chromium. The successful run used the regular Windows Chromium installation.
+- Node 22, Firefox, WebKit, other platforms, and broader release checks were
+  outside this verification run.
+
+Rerun `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
+to reproduce. Open **Components → AspectRatio and Image** in Storybook.
 Apply review corrections to the same PR.

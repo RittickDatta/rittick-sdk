@@ -690,6 +690,13 @@ The accessible name belongs to the avatar itself and remains stable as the
 image loads or fails. AvatarGroup composes those primitives in a wrapping
 group with an accessible overflow count. See [Avatar and AvatarGroup](docs/ui/avatar.md).
 
+### AspectRatio and responsive Image — UI-028
+
+AspectRatio reserves space with a scoped CSS aspect ratio. Image uses native
+image semantics, responsive source selection, and loading controls. The compiled
+package CSS sizes standalone images and fits direct Image children within an
+AspectRatio frame. See [AspectRatio and Image](docs/ui/media.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

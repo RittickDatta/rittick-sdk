@@ -60,3 +60,7 @@ export { Avatar } from "./components/avatar.js";
 export type { AvatarProps } from "./components/avatar.js";
 export { AvatarGroup } from "./components/avatar-group.js";
 export type { AvatarGroupProps } from "./components/avatar-group.js";
+export { AspectRatio } from "./components/aspect-ratio.js";
+export type { AspectRatioProps } from "./components/aspect-ratio.js";
+export { Image } from "./components/image.js";
+export type { ImageProps } from "./components/image.js";

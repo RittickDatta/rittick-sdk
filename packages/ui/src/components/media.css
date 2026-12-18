@@ -1,0 +1,40 @@
+[data-rittick-aspect-ratio] {
+  inline-size: 100%;
+  aspect-ratio: var(--rittick-aspect-ratio, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-rittick-image] {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+[data-rittick-aspect-ratio] > [data-rittick-image] {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+[data-rittick-image][data-rittick-image-fit="contain"] {
+  object-fit: contain;
+}
+
+[data-rittick-image][data-rittick-image-fit="cover"] {
+  object-fit: cover;
+}
+
+[data-rittick-image][data-rittick-image-fit="fill"] {
+  object-fit: fill;
+}
+
+[data-rittick-image][data-rittick-image-fit="none"] {
+  object-fit: none;
+}
+
+[data-rittick-image][data-rittick-image-fit="scale-down"] {
+  object-fit: scale-down;
+}

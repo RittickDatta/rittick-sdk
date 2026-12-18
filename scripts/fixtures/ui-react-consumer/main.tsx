@@ -3,8 +3,10 @@ import {
   Box,
   Button,
   ButtonGroup,
+  AspectRatio,
   Avatar,
   AvatarGroup,
+  Image,
   Card,
   CardContent,
   CardTitle,
@@ -178,6 +180,16 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
         <Avatar name="Grace Hopper" src="data:image/png,invalid" />
         <Avatar name="Katherine Johnson" />
       </AvatarGroup>
+      <AspectRatio ratio={2} id="consumer-media" style={{ maxWidth: 400 }}>
+        <Image
+          alt="Responsive sample"
+          src="data:image/png,invalid"
+          srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 1x"
+          width={400}
+          height={200}
+          fit="contain"
+        />
+      </AspectRatio>
     </main>
   );
 }

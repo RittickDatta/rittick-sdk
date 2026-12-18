@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **29**
+- Completed: **30**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **165**
-- Overall completion: **14.87%**
+- Planned: **164**
+- Overall completion: **15.38%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-026 — Implement Card and composable subcomponents**
-- Current active story: **UI-027 — Implement Avatar and AvatarGroup**
-- Next eligible after UI-027 completion: **UI-028 — Implement AspectRatio and responsive Image**
+- Last completed story: **UI-027 — Implement Avatar and AvatarGroup**
+- Current active story: **UI-028 — Implement AspectRatio and responsive Image**
+- Next eligible after UI-028 completion: **UI-029 — Implement ScrollArea**
 
 ## Story summary
 
@@ -52,7 +52,8 @@
 | UI-024  | Implement Flex and Grid                                                        | Completed |
 | UI-025  | Implement Container and Spacer                                                 | Completed |
 | UI-026  | Implement Card and composable subcomponents                                    | Completed |
-| UI-027  | Implement Avatar and AvatarGroup                                               | Verified  |
+| UI-027  | Implement Avatar and AvatarGroup                                               | Completed |
+| UI-028  | Implement AspectRatio and responsive Image                                     | Verified  |
 
 ---
 
@@ -728,9 +729,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-027 — Implement Avatar and AvatarGroup
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added named avatars with image and initials fallback and wrapping groups with accessible overflow.
+- PR #31 merged at `94cfc312032dd3298ee2ac3f6f3ff29da305649a`. Its tree matches implementation `2330ab6816d7f806132192674c51c36c90624420`.
+
+## UI-028 — Implement AspectRatio and responsive Image
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added a CSS ratio frame and a native responsive image component.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -773,7 +781,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-028 — Implement AspectRatio and responsive Image**, after
-UI-027 is merged and verified.
+**UI-029 — Implement ScrollArea**, after UI-028 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.
