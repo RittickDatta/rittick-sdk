@@ -103,3 +103,11 @@ export { Slider } from "./components/slider.js";
 export type { SliderProps } from "./components/slider.js";
 export { RangeSlider } from "./components/range-slider.js";
 export type { RangeSliderProps, RangeSliderValue } from "./components/range-slider.js";
+
+export { SegmentedControl } from "./components/segmented-control.js";
+export type {
+  SegmentedControlOption,
+  SegmentedControlProps,
+} from "./components/segmented-control.js";
+export { RatingInput } from "./components/rating-input.js";
+export type { RatingInputProps, RatingValue } from "./components/rating-input.js";

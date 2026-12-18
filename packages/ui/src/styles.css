@@ -18,6 +18,7 @@
 @import "./components/checkbox.css" layer(rittick-components);
 @import "./components/switch.css" layer(rittick-components);
 @import "./components/slider.css" layer(rittick-components);
+@import "./components/choice-controls.css" layer(rittick-components);
 @import "./components/password-input.css" layer(rittick-components);
 
 @theme {

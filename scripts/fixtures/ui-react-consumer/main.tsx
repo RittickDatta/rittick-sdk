@@ -37,6 +37,8 @@ import {
   RadioGroup,
   RadioGroupItem,
   RangeSlider,
+  RatingInput,
+  SegmentedControl,
   Separator,
   Spacer,
   Stack,
@@ -319,6 +321,18 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
           lowerName="from"
           upperName="to"
         />
+      </form>
+      <form aria-label="Display feedback">
+        <SegmentedControl
+          legend="Layout"
+          name="layout"
+          options={[
+            { value: "list", label: "List" },
+            { value: "grid", label: "Grid" },
+          ]}
+          defaultValue="list"
+        />
+        <RatingInput legend="Experience" name="rating" defaultValue={3} />
       </form>
     </main>
   );
