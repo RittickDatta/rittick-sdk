@@ -319,6 +319,11 @@ try {
     const form = page.getByRole("form", { name: "Contact preferences" });
     const contactDetails = form.getByRole("group", { name: "Contact details" });
     const email = contactDetails.getByRole("textbox", { name: "Work email" });
+    assert.equal(await email.getAttribute("data-rittick-visual-style"), "neubrutalism");
+    assert.equal(
+      await email.evaluate((element) => globalThis.getComputedStyle(element).borderTopStyle),
+      "dashed",
+    );
     await contactDetails.locator("label").click();
     assert.equal(
       await email.evaluate((element) => element === globalThis.document.activeElement),

@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **33**
+- Completed: **34**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **161**
-- Overall completion: **16.92%**
+- Planned: **160**
+- Overall completion: **17.44%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-030 — Test and document all atomic primitives and visual styles**
-- Current active story: **UI-031 — Implement Field and form composition primitives**
-- Next eligible after UI-031 completion: **UI-032 — Implement Input**
+- Last completed story: **UI-031 — Implement Field and form composition primitives**
+- Current active story: **UI-032 — Implement Input**
+- Next eligible after UI-032 completion: **UI-033 — Implement PasswordInput**
 
 ## Story summary
 
@@ -56,7 +56,8 @@
 | UI-028  | Implement AspectRatio and responsive Image                                     | Completed |
 | UI-029  | Implement ScrollArea                                                           | Completed |
 | UI-030  | Test and document all atomic primitives and visual styles                      | Completed |
-| UI-031  | Implement Field and form composition primitives                                | Verified  |
+| UI-031  | Implement Field and form composition primitives                                | Completed |
+| UI-032  | Implement Input                                                                | Verified  |
 
 ---
 
@@ -760,9 +761,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-031 — Implement Field and form composition primitives
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added Field control associations and native Fieldset grouping.
+- PR #35 merged at `b190fb1d4f6ea25907f22ad29462fa8f603bbbca`. Its tree matches implementation `b56421aa6c14164dfa36f32c1bb4eee3fb623c0d`.
+
+## UI-032 — Implement Input
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added a themed native input that composes with Field.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -805,6 +813,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-032 — Implement Input**, after UI-031 is merged and verified.
+**UI-033 — Implement PasswordInput**, after UI-032 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

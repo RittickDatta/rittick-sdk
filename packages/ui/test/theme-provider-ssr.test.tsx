@@ -21,6 +21,7 @@ import {
   HStack,
   Icon,
   IconButton,
+  Input,
   Kbd,
   Label,
   Link,
@@ -54,6 +55,20 @@ it("renders a named form group and generated field associations on the server", 
   for (const id of description?.split(" ") ?? []) {
     expect(markup).toContain(`id="${id}"`);
   }
+});
+
+it("renders a native Input value, name, and style on the server", () => {
+  const markup = renderToString(
+    <ThemeProvider colorMode="dark" visualStyle="skeuomorphism">
+      <Input name="displayName" defaultValue="Ada" readOnly />
+    </ThemeProvider>,
+  );
+  expect(markup).toMatch(/^<input\b/u);
+  expect(markup).toContain('type="text"');
+  expect(markup).toContain('name="displayName"');
+  expect(markup).toContain('value="Ada"');
+  expect(markup).toContain('data-rittick-visual-style="skeuomorphism"');
+  expect(markup).toContain('data-rittick-color-mode="dark"');
 });
 
 it("renders named avatar fallback and group overflow on the server", () => {
