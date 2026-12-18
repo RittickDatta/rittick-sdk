@@ -1,0 +1,23 @@
+[data-rittick-input-group] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+}
+
+[data-rittick-input-group-slot] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-rittick-input-group-slot]:empty {
+  display: none;
+}
+
+[data-rittick-input-group-slot="control"] {
+  flex: 1 1 auto;
+}
+
+[data-rittick-input-group-slot="control"] > [data-rittick-appearance="field"] {
+  inline-size: 100%;
+}

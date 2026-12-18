@@ -382,6 +382,17 @@ try {
         ["notes", "First\nSecond"],
       ],
     );
+    const pricing = page.getByRole("form", { name: "Pricing" });
+    const price = pricing.getByRole("spinbutton", { name: "Unit price" });
+    assert.equal(await pricing.getByText("USD", { exact: true }).isVisible(), true);
+    await price.focus();
+    await page.keyboard.press("ArrowUp");
+    assert.equal(
+      await pricing.evaluate((element) => new globalThis.FormData(element).get("price")),
+      "3",
+    );
+    await price.fill("2.75");
+    assert.equal(await price.evaluate((element) => element.validity.stepMismatch), true);
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);

@@ -78,3 +78,7 @@ export { Textarea } from "./components/textarea.js";
 export type { TextareaProps } from "./components/textarea.js";
 export { SearchInput } from "./components/search-input.js";
 export type { SearchInputProps } from "./components/search-input.js";
+export { InputGroup } from "./components/input-group.js";
+export type { InputGroupProps } from "./components/input-group.js";
+export { NumberInput } from "./components/number-input.js";
+export type { NumberInputProps } from "./components/number-input.js";
