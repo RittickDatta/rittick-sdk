@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **38**
+- Completed: **39**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **156**
-- Overall completion: **19.49%**
+- Planned: **155**
+- Overall completion: **20.00%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-035 — Implement InputGroup and NumberInput**
-- Current active story: **UI-036 — Implement Checkbox and CheckboxGroup**
-- Next eligible after UI-036 completion: **UI-037 — Implement RadioGroup**
+- Last completed story: **UI-036 — Implement Checkbox and CheckboxGroup**
+- Current active story: **UI-037 — Implement RadioGroup**
+- Next eligible after UI-037 completion: **UI-038 — Implement Switch**
 
 ## Story summary
 
@@ -61,7 +61,8 @@
 | UI-033  | Implement PasswordInput                                                        | Completed |
 | UI-034  | Implement Textarea and SearchInput                                             | Completed |
 | UI-035  | Implement InputGroup and NumberInput                                           | Completed |
-| UI-036  | Implement Checkbox and CheckboxGroup                                           | Verified  |
+| UI-036  | Implement Checkbox and CheckboxGroup                                           | Completed |
+| UI-037  | Implement RadioGroup                                                           | Verified  |
 
 ---
 
@@ -800,9 +801,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-036 — Implement Checkbox and CheckboxGroup
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added native checkbox states and fieldset-based grouping with a shared form name.
+- PR #40 merged at `eb6e748c13a5281b19217a7b0540099d29e6df04`. Its tree matches implementation `a1adbdb68c8695b1fa456205a0fd598d3098401d`.
+
+## UI-037 — Implement RadioGroup
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added a named group and native radio items for single selection.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -845,6 +853,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-037 — Implement RadioGroup**, after UI-036 is merged and verified.
+**UI-038 — Implement Switch**, after UI-037 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

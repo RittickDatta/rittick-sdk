@@ -759,6 +759,14 @@ indeterminate property. CheckboxGroup composes Fieldset for legend and
 disabled behavior and can supply a shared form name. See
 [Checkbox and CheckboxGroup](docs/ui/checkbox.md).
 
+### RadioGroup — UI-037
+
+RadioGroup composes Fieldset and supplies a shared name and selection props
+to its native RadioGroupItem inputs. Browser radio behavior provides keyboard
+navigation, mutual exclusion, constraint validation, and form submission.
+The group supports controlled and uncontrolled selection, and shares
+themed accent and focus styles with Checkbox. See [RadioGroup](docs/ui/radio-group.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

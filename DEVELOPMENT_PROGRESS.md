@@ -2609,7 +2609,11 @@ Apply review corrections to the same PR.
 
 ## UI-036 — Implement Checkbox and CheckboxGroup
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
+
+GitHub confirmed PR #40 merged at `eb6e748c13a5281b19217a7b0540099d29e6df04`.
+The merged tree matches verified implementation `a1adbdb68c8695b1fa456205a0fd598d3098401d`.
+Local main was fast-forwarded. The verified merge brought the completed count to 39.
 
 Branch `36/rittick-sdk/ui/implement-checkbox-and-checkbox-group` starts at
 `0a23071fe8311ab7fa0f12ef3d477917a7dbe192`, the verified UI-035 merge.
@@ -2645,4 +2649,44 @@ and can supply an inherited name for FormData. See
 
 Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
 to reproduce. Open **Components → Checkbox and CheckboxGroup** in Storybook.
+Apply review corrections to the same PR.
+
+## UI-037 — Implement RadioGroup
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `37/rittick-sdk/ui/implement-radio-group` starts at
+`eb6e748c13a5281b19217a7b0540099d29e6df04`, the verified UI-036 merge.
+The story PR and branch history identify the implementation commit.
+Completion becomes effective on verified merge of the story PR.
+
+RadioGroup uses a named Fieldset and native radio inputs for single
+selection. It supports controlled and uncontrolled selection, independent
+generated names, required groups, and disabling at group and item level.
+See [RadioGroup](docs/ui/radio-group.md). No dependencies changed.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 124 tests,
+  including 119 prior cases. Coverage was 100% for lines and 97.95% for branches.
+  New cases exercise group names, native props and refs, controlled selection,
+  group and item disabling, FormData, and server rendering.
+- Lint, formatting, workspace validation, typecheck, and Git whitespace
+  checks passed after aligning the generated ID name with the lint convention.
+
+- The library build, package validation, and 135-file packed React consumer
+  passed. Windows Chromium 160.0.8195.19 verified native arrow navigation
+  past a disabled option, mutual exclusion, and FormData. Archive SHA-256
+  `8ff968a09fee6dad640509b69845a73c6cc3d6e5f5c1a610c08b897b6d951527`.
+- Storybook built and served successfully. All 63 Chromium tests passed in
+  comparison mode, including 60 prior cases with their existing baselines.
+  New tests cover six styles in light and dark, 320 CSS pixel reflow,
+  forced-colors focus, independent groups, and native keyboard selection.
+  The first preview startup failed. The subsequent targeted and full runs
+  passed after the visual and packaging commands were run separately.
+- Node 22, Firefox, WebKit, other platforms, and the broader release matrix
+  were outside this run.
+
+Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
+to reproduce. Open **Components → RadioGroup** in Storybook.
 Apply review corrections to the same PR.

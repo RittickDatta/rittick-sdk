@@ -1,4 +1,5 @@
-[data-rittick-checkbox] {
+[data-rittick-checkbox],
+[data-rittick-radio] {
   accent-color: var(--rittick-primary, Highlight);
   inline-size: 1.5rem;
   block-size: 1.5rem;

@@ -405,6 +405,19 @@ try {
       ),
       ["email", "push"],
     );
+    const shipping = page.getByRole("form", { name: "Shipping preferences" });
+    const delivery = shipping.getByRole("radiogroup", { name: "Delivery method" });
+    const standardDelivery = delivery.getByRole("radio", { name: "Standard delivery" });
+    const expressDelivery = delivery.getByRole("radio", { name: "Express delivery" });
+    assert.equal(await standardDelivery.isChecked(), true);
+    await standardDelivery.focus();
+    await page.keyboard.press("ArrowDown");
+    assert.equal(await expressDelivery.isChecked(), true);
+    assert.equal(await standardDelivery.isChecked(), false);
+    assert.equal(
+      await shipping.evaluate((element) => new globalThis.FormData(element).get("delivery")),
+      "express",
+    );
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);
