@@ -1,0 +1,14 @@
+[data-rittick-scroll-area] {
+  min-inline-size: 0;
+  min-block-size: 0;
+  max-inline-size: 100%;
+  overflow: auto;
+}
+
+[data-rittick-scroll-area="x"] {
+  overflow-y: hidden;
+}
+
+[data-rittick-scroll-area="y"] {
+  overflow-x: hidden;
+}

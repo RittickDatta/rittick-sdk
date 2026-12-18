@@ -2252,7 +2252,11 @@ Apply review corrections to the same PR.
 
 ## UI-028 — Implement AspectRatio and responsive Image
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
+
+GitHub confirmed PR #32 merged at `a48c51719f3183f131a9d93bb246a776b8e53f13`.
+The merged tree matches verified implementation `6835ae6a28a86689d08e2fe01cdc8062fad27b27`.
+Local main was fast-forwarded. The verified merge brought the completed count to 31.
 
 Branch `28/rittick-sdk/ui/implement-aspect-ratio-and-responsive-image` starts at
 `94cfc312032dd3298ee2ac3f6f3ff29da305649a`, the verified UI-027 merge.
@@ -2286,3 +2290,46 @@ See [AspectRatio and Image](docs/ui/media.md). No dependencies were added.
 Rerun `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
 to reproduce. Open **Components → AspectRatio and Image** in Storybook.
 Apply review corrections to the same PR.
+
+## UI-029 — Implement ScrollArea
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `29/rittick-sdk/ui/implement-scroll-area` starts at
+`a48c51719f3183f131a9d93bb246a776b8e53f13`, the verified UI-028 merge.
+The story PR and branch history identify the implementation commit.
+Completion becomes effective on verified merge of the story PR.
+
+ScrollArea exposes a native scrolling div with vertical, horizontal, and
+two-axis overflow, optional landmark naming, and the shared visible focus style.
+Consumers constrain the viewport through their layout. Browser and OS settings
+control scrollbar appearance. See [ScrollArea](docs/ui/scroll-area.md).
+No dependencies were added.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 89 tests,
+  including 86 prior tests, with 100% line and 97.91% branch coverage. New unit
+  coverage includes accessible naming, axis and tab order props, events, refs,
+  and server rendering.
+- Lint, formatting, workspace validation, typecheck, build, package validation,
+  and Git whitespace checks passed.
+- The 102-file packed React consumer passed in Windows Chromium 160.0.8195.19.
+  It checked the viewport's dimensions, CSS overflow, focus, and keyboard
+  scrolling. The initial run moved focus before the existing color-mode
+  tab-order assertion. Moving the new check after the existing assertions
+  preserved both checks. Archive SHA-256
+  `3481ef5a6166ae5b73134cbeb4847b071b501c59fe23887a78cd26b7fa70dd86`.
+
+- Storybook built and served successfully. All 40 Chromium tests passed,
+  including the 38 existing tests with their original baselines. New tests
+  cover keyboard entry and exit, forced-colors focus, viewport reflow at
+  320 CSS pixels, horizontal keyboard scrolling, and live axis controls.
+  The initial test pressed Tab before establishing focus in the story.
+  Starting at the adjacent link made the keyboard check deterministic.
+- Node 22, Firefox, WebKit, other platforms, and the broader release matrix
+  were outside this run.
+
+Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
+to reproduce. Open **Components → ScrollArea** in Storybook. Apply review
+corrections to the same PR.
