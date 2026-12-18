@@ -36,6 +36,7 @@ import {
   PasswordInput,
   RadioGroup,
   RadioGroupItem,
+  RangeSlider,
   Separator,
   Spacer,
   Stack,
@@ -308,6 +309,16 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
             </MultiSelect>
           )}
         </Field>
+      </form>
+      <form aria-label="Budget preferences">
+        <RangeSlider
+          legend="Budget range"
+          min={0}
+          max={10}
+          defaultValue={[2, 8]}
+          lowerName="from"
+          upperName="to"
+        />
       </form>
     </main>
   );

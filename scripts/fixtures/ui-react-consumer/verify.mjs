@@ -450,6 +450,15 @@ try {
         ["regions", "us"],
       ],
     );
+    const budget = page.getByRole("form", { name: "Budget preferences" });
+    await budget.getByRole("slider", { name: "Minimum" }).press("End");
+    assert.deepEqual(
+      await budget.evaluate((element) => [...new globalThis.FormData(element).entries()]),
+      [
+        ["from", "8"],
+        ["to", "8"],
+      ],
+    );
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);

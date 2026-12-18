@@ -787,6 +787,12 @@ filtered listbox through active-descendant semantics. MultiSelect uses a
 native multiple-selection listbox and repeated form values. See
 [Combobox and MultiSelect](docs/ui/combobox-and-multi-select.md).
 
+### Slider and RangeSlider — UI-041
+
+Slider uses a native range input with scoped accent and focus styles.
+RangeSlider pairs two labeled range inputs and uses native min and max
+constraints to keep the bounds ordered. See [Slider and RangeSlider](docs/ui/slider.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

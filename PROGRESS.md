@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **42**
+- Completed: **43**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **152**
-- Overall completion: **21.54%**
+- Planned: **151**
+- Overall completion: **22.05%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-039 — Implement Select**
-- Current active story: **UI-040 — Implement Combobox and MultiSelect**
-- Next eligible after UI-040 completion: **UI-041 — Implement Slider and RangeSlider**
+- Last completed story: **UI-040 — Implement Combobox and MultiSelect**
+- Current active story: **UI-041 — Implement Slider and RangeSlider**
+- Next eligible after UI-041 completion: **UI-042 — Implement SegmentedControl and RatingInput**
 
 ## Story summary
 
@@ -65,7 +65,8 @@
 | UI-037  | Implement RadioGroup                                                           | Completed |
 | UI-038  | Implement Switch                                                               | Completed |
 | UI-039  | Implement Select                                                               | Completed |
-| UI-040  | Implement Combobox and MultiSelect                                             | Verified  |
+| UI-040  | Implement Combobox and MultiSelect                                             | Completed |
+| UI-041  | Implement Slider and RangeSlider                                               | Verified  |
 
 ---
 
@@ -832,9 +833,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-040 — Implement Combobox and MultiSelect
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added a filterable Combobox and a native MultiSelect.
+- PR #45 merged at `e4b07122a361347522b47c287a85d598d47c8422`, matching implementation `1d78d92632acfef5eab72e29e44766f79201c815`.
+
+## UI-041 — Implement Slider and RangeSlider
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added a themed native Slider and ordered, labeled range bounds.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -877,6 +885,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-041 — Implement Slider and RangeSlider**, after UI-040 is merged and verified.
+**UI-042 — Implement SegmentedControl and RatingInput**, after UI-041 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

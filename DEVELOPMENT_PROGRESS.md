@@ -2759,6 +2759,10 @@ Both Select Chromium tests passed again after removing the explicit size.
 
 ## UI-040 — Implement Combobox and MultiSelect
 
+**Status: Completed.** PR #45 merged at `e4b07122a361347522b47c287a85d598d47c8422`.
+Its tree matches verified implementation `1d78d92632acfef5eab72e29e44766f79201c815`.
+Local main was fast-forwarded. The completed count is 43.
+
 Branch `40/rittick-sdk/ui/implement-combobox-and-multiselect` starts at
 `452b2c6f57de870a00ef3d3a64327756eda9c0aa`, the verified UI-039 merge.
 Completion becomes effective on verified merge of the story PR.
@@ -2782,4 +2786,30 @@ consumer passed. Windows Chromium 160.0.8195.19 verified the selected
 Combobox value and repeated MultiSelect values in FormData.
 The 147-file archive SHA-256 was
 `24846b2b860efc3b378c066288f5936575ae22958ae1d7c452d8863699678f08`.
+Node 22, Firefox, WebKit, and broader release checks were outside this run.
+
+## UI-041 — Implement Slider and RangeSlider
+
+Branch `41/rittick-sdk/ui/implement-slider-and-range-slider` starts at
+`e4b07122a361347522b47c287a85d598d47c8422`, the verified UI-040 merge.
+Completion becomes effective on verified merge of the story PR.
+
+Slider styles a native range input. RangeSlider composes two independently
+labeled sliders and constrains their bounds to maintain lower-to-upper order.
+See [Slider and RangeSlider](docs/ui/slider.md). No dependencies changed.
+
+On Node 24.16.0 and npm 12.2.0, all 137 unit and server-rendering tests passed.
+Coverage was 98.75% for lines and 93% for branches. Lint, formatting,
+workspace validation, and typecheck passed.
+
+Rerun `npm run test:coverage`, `npm run test:visual`, and
+`npm run check:consumer` to reproduce. Apply review fixes to the same PR.
+
+All 73 Chromium tests passed, including 71 previous tests. New cases
+exercise native keyboard bounds, focus in forced colors, six styles
+in both color modes, and reflow at 320 CSS pixels. Library and Storybook
+builds, package validation, and the packed React consumer passed.
+The consumer verified both submitted bounds after keyboard selection
+in Windows Chromium 160.0.8195.19. The 153-file archive SHA-256 was
+`6bd41f7cc2b06c5dd79d963e549dbaf47fcd2fc9bb7c82a4cbcc1e3bc491c8a6`.
 Node 22, Firefox, WebKit, and broader release checks were outside this run.
