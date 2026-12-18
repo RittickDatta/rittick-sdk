@@ -1,3 +1,4 @@
+[data-rittick-select],
 [data-rittick-input],
 [data-rittick-textarea] {
   font-family: var(--rittick-font-family, system-ui, sans-serif);
