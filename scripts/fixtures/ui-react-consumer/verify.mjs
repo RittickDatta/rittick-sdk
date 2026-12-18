@@ -143,7 +143,7 @@ try {
       await loading.evaluate((element) => globalThis.getComputedStyle(element).boxShadow),
       "none",
     );
-    const field = page.getByRole("textbox", { name: "Email" });
+    const field = page.getByRole("textbox", { name: "Email", exact: true });
     assert.equal(
       await field.evaluate((element) => globalThis.getComputedStyle(element).borderTopStyle),
       "dashed",
@@ -315,6 +315,30 @@ try {
         return [element.tabIndex, element.clientHeight, css.overflowX, css.overflowY];
       }),
       [0, 64, "hidden", "auto"],
+    );
+    const form = page.getByRole("form", { name: "Contact preferences" });
+    const contactDetails = form.getByRole("group", { name: "Contact details" });
+    const email = contactDetails.getByRole("textbox", { name: "Work email" });
+    await contactDetails.locator("label").click();
+    assert.equal(
+      await email.evaluate((element) => element === globalThis.document.activeElement),
+      true,
+    );
+    assert.deepEqual(
+      await email.evaluate((element) => [
+        element.validity.valueMissing,
+        element.getAttribute("aria-invalid"),
+        element
+          .getAttribute("aria-describedby")
+          .split(" ")
+          .map((id) => globalThis.document.getElementById(id).textContent),
+      ]),
+      [true, "true", ["Use your work address.", "Enter an email."]],
+    );
+    await email.fill("alex@example.com");
+    assert.equal(
+      await form.evaluate((element) => new globalThis.FormData(element).get("workEmail")),
+      "alex@example.com",
     );
     assert.deepEqual(errors, []);
 

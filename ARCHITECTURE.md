@@ -713,6 +713,14 @@ keyboard toggle isolation, and 320 CSS pixel reflow. The
 [atomic primitives guide](docs/ui/atomic-primitives.md) indexes component APIs,
 style treatments, and verification commands.
 
+### Field and form composition — UI-031
+
+Field composes the existing Label, Text, and VStack primitives around a
+caller-rendered control. It generates stable associations for the control,
+description, and error. Fieldset preserves native legend and group-disabling
+behavior. The caller owns values, validation, and submission. See
+[Field and Fieldset](docs/ui/field.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

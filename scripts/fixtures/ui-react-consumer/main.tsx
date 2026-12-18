@@ -13,6 +13,8 @@ import {
   CardTitle,
   Code,
   Container,
+  Field,
+  Fieldset,
   Flex,
   Grid,
   Heading,
@@ -196,6 +198,18 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
           <Text>Subscription renewed</Text>
         </div>
       </ScrollArea>
+      <form aria-label="Contact preferences">
+        <Fieldset legend="Contact details">
+          <Field
+            label="Work email"
+            description="Use your work address."
+            error="Enter an email."
+            required
+          >
+            {(props) => <input {...props} name="workEmail" type="email" />}
+          </Field>
+        </Fieldset>
+      </form>
     </main>
   );
 }

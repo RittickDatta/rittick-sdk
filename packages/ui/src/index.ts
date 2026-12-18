@@ -66,3 +66,7 @@ export { Image } from "./components/image.js";
 export type { ImageProps } from "./components/image.js";
 export { ScrollArea } from "./components/scroll-area.js";
 export type { ScrollAreaProps } from "./components/scroll-area.js";
+export { Field } from "./components/field.js";
+export type { FieldProps, FieldControlProps } from "./components/field.js";
+export { Fieldset } from "./components/fieldset.js";
+export type { FieldsetProps } from "./components/fieldset.js";
