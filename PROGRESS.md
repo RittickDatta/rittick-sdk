@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **36**
+- Completed: **37**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **158**
-- Overall completion: **18.46%**
+- Planned: **157**
+- Overall completion: **18.97%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-033 — Implement PasswordInput**
-- Current active story: **UI-034 — Implement Textarea and SearchInput**
-- Next eligible after UI-034 completion: **UI-035 — Implement InputGroup and NumberInput**
+- Last completed story: **UI-034 — Implement Textarea and SearchInput**
+- Current active story: **UI-035 — Implement InputGroup and NumberInput**
+- Next eligible after UI-035 completion: **UI-036 — Implement Checkbox and CheckboxGroup**
 
 ## Story summary
 
@@ -59,7 +59,8 @@
 | UI-031  | Implement Field and form composition primitives                                | Completed |
 | UI-032  | Implement Input                                                                | Completed |
 | UI-033  | Implement PasswordInput                                                        | Completed |
-| UI-034  | Implement Textarea and SearchInput                                             | Verified  |
+| UI-034  | Implement Textarea and SearchInput                                             | Completed |
+| UI-035  | Implement InputGroup and NumberInput                                           | Verified  |
 
 ---
 
@@ -784,9 +785,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-034 — Implement Textarea and SearchInput
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added themed native multiline and search controls.
+- PR #38 merged at `79053ec2784796d8b533eda25fe95555c5b98f6f`. Its tree matches implementation `44b9680c2cf888e192e6407f85982e1b6bb3e410`.
+
+## UI-035 — Implement InputGroup and NumberInput
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added a layout for input add-ons and a themed native numeric control.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -829,6 +837,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-035 — Implement InputGroup and NumberInput**, after UI-034 is merged and verified.
+**UI-036 — Implement Checkbox and CheckboxGroup**, after UI-035 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

@@ -2520,7 +2520,11 @@ Apply review corrections to the same PR.
 
 ## UI-034 — Implement Textarea and SearchInput
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
+
+GitHub confirmed PR #38 merged at `79053ec2784796d8b533eda25fe95555c5b98f6f`.
+The merged tree matches verified implementation `44b9680c2cf888e192e6407f85982e1b6bb3e410`.
+Local main was fast-forwarded. The verified merge brought the completed count to 37.
 
 Branch `34/rittick-sdk/ui/implement-textarea-and-search-input` starts at
 `4c67567ed4ddef3526d1a91a8eed49aa1eac7edc`, the verified UI-033 merge.
@@ -2556,4 +2560,45 @@ No dependencies changed.
 
 Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
 to reproduce. Open **Components → Textarea and SearchInput** in Storybook.
+Apply review corrections to the same PR.
+
+## UI-035 — Implement InputGroup and NumberInput
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `35/rittick-sdk/ui/implement-input-group-and-number-input` starts at
+`79053ec2784796d8b533eda25fe95555c5b98f6f`, the verified UI-034 merge.
+The story PR and branch history identify the implementation commit.
+Completion becomes effective on verified merge of the story PR.
+
+InputGroup places optional start and end content around an intact control,
+preserving text direction and native tab order. NumberInput specializes Input
+with the native number type and its value, step, and constraint behavior.
+See [InputGroup and NumberInput](docs/ui/input-group-and-number-input.md).
+No dependencies changed.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 113 tests,
+  including 108 existing cases. Coverage was 100% for lines and 98.31% for
+  branches. New tests cover optional and named grouping, refs, Field
+  associations, native numeric props and form values, controlled empty
+  values, and server rendering.
+- Lint, formatting, workspace validation, typecheck, library build, package
+  validation, and Git whitespace checks passed.
+- The 126-file packed React consumer passed in Windows Chromium 160.0.8195.19.
+  It verified the visible prefix, native numeric stepping, FormData, and
+  step-mismatch validation. Archive SHA-256
+  `d627f0f02dfbdb9531d16c54a12ed8f5df3783b29a8506a47fc2e467ddb49779`.
+
+- Storybook built and served successfully. All 57 Chromium tests passed in
+  comparison mode, including 54 existing cases on their original baselines.
+  Three new cases cover all six styles in light and dark, 320 CSS pixel
+  reflow, bounds-aware keyboard stepping, native reset, RTL add-on order,
+  and collapsing an empty slot.
+- Node 22, Firefox, WebKit, other platforms, and the broader release matrix
+  were outside this run.
+
+Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
+to reproduce. Open **Components → InputGroup and NumberInput** in Storybook.
 Apply review corrections to the same PR.

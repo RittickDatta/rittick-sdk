@@ -743,6 +743,14 @@ search box. Both retain native form participation and accept the control
 props supplied by Field. See
 [Textarea and SearchInput](docs/ui/textarea-and-search-input.md).
 
+### InputGroup and NumberInput — UI-035
+
+InputGroup positions optional leading and trailing content around an intact
+control in the surrounding text direction. NumberInput specializes Input as
+a native numeric control and delegates editing, stepping, and constraint
+validation to the browser. See
+[InputGroup and NumberInput](docs/ui/input-group-and-number-input.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

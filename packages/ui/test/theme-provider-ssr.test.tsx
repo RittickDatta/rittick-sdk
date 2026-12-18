@@ -22,9 +22,11 @@ import {
   Icon,
   IconButton,
   Input,
+  InputGroup,
   Kbd,
   Label,
   Link,
+  NumberInput,
   PasswordInput,
   SearchInput,
   Separator,
@@ -94,6 +96,20 @@ it("renders native search and multiline controls on the server", () => {
   expect(markup).toContain('value="Atlas"');
   expect(markup).toMatch(/<textarea[^>]*rows="3"/u);
   expect(markup).toContain("First\nSecond</textarea>");
+});
+
+it("renders named input groups and native numeric constraints on the server", () => {
+  const markup = renderToString(
+    <InputGroup aria-label="Price controls" start="USD">
+      <NumberInput name="price" min={1} max={3} step={0.5} defaultValue={2.5} />
+    </InputGroup>,
+  );
+  expect(markup).toContain('role="group"');
+  expect(markup).toContain(">USD</div>");
+  expect(markup).toMatch(/<input[^>]*type="number"/u);
+  for (const attribute of ['min="1"', 'max="3"', 'step="0.5"', 'value="2.5"']) {
+    expect(markup).toContain(attribute);
+  }
 });
 
 it("renders named avatar fallback and group overflow on the server", () => {

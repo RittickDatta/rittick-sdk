@@ -23,9 +23,11 @@ import {
   Icon,
   IconButton,
   Input,
+  InputGroup,
   Kbd,
   Label,
   Link,
+  NumberInput,
   PasswordInput,
   Separator,
   Spacer,
@@ -225,6 +227,21 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
         <Field label="Search projects">{(props) => <SearchInput {...props} name="query" />}</Field>
         <Field label="Project notes">
           {(props) => <Textarea {...props} name="notes" rows={3} />}
+        </Field>
+      </form>
+      <form aria-label="Pricing">
+        <Field label="Unit price" description="US dollars">
+          {(props) => (
+            <InputGroup
+              start={
+                <Text as="span" aria-hidden="true">
+                  USD
+                </Text>
+              }
+            >
+              <NumberInput {...props} name="price" min={1} max={3} step={0.5} defaultValue={2.5} />
+            </InputGroup>
+          )}
         </Field>
       </form>
     </main>
