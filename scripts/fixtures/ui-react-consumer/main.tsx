@@ -9,6 +9,7 @@ import {
   Image,
   ScrollArea,
   SearchInput,
+  Select,
   Card,
   CardContent,
   CardTitle,
@@ -276,6 +277,16 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
         <Label>
           <Switch name="compact" value="enabled" /> Compact layout
         </Label>
+      </form>
+      <form aria-label="Language preferences">
+        <Field label="Language" required>
+          {(props) => (
+            <Select {...props} name="language" defaultValue="en">
+              <option value="en">English</option>
+              <option value="fr">French</option>
+            </Select>
+          )}
+        </Field>
       </form>
     </main>
   );

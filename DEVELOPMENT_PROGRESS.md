@@ -2697,6 +2697,10 @@ Apply review corrections to the same PR.
 
 ## UI-038 — Implement Switch
 
+**Status: Completed.** PR #42 merged at `ffdd9649a22d0db213cc469c28bda112c701bdc1`.
+Its tree matches implementation `6fdd08f51664641d8c7a1fbe618d080f1256f94b`.
+Local main was fast-forwarded. The verified merge brought the completed count to 41.
+
 Branch `38/rittick-sdk/ui/implement-switch` starts at
 `7d705982f814c0ef980413a4250ef0516d78d7f4`, the verified UI-037 merge.
 The story PR and branch history identify the implementation commit.
@@ -2719,3 +2723,32 @@ passed in Windows Chromium 160.0.8195.19 and verified keyboard activation
 and FormData. The 138-file archive SHA-256 was
 `dc0e0d4f51af1a38536ba87ab43860055acb033a608a3df25c5f89be7f8e8e52`.
 Node 22, Firefox, WebKit, and broader release checks were outside this run.
+
+## UI-039 — Implement Select
+
+Branch `39/rittick-sdk/ui/implement-select` starts at
+`2eba8f45ea573107b3142333e243373539911511`. The base includes the verified
+UI-038 merge and Storybook palette PR #43. Completion becomes effective on
+verified merge of the story PR.
+
+Select wraps a native single-selection control with scoped field styles,
+Field composition, refs, and native submission. See [Select](docs/ui/select.md).
+No dependencies changed. The open options menu follows browser and OS rendering.
+
+On Node 24.16.0 and npm 12.2.0, all 130 unit and server-rendering tests
+passed with 100% line and 97.95% branch coverage. The initial unit run
+identified a role-query issue with explicit size. Select now uses the native
+default size.
+
+Rerun `npm run test:coverage`, `npm run test:visual`, and
+`npm run check:consumer` to reproduce. Open **Components → Select** in Storybook.
+
+The full Chromium run passed 69 tests, including 67 regressions. The new
+tests exercise all six styles in both color modes, narrow viewport reflow,
+disabled options, required validation, and isolation between selections.
+Lint, formatting, workspace validation, typecheck, build, package validation,
+and the packed React consumer passed. The 141-file archive SHA-256 was
+`a2578a38759328c95739dc590692b703ea5e45fe2698a09ac2a2076d877f8cd7`.
+The consumer verified native FormData in Windows Chromium 160.0.8195.19.
+Node 22, Firefox, WebKit, and broader release checks were outside this run.
+Both Select Chromium tests passed again after removing the explicit size.

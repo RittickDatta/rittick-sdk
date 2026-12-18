@@ -429,6 +429,13 @@ try {
       ),
       "enabled",
     );
+    const languageForm = page.getByRole("form", { name: "Language preferences" });
+    const language = languageForm.getByRole("combobox", { name: "Language" });
+    await language.selectOption("fr");
+    assert.equal(
+      await languageForm.evaluate((element) => new globalThis.FormData(element).get("language")),
+      "fr",
+    );
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);

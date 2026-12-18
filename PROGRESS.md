@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **40**
+- Completed: **41**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **154**
-- Overall completion: **20.51%**
+- Planned: **153**
+- Overall completion: **21.03%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-037 — Implement RadioGroup**
-- Current active story: **UI-038 — Implement Switch**
-- Next eligible after UI-038 completion: **UI-039 — Implement Select**
+- Last completed story: **UI-038 — Implement Switch**
+- Current active story: **UI-039 — Implement Select**
+- Next eligible after UI-039 completion: **UI-040 — Implement Combobox and MultiSelect**
 
 ## Story summary
 
@@ -63,7 +63,8 @@
 | UI-035  | Implement InputGroup and NumberInput                                           | Completed |
 | UI-036  | Implement Checkbox and CheckboxGroup                                           | Completed |
 | UI-037  | Implement RadioGroup                                                           | Completed |
-| UI-038  | Implement Switch                                                               | Verified  |
+| UI-038  | Implement Switch                                                               | Completed |
+| UI-039  | Implement Select                                                               | Verified  |
 
 ---
 
@@ -816,9 +817,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-038 — Implement Switch
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added a native input with switch semantics and a themed track.
+- PR #42 merged at `ffdd9649a22d0db213cc469c28bda112c701bdc1`. Its tree matches implementation `6fdd08f51664641d8c7a1fbe618d080f1256f94b`.
+
+## UI-039 — Implement Select
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added a themed native single-selection control.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -861,6 +869,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-039 — Implement Select**, after UI-038 is merged and verified.
+**UI-040 — Implement Combobox and MultiSelect**, after UI-039 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

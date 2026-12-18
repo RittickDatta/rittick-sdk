@@ -774,6 +774,12 @@ reflects the checked state through CSS and provides visible focus and
 forced-colors treatments. Native input state controls form participation.
 See [Switch](docs/ui/switch.md).
 
+### Select — UI-039
+
+Select applies the shared field styles and theme scope to a native
+single-selection control. It composes with Field and delegates option
+navigation, validation, and submission to the browser. See [Select](docs/ui/select.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

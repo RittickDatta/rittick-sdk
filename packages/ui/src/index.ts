@@ -90,3 +90,6 @@ export { RadioGroup, RadioGroupItem } from "./components/radio-group.js";
 export type { RadioGroupProps, RadioGroupItemProps } from "./components/radio-group.js";
 export { Switch } from "./components/switch.js";
 export type { SwitchProps } from "./components/switch.js";
+
+export { Select } from "./components/select.js";
+export type { SelectProps } from "./components/select.js";
