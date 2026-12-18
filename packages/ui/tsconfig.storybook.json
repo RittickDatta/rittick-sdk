@@ -3,6 +3,6 @@
   "compilerOptions": {
     "rootDir": "."
   },
-  "include": [".storybook/main.ts", "src/**/*.stories.tsx"],
+  "include": [".storybook/*.ts", ".storybook/*.tsx", "src/**/*.stories.tsx"],
   "exclude": ["dist", "node_modules"]
 }

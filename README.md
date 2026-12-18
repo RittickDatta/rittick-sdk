@@ -14,6 +14,15 @@ npm run check:workspace
 Use Node 22.13 or later on the Node 22 line, or Node 24. The workspace declares npm 10.9.2.
 Run `npm test` for UI tests and `npm run storybook` for the local catalog.
 
+In the Storybook toolbar, use **Primary** and **Accent** to preview a
+custom brand palette across stories. Choose **Reset brand** to restore
+each story's original colors. Open **Development → Atomic Primitives**
+to compare the same composition across all six visual styles.
+
+Open the **Palette** tab in the Storybook addon panel to edit **Background**,
+**Surface**, **Foreground**, and **Border** independently for light and dark
+stories. Each palette can be reset separately.
+
 In a consumer with a CSS-aware bundler, import the compiled stylesheet once:
 
 ```ts
