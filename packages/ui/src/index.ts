@@ -93,3 +93,8 @@ export type { SwitchProps } from "./components/switch.js";
 
 export { Select } from "./components/select.js";
 export type { SelectProps } from "./components/select.js";
+
+export { Combobox } from "./components/combobox.js";
+export type { ComboboxOption, ComboboxProps } from "./components/combobox.js";
+export { MultiSelect } from "./components/multi-select.js";
+export type { MultiSelectProps } from "./components/multi-select.js";

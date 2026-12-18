@@ -436,6 +436,20 @@ try {
       await languageForm.evaluate((element) => new globalThis.FormData(element).get("language")),
       "fr",
     );
+    const regionForm = page.getByRole("form", { name: "Region preferences" });
+    const primaryRegion = regionForm.getByRole("combobox", { name: "Primary region" });
+    await primaryRegion.fill("Eur");
+    await primaryRegion.press("ArrowDown");
+    await primaryRegion.press("Enter");
+    await regionForm.getByRole("listbox", { name: "Other regions" }).selectOption(["eu", "us"]);
+    assert.deepEqual(
+      await regionForm.evaluate((element) => [...new globalThis.FormData(element).entries()]),
+      [
+        ["primaryRegion", "eu"],
+        ["regions", "eu"],
+        ["regions", "us"],
+      ],
+    );
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);

@@ -16,6 +16,7 @@ import {
   Checkbox,
   CheckboxGroup,
   Code,
+  Combobox,
   Container,
   Field,
   Fieldset,
@@ -30,6 +31,7 @@ import {
   Kbd,
   Label,
   Link,
+  MultiSelect,
   NumberInput,
   PasswordInput,
   RadioGroup,
@@ -285,6 +287,25 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
               <option value="en">English</option>
               <option value="fr">French</option>
             </Select>
+          )}
+        </Field>
+      </form>
+      <form aria-label="Region preferences">
+        <Field label="Primary region">
+          {(props) => (
+            <Combobox
+              {...props}
+              name="primaryRegion"
+              options={[{ value: "eu", label: "Europe" }]}
+            />
+          )}
+        </Field>
+        <Field label="Other regions">
+          {(props) => (
+            <MultiSelect {...props} name="regions">
+              <option value="eu">Europe</option>
+              <option value="us">United States</option>
+            </MultiSelect>
           )}
         </Field>
       </form>
