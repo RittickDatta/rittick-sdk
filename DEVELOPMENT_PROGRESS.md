@@ -2790,6 +2790,10 @@ Node 22, Firefox, WebKit, and broader release checks were outside this run.
 
 ## UI-041 — Implement Slider and RangeSlider
 
+**Status: Completed.** PR #46 merged at `bc75e8777891eee87495717b658ac25587e35986`.
+Its tree matches implementation `b9baf8c8b87eb10141fdf6b4bd2ca2159dae29bb`.
+Local main was fast-forwarded. The completed count is 44.
+
 Branch `41/rittick-sdk/ui/implement-slider-and-range-slider` starts at
 `e4b07122a361347522b47c287a85d598d47c8422`, the verified UI-040 merge.
 Completion becomes effective on verified merge of the story PR.
@@ -2812,4 +2816,30 @@ builds, package validation, and the packed React consumer passed.
 The consumer verified both submitted bounds after keyboard selection
 in Windows Chromium 160.0.8195.19. The 153-file archive SHA-256 was
 `6bd41f7cc2b06c5dd79d963e549dbaf47fcd2fc9bb7c82a4cbcc1e3bc491c8a6`.
+Node 22, Firefox, WebKit, and broader release checks were outside this run.
+
+## UI-042 — Implement SegmentedControl and RatingInput
+
+Branch `42/rittick-sdk/ui/implement-segmented-control-and-rating-input`
+starts at `bc75e8777891eee87495717b658ac25587e35986`, the verified UI-041 merge.
+Completion becomes effective on verified merge of the story PR.
+
+Both controls compose RadioGroup so keyboard selection and form submission
+stay native. RatingInput exposes a five-point scale. See
+[SegmentedControl and RatingInput](docs/ui/segmented-control-and-rating-input.md).
+No dependencies changed.
+
+On Node 24.16.0 and npm 12.2.0, all 140 unit and server-rendering tests
+passed. Coverage was 98.79% for lines and 93.11% for branches.
+Lint, formatting, workspace validation, and typecheck passed.
+
+Rerun `npm run test:coverage`, `npm run test:visual`, and
+`npm run check:consumer` to reproduce. Apply review fixes to the same PR.
+
+All 75 Chromium tests passed, including 73 existing cases. New tests
+cover six styles in both modes, 320 CSS pixel reflow, forced-colors focus,
+and native selection. Library and Storybook builds, package validation,
+and the packed React consumer passed. Windows Chromium 160.0.8195.19
+verified submitted segment and rating values. The 159-file archive SHA-256
+was `98062c55021483769ce37917e9b13ed29699b8a138641ca81003c56466c40954`.
 Node 22, Firefox, WebKit, and broader release checks were outside this run.

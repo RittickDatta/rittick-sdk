@@ -459,6 +459,16 @@ try {
         ["to", "8"],
       ],
     );
+    const feedback = page.getByRole("form", { name: "Display feedback" });
+    await feedback.getByRole("radio", { name: "List", exact: true }).press("ArrowRight");
+    await feedback.getByRole("radio", { name: "4 of 5 stars" }).click();
+    assert.deepEqual(
+      await feedback.evaluate((element) => [...new globalThis.FormData(element).entries()]),
+      [
+        ["layout", "grid"],
+        ["rating", "4"],
+      ],
+    );
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);

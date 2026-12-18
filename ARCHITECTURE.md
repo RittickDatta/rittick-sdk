@@ -793,6 +793,13 @@ Slider uses a native range input with scoped accent and focus styles.
 RangeSlider pairs two labeled range inputs and uses native min and max
 constraints to keep the bounds ordered. See [Slider and RangeSlider](docs/ui/slider.md).
 
+### SegmentedControl and RatingInput — UI-042
+
+SegmentedControl and RatingInput compose native RadioGroup choices with
+labeled visual targets. Keyboard selection, validation, and submission
+follow native radios. RatingInput exposes a five-point numeric scale.
+See [SegmentedControl and RatingInput](docs/ui/segmented-control-and-rating-input.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

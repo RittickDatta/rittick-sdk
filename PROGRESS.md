@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **43**
+- Completed: **44**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **151**
-- Overall completion: **22.05%**
+- Planned: **150**
+- Overall completion: **22.56%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-040 — Implement Combobox and MultiSelect**
-- Current active story: **UI-041 — Implement Slider and RangeSlider**
-- Next eligible after UI-041 completion: **UI-042 — Implement SegmentedControl and RatingInput**
+- Last completed story: **UI-041 — Implement Slider and RangeSlider**
+- Current active story: **UI-042 — Implement SegmentedControl and RatingInput**
+- Next eligible after UI-042 completion: **UI-043 — Implement OTPInput and TagInput**
 
 ## Story summary
 
@@ -66,7 +66,8 @@
 | UI-038  | Implement Switch                                                               | Completed |
 | UI-039  | Implement Select                                                               | Completed |
 | UI-040  | Implement Combobox and MultiSelect                                             | Completed |
-| UI-041  | Implement Slider and RangeSlider                                               | Verified  |
+| UI-041  | Implement Slider and RangeSlider                                               | Completed |
+| UI-042  | Implement SegmentedControl and RatingInput                                     | Verified  |
 
 ---
 
@@ -840,9 +841,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-041 — Implement Slider and RangeSlider
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added a themed native Slider and ordered, labeled range bounds.
+- PR #46 merged at `bc75e8777891eee87495717b658ac25587e35986`, matching implementation `b9baf8c8b87eb10141fdf6b4bd2ca2159dae29bb`.
+
+## UI-042 — Implement SegmentedControl and RatingInput
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added segmented choices and a five-point rating control.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -885,6 +893,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-042 — Implement SegmentedControl and RatingInput**, after UI-041 is merged and verified.
+**UI-043 — Implement OTPInput and TagInput**, after UI-042 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.
