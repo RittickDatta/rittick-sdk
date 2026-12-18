@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **35**
+- Completed: **36**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **159**
-- Overall completion: **17.95%**
+- Planned: **158**
+- Overall completion: **18.46%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-032 — Implement Input**
-- Current active story: **UI-033 — Implement PasswordInput**
-- Next eligible after UI-033 completion: **UI-034 — Implement Textarea and SearchInput**
+- Last completed story: **UI-033 — Implement PasswordInput**
+- Current active story: **UI-034 — Implement Textarea and SearchInput**
+- Next eligible after UI-034 completion: **UI-035 — Implement InputGroup and NumberInput**
 
 ## Story summary
 
@@ -58,7 +58,8 @@
 | UI-030  | Test and document all atomic primitives and visual styles                      | Completed |
 | UI-031  | Implement Field and form composition primitives                                | Completed |
 | UI-032  | Implement Input                                                                | Completed |
-| UI-033  | Implement PasswordInput                                                        | Verified  |
+| UI-033  | Implement PasswordInput                                                        | Completed |
+| UI-034  | Implement Textarea and SearchInput                                             | Verified  |
 
 ---
 
@@ -776,9 +777,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-033 — Implement PasswordInput
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added a masked input with a keyboard-accessible visibility button.
+- PR #37 merged at `4c67567ed4ddef3526d1a91a8eed49aa1eac7edc`. Its tree matches implementation `41aa2b38f6bc35e0cb2a6e16fd786ccc10ecb195`.
+
+## UI-034 — Implement Textarea and SearchInput
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added themed native multiline and search controls.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -821,6 +829,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-034 — Implement Textarea and SearchInput**, after UI-033 is merged and verified.
+**UI-035 — Implement InputGroup and NumberInput**, after UI-034 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

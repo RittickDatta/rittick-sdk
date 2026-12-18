@@ -364,6 +364,24 @@ try {
       ),
       "example-only",
     );
+    const projectTools = page.getByRole("form", { name: "Project tools" });
+    const projectSearch = projectTools.getByRole("searchbox", { name: "Search projects" });
+    const projectNotes = projectTools.getByRole("textbox", { name: "Project notes" });
+    assert.equal(await projectSearch.getAttribute("type"), "search");
+    assert.equal(await projectNotes.getAttribute("rows"), "3");
+    assert.equal(
+      await projectNotes.evaluate((element) => globalThis.getComputedStyle(element).resize),
+      "vertical",
+    );
+    await projectSearch.fill("Atlas");
+    await projectNotes.fill("First\nSecond");
+    assert.deepEqual(
+      await projectTools.evaluate((element) => [...new globalThis.FormData(element).entries()]),
+      [
+        ["query", "Atlas"],
+        ["notes", "First\nSecond"],
+      ],
+    );
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);

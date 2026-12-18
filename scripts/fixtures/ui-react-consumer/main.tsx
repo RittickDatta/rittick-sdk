@@ -8,6 +8,7 @@ import {
   AvatarGroup,
   Image,
   ScrollArea,
+  SearchInput,
   Card,
   CardContent,
   CardTitle,
@@ -30,6 +31,7 @@ import {
   Spacer,
   Stack,
   Text,
+  Textarea,
   ThemeProvider,
   ToggleButton,
   useTheme,
@@ -217,6 +219,12 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
       <form aria-label="Account security">
         <Field label="New password" required>
           {(props) => <PasswordInput {...props} name="newPassword" autoComplete="new-password" />}
+        </Field>
+      </form>
+      <form aria-label="Project tools">
+        <Field label="Search projects">{(props) => <SearchInput {...props} name="query" />}</Field>
+        <Field label="Project notes">
+          {(props) => <Textarea {...props} name="notes" rows={3} />}
         </Field>
       </form>
     </main>

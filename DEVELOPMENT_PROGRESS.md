@@ -2472,7 +2472,11 @@ Apply review corrections to the same PR.
 
 ## UI-033 — Implement PasswordInput
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
+
+GitHub confirmed PR #37 merged at `4c67567ed4ddef3526d1a91a8eed49aa1eac7edc`.
+The merged tree matches verified implementation `41aa2b38f6bc35e0cb2a6e16fd786ccc10ecb195`.
+Local main was fast-forwarded. The verified merge brought the completed count to 36.
 
 Branch `33/rittick-sdk/ui/implement-password-input` starts at
 `2ed343e6fccd914a29cbcfd73a3356596a7469ba`, the verified UI-032 merge.
@@ -2512,4 +2516,44 @@ See [PasswordInput](docs/ui/password-input.md). No dependencies changed.
 
 Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
 to reproduce. Open **Components → PasswordInput** in Storybook.
+Apply review corrections to the same PR.
+
+## UI-034 — Implement Textarea and SearchInput
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `34/rittick-sdk/ui/implement-textarea-and-search-input` starts at
+`4c67567ed4ddef3526d1a91a8eed49aa1eac7edc`, the verified UI-033 merge.
+The story PR and branch history identify the implementation commit.
+Completion becomes effective on verified merge of the story PR.
+
+Textarea applies the existing field recipe and text-control styles to a
+native multiline control with vertical resizing. SearchInput uses Input
+with the native search type. Both preserve refs, form behavior, and Field
+composition. See [Textarea and SearchInput](docs/ui/textarea-and-search-input.md).
+No dependencies changed.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 108 tests,
+  including 103 existing cases. Coverage was 100% for lines and 98.25% for
+  branches. New tests cover native attributes, refs, values, Field associations,
+  form data, and server rendering.
+- Lint, formatting, workspace validation, typecheck, library build, package
+  validation, and Git whitespace checks passed.
+- The 120-file packed React consumer passed in Windows Chromium 160.0.8195.19.
+  It verified the native search type, textarea rows and resize behavior, and
+  search and multiline values in FormData. Archive SHA-256
+  `b167a2c56f79989b14c30905ab1bb70b60ff184237616486d2e81d7afa735487`.
+
+- Storybook built and served successfully. All 54 Chromium tests passed in
+  comparison mode, including 51 existing cases on their original baselines.
+  Three new cases cover all six styles in light and dark, 320 CSS pixel
+  reflow, native search submission and multiline keyboard editing, and
+  disabling the controls through Field.
+- Node 22, Firefox, WebKit, other platforms, and the broader release matrix
+  were outside this run.
+
+Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
+to reproduce. Open **Components → Textarea and SearchInput** in Storybook.
 Apply review corrections to the same PR.
