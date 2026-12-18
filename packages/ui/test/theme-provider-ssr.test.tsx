@@ -25,6 +25,7 @@ import {
   Kbd,
   Label,
   Link,
+  PasswordInput,
   Separator,
   Spacer,
   Text,
@@ -69,6 +70,15 @@ it("renders a native Input value, name, and style on the server", () => {
   expect(markup).toContain('value="Ada"');
   expect(markup).toContain('data-rittick-visual-style="skeuomorphism"');
   expect(markup).toContain('data-rittick-color-mode="dark"');
+});
+
+it("renders PasswordInput masked with a non-submitting visibility control on the server", () => {
+  const markup = renderToString(<PasswordInput aria-label="Password" id="local-password" />);
+  expect(markup).toMatch(/<input[^>]* type="password"/u);
+  expect(markup).toMatch(/\bautocomplete="current-password"/iu);
+  expect(markup).toMatch(/<button[^>]* type="button"/u);
+  expect(markup).toContain('aria-controls="local-password"');
+  expect(markup).toContain(">Show password</button>");
 });
 
 it("renders named avatar fallback and group overflow on the server", () => {

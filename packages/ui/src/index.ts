@@ -72,3 +72,5 @@ export { Fieldset } from "./components/fieldset.js";
 export type { FieldsetProps } from "./components/fieldset.js";
 export { Input } from "./components/input.js";
 export type { InputProps } from "./components/input.js";
+export { PasswordInput } from "./components/password-input.js";
+export type { PasswordInputProps } from "./components/password-input.js";

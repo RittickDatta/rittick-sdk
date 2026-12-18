@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **34**
+- Completed: **35**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **160**
-- Overall completion: **17.44%**
+- Planned: **159**
+- Overall completion: **17.95%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-031 — Implement Field and form composition primitives**
-- Current active story: **UI-032 — Implement Input**
-- Next eligible after UI-032 completion: **UI-033 — Implement PasswordInput**
+- Last completed story: **UI-032 — Implement Input**
+- Current active story: **UI-033 — Implement PasswordInput**
+- Next eligible after UI-033 completion: **UI-034 — Implement Textarea and SearchInput**
 
 ## Story summary
 
@@ -57,7 +57,8 @@
 | UI-029  | Implement ScrollArea                                                           | Completed |
 | UI-030  | Test and document all atomic primitives and visual styles                      | Completed |
 | UI-031  | Implement Field and form composition primitives                                | Completed |
-| UI-032  | Implement Input                                                                | Verified  |
+| UI-032  | Implement Input                                                                | Completed |
+| UI-033  | Implement PasswordInput                                                        | Verified  |
 
 ---
 
@@ -768,9 +769,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-032 — Implement Input
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added a themed native input that composes with Field.
+- PR #36 merged at `2ed343e6fccd914a29cbcfd73a3356596a7469ba`. Its tree matches implementation `52bb0e367436a8f77461eacc2845346ad45744db`.
+
+## UI-033 — Implement PasswordInput
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added a masked input with a keyboard-accessible visibility button.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -813,6 +821,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-033 — Implement PasswordInput**, after UI-032 is merged and verified.
+**UI-034 — Implement Textarea and SearchInput**, after UI-033 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.
