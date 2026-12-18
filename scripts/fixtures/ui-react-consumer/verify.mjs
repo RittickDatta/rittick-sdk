@@ -418,6 +418,17 @@ try {
       await shipping.evaluate((element) => new globalThis.FormData(element).get("delivery")),
       "express",
     );
+    const appearanceSettings = page.getByRole("form", { name: "Appearance preferences" });
+    const compactLayout = appearanceSettings.getByRole("switch", { name: "Compact layout" });
+    await compactLayout.focus();
+    await page.keyboard.press("Space");
+    assert.equal(await compactLayout.isChecked(), true);
+    assert.equal(
+      await appearanceSettings.evaluate((element) =>
+        new globalThis.FormData(element).get("compact"),
+      ),
+      "enabled",
+    );
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);

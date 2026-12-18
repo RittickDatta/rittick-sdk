@@ -1,0 +1,83 @@
+[data-rittick-switch] {
+  display: inline-grid;
+  position: relative;
+  vertical-align: middle;
+}
+
+[data-rittick-switch-input] {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+[data-rittick-switch-track] {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  inline-size: 2.75rem;
+  block-size: 1.5rem;
+  min-block-size: 24px;
+  padding-inline: 0.125rem;
+  border: 1px solid var(--rittick-border, ButtonBorder);
+  border-radius: 999px;
+  background: var(--rittick-surface, Canvas);
+  color: var(--rittick-muted, CanvasText);
+}
+
+[data-rittick-switch-thumb] {
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+[data-rittick-switch-input]:checked + [data-rittick-switch-track] {
+  justify-content: end;
+  border-color: var(--rittick-primary, Highlight);
+  background: var(--rittick-primary, Highlight);
+  color: white;
+}
+
+[data-rittick-switch-input]:focus-visible + [data-rittick-switch-track] {
+  outline: 2px solid var(--rittick-focus, Highlight);
+  outline-offset: 2px;
+}
+
+[data-rittick-switch-input]:disabled {
+  cursor: default;
+}
+
+[data-rittick-switch-input]:disabled + [data-rittick-switch-track] {
+  border-color: GrayText;
+  background: var(--rittick-background, Canvas);
+  color: GrayText;
+}
+
+@media (forced-colors: active) {
+  [data-rittick-switch-track] {
+    forced-color-adjust: none;
+    border-color: ButtonText;
+    background: Canvas;
+    color: ButtonText;
+  }
+
+  [data-rittick-switch-input]:checked + [data-rittick-switch-track] {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  [data-rittick-switch-input]:focus-visible + [data-rittick-switch-track] {
+    outline-color: Highlight;
+  }
+
+  [data-rittick-switch-input]:disabled + [data-rittick-switch-track] {
+    border-color: GrayText;
+    background: Canvas;
+    color: GrayText;
+  }
+}

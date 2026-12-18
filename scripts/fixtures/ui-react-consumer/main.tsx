@@ -37,6 +37,7 @@ import {
   Spacer,
   Stack,
   Text,
+  Switch,
   Textarea,
   ThemeProvider,
   ToggleButton,
@@ -270,6 +271,11 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
             <RadioGroupItem value="express" /> Express delivery
           </Label>
         </RadioGroup>
+      </form>
+      <form aria-label="Appearance preferences">
+        <Label>
+          <Switch name="compact" value="enabled" /> Compact layout
+        </Label>
       </form>
     </main>
   );

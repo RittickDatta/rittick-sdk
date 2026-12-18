@@ -36,6 +36,7 @@ import {
   Separator,
   Spacer,
   Text,
+  Switch,
   Textarea,
   ThemeProvider,
   ToggleButton,
@@ -45,6 +46,12 @@ import {
 } from "../src/index.js";
 
 import { ThemePortal } from "../src/theme/theme-portal.js";
+
+it("renders a native checked switch and decorative track on the server", () => {
+  const markup = renderToString(<Switch aria-label="Alerts" defaultChecked />);
+  expect(markup).toMatch(/<input[^>]*type="checkbox"[^>]*role="switch"[^>]*checked=""/u);
+  expect(markup).toContain('aria-hidden="true" data-rittick-switch-track=""');
+});
 
 it("renders a named form group and generated field associations on the server", () => {
   const markup = renderToString(
