@@ -1,8 +1,14 @@
-[data-rittick-input] {
+[data-rittick-input],
+[data-rittick-textarea] {
   font-family: var(--rittick-font-family, system-ui, sans-serif);
 }
 
-[data-rittick-input]::placeholder {
+[data-rittick-input]::placeholder,
+[data-rittick-textarea]::placeholder {
   color: var(--rittick-muted, GrayText);
   opacity: 1;
+}
+
+[data-rittick-textarea] {
+  resize: vertical;
 }

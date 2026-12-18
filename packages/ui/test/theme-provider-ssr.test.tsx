@@ -26,9 +26,11 @@ import {
   Label,
   Link,
   PasswordInput,
+  SearchInput,
   Separator,
   Spacer,
   Text,
+  Textarea,
   ThemeProvider,
   ToggleButton,
   useTheme,
@@ -79,6 +81,19 @@ it("renders PasswordInput masked with a non-submitting visibility control on the
   expect(markup).toMatch(/<button[^>]* type="button"/u);
   expect(markup).toContain('aria-controls="local-password"');
   expect(markup).toContain(">Show password</button>");
+});
+
+it("renders native search and multiline controls on the server", () => {
+  const markup = renderToString(
+    <>
+      <SearchInput name="query" aria-label="Search projects" defaultValue="Atlas" />
+      <Textarea name="notes" aria-label="Notes" defaultValue={"First\nSecond"} rows={3} />
+    </>,
+  );
+  expect(markup).toMatch(/<input[^>]*type="search"/u);
+  expect(markup).toContain('value="Atlas"');
+  expect(markup).toMatch(/<textarea[^>]*rows="3"/u);
+  expect(markup).toContain("First\nSecond</textarea>");
 });
 
 it("renders named avatar fallback and group overflow on the server", () => {

@@ -74,3 +74,7 @@ export { Input } from "./components/input.js";
 export type { InputProps } from "./components/input.js";
 export { PasswordInput } from "./components/password-input.js";
 export type { PasswordInputProps } from "./components/password-input.js";
+export { Textarea } from "./components/textarea.js";
+export type { TextareaProps } from "./components/textarea.js";
+export { SearchInput } from "./components/search-input.js";
+export type { SearchInputProps } from "./components/search-input.js";

@@ -735,6 +735,14 @@ The native input stays mounted while its type switches between password and
 text. The visibility button references the input and uses a non-submit button
 type. See [PasswordInput](docs/ui/password-input.md).
 
+### Textarea and SearchInput — UI-034
+
+Textarea applies the shared field recipe and scoped theme to a native
+textarea with vertical resizing. SearchInput specializes Input as a native
+search box. Both retain native form participation and accept the control
+props supplied by Field. See
+[Textarea and SearchInput](docs/ui/textarea-and-search-input.md).
+
 ## Toolchain baseline
 
 ### UI test tooling
