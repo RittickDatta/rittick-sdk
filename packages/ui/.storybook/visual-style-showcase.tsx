@@ -2,6 +2,13 @@ import type { ReactNode } from "react";
 import { ThemeProvider, useTheme } from "../src/index.js";
 import type { BrandTokens, ResolvedColorMode, VisualStyle } from "../src/index.js";
 
+import { useThemeScope } from "../src/theme/theme-scope.js";
+import {
+  useHasStorybookPalette,
+  useStorybookBrand,
+  useStorybookPalette,
+} from "./storybook-brand.js";
+
 const visualStyles = {
   claymorphism: "Claymorphism",
   neumorphism: "Neumorphism",
@@ -18,12 +25,15 @@ interface VisualStyleShowcaseProps {
 }
 
 function ShowcaseGrid({ renderExample }: Pick<VisualStyleShowcaseProps, "renderExample">) {
-  const { semantic, brand } = useTheme();
+  const { semantic, brand, resolvedColorMode } = useTheme();
+  const scope = useThemeScope();
+  const hasPalette = useHasStorybookPalette(resolvedColorMode);
 
   return (
     <section
       aria-label="Visual style showcase"
       style={{
+        ...(hasPalette ? scope.style : {}),
         background: semantic.background,
         color: semantic.foreground,
         fontFamily: brand.fontFamily,
@@ -60,8 +70,10 @@ function ShowcaseGrid({ renderExample }: Pick<VisualStyleShowcaseProps, "renderE
 }
 
 export function VisualStyleShowcase({ colorMode, brand, renderExample }: VisualStyleShowcaseProps) {
+  const previewBrand = useStorybookBrand(brand);
+  const semantic = useStorybookPalette(colorMode);
   return (
-    <ThemeProvider colorMode={colorMode} {...(brand ? { brand } : {})}>
+    <ThemeProvider colorMode={colorMode} brand={previewBrand} semantic={semantic}>
       <ShowcaseGrid renderExample={renderExample} />
     </ThemeProvider>
   );

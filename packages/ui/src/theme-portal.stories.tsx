@@ -3,6 +3,8 @@ import { useState } from "react";
 import { ThemeProvider, useVisualStyle } from "./index.js";
 import { ThemePortal } from "./theme/theme-portal.js";
 
+import { useStorybookBrand, useStorybookPalette } from "../.storybook/storybook-brand.js";
+
 function PortalContent() {
   const visualStyle = useVisualStyle("skeuomorphism");
   return (
@@ -20,11 +22,13 @@ function PortalContent() {
 }
 
 function PortalExample({ customHost }: { customHost: boolean }) {
+  const semantic = useStorybookPalette("dark");
+  const brand = useStorybookBrand({ primary: "#123456" });
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   return (
     <div data-rittick-motion-preference="reduce">
       <div ref={setHost} aria-label="Custom portal host" role="group" />
-      <ThemeProvider colorMode="dark" brand={{ primary: "#123456" }} visualStyle="neumorphism">
+      <ThemeProvider colorMode="dark" semantic={semantic} brand={brand} visualStyle="neumorphism">
         <ThemeProvider visualStyle="glassmorphism">
           <ThemePortal {...(customHost ? { container: host } : {})}>
             <PortalContent />
