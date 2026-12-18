@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **41**
+- Completed: **42**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **153**
-- Overall completion: **21.03%**
+- Planned: **152**
+- Overall completion: **21.54%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-038 — Implement Switch**
-- Current active story: **UI-039 — Implement Select**
-- Next eligible after UI-039 completion: **UI-040 — Implement Combobox and MultiSelect**
+- Last completed story: **UI-039 — Implement Select**
+- Current active story: **UI-040 — Implement Combobox and MultiSelect**
+- Next eligible after UI-040 completion: **UI-041 — Implement Slider and RangeSlider**
 
 ## Story summary
 
@@ -64,7 +64,8 @@
 | UI-036  | Implement Checkbox and CheckboxGroup                                           | Completed |
 | UI-037  | Implement RadioGroup                                                           | Completed |
 | UI-038  | Implement Switch                                                               | Completed |
-| UI-039  | Implement Select                                                               | Verified  |
+| UI-039  | Implement Select                                                               | Completed |
+| UI-040  | Implement Combobox and MultiSelect                                             | Verified  |
 
 ---
 
@@ -824,9 +825,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-039 — Implement Select
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added a themed native single-selection control.
+- PR #44 merged at `452b2c6f57de870a00ef3d3a64327756eda9c0aa`, matching implementation `cdf799a5d0f1a8f82ea0ae6fa24c7de7103d6477`.
+
+## UI-040 — Implement Combobox and MultiSelect
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added a filterable Combobox and a native MultiSelect.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -869,6 +877,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-040 — Implement Combobox and MultiSelect**, after UI-039 is merged and verified.
+**UI-041 — Implement Slider and RangeSlider**, after UI-040 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

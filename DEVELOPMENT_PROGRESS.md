@@ -2726,6 +2726,10 @@ Node 22, Firefox, WebKit, and broader release checks were outside this run.
 
 ## UI-039 — Implement Select
 
+**Status: Completed.** PR #44 merged at `452b2c6f57de870a00ef3d3a64327756eda9c0aa`.
+The merged tree matches verified implementation `cdf799a5d0f1a8f82ea0ae6fa24c7de7103d6477`.
+Local main was fast-forwarded and the completed count is 42.
+
 Branch `39/rittick-sdk/ui/implement-select` starts at
 `2eba8f45ea573107b3142333e243373539911511`. The base includes the verified
 UI-038 merge and Storybook palette PR #43. Completion becomes effective on
@@ -2752,3 +2756,30 @@ and the packed React consumer passed. The 141-file archive SHA-256 was
 The consumer verified native FormData in Windows Chromium 160.0.8195.19.
 Node 22, Firefox, WebKit, and broader release checks were outside this run.
 Both Select Chromium tests passed again after removing the explicit size.
+
+## UI-040 — Implement Combobox and MultiSelect
+
+Branch `40/rittick-sdk/ui/implement-combobox-and-multiselect` starts at
+`452b2c6f57de870a00ef3d3a64327756eda9c0aa`, the verified UI-039 merge.
+Completion becomes effective on verified merge of the story PR.
+
+Combobox supports filtering and single selection with an editable input,
+an accessible listbox, and a submitted selection value. MultiSelect uses
+a native listbox and repeated form values. See
+[Combobox and MultiSelect](docs/ui/combobox-and-multi-select.md).
+No dependencies changed.
+
+On Node 24.16.0 and npm 12.2.0, all 133 unit and server-rendering tests
+passed. Line coverage was 98.59% and branch coverage was 94.16%.
+Lint, formatting, workspace validation, and typecheck passed.
+
+Rerun `npm run test:coverage`, `npm run test:visual`, and
+`npm run check:consumer` to reproduce. Apply review fixes to the same PR.
+
+All 71 Chromium tests passed, including 69 existing regressions.
+Library and Storybook builds, package validation, and the packed React
+consumer passed. Windows Chromium 160.0.8195.19 verified the selected
+Combobox value and repeated MultiSelect values in FormData.
+The 147-file archive SHA-256 was
+`24846b2b860efc3b378c066288f5936575ae22958ae1d7c452d8863699678f08`.
+Node 22, Firefox, WebKit, and broader release checks were outside this run.

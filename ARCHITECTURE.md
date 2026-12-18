@@ -780,6 +780,13 @@ Select applies the shared field styles and theme scope to a native
 single-selection control. It composes with Field and delegates option
 navigation, validation, and submission to the browser. See [Select](docs/ui/select.md).
 
+### Combobox and MultiSelect — UI-040
+
+Combobox keeps keyboard focus on a themed text input while exposing a
+filtered listbox through active-descendant semantics. MultiSelect uses a
+native multiple-selection listbox and repeated form values. See
+[Combobox and MultiSelect](docs/ui/combobox-and-multi-select.md).
+
 ## Toolchain baseline
 
 ### UI test tooling
