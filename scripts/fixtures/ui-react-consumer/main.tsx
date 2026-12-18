@@ -25,6 +25,7 @@ import {
   Kbd,
   Label,
   Link,
+  PasswordInput,
   Separator,
   Spacer,
   Stack,
@@ -83,7 +84,7 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
         Toggle color mode
       </button>
       {styles.map((style) => (
-        <Button key={style} visualStyle={style}>
+        <Button key={style} visualStyle={style} data-testid="style-sample">
           {style}
         </Button>
       ))}
@@ -212,6 +213,11 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
             )}
           </Field>
         </Fieldset>
+      </form>
+      <form aria-label="Account security">
+        <Field label="New password" required>
+          {(props) => <PasswordInput {...props} name="newPassword" autoComplete="new-password" />}
+        </Field>
       </form>
     </main>
   );

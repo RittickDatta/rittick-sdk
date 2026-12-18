@@ -2429,7 +2429,11 @@ Apply review corrections to the same PR.
 
 ## UI-032 — Implement Input
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
+
+GitHub confirmed PR #36 merged at `2ed343e6fccd914a29cbcfd73a3356596a7469ba`.
+The merged tree matches verified implementation `52bb0e367436a8f77461eacc2845346ad45744db`.
+Local main was fast-forwarded. The verified merge brought the completed count to 35.
 
 Branch `32/rittick-sdk/ui/implement-input` starts at
 `b190fb1d4f6ea25907f22ad29462fa8f603bbbca`, the verified UI-031 merge.
@@ -2464,4 +2468,48 @@ props from Field. See [Input](docs/ui/input.md). No dependencies changed.
 
 Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
 to reproduce. Open **Components → Input** in Storybook.
+Apply review corrections to the same PR.
+
+## UI-033 — Implement PasswordInput
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `33/rittick-sdk/ui/implement-password-input` starts at
+`2ed343e6fccd914a29cbcfd73a3356596a7469ba`, the verified UI-032 merge.
+The story PR and branch history identify the implementation commit.
+Completion becomes effective on verified merge of the story PR.
+
+PasswordInput composes the existing Input and Button. It starts masked,
+keeps the native input mounted, and uses a keyboard-operable non-submit
+button to change visibility. It defaults to current-password autocomplete,
+works with Field, and applies visual-style overrides to both controls.
+See [PasswordInput](docs/ui/password-input.md). No dependencies changed.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 103 tests,
+  including 99 existing cases. Coverage was 100% for lines and 98.25% for branches.
+  The new cases cover native input identity and values, controlled edits,
+  label and description composition through Field, read-only and disabled states,
+  and server-rendered masking.
+- Lint, formatting, workspace validation, typecheck, library build, package
+  validation, and Git whitespace checks passed.
+- The 114-file packed React consumer passed in Windows Chromium 160.0.8195.19.
+  It verified the native autocomplete override, both visibility states,
+  non-submit button type, and FormData. Archive SHA-256
+  `c3db2a8bd0bf35509a96b3db75e51f8bbf89d29aca27e0d3d71c133b0b94297a`.
+
+- Storybook built and served successfully. All 51 Chromium tests passed in
+  comparison mode, including 48 existing cases on their original baselines.
+  Three new cases cover all six styles in both modes, 320 CSS pixel reflow,
+  forced-colors focus, keyboard show and hide, and disabling both controls.
+- Initial checks needed test corrections. Label queries now include the
+  visible required indicator and assert the accessible name separately.
+  The existing consumer comparison is scoped to its six style samples.
+  The server test accepts either casing of the autocomplete attribute.
+- Node 22, Firefox, WebKit, other platforms, and the broader release matrix
+  were outside this run.
+
+Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
+to reproduce. Open **Components → PasswordInput** in Storybook.
 Apply review corrections to the same PR.

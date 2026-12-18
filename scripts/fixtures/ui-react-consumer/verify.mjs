@@ -115,9 +115,7 @@ try {
       ["rgba(0, 0, 0, 0)", "content-box"],
     );
 
-    const controls = scope.locator(
-      '[data-rittick-appearance="control"]:enabled:not([data-rittick-icon-button]):not([data-rittick-toggle-button])',
-    );
+    const controls = scope.getByTestId("style-sample");
     const appearances = () =>
       controls.evaluateAll((elements) =>
         elements.map((element) => {
@@ -344,6 +342,27 @@ try {
     assert.equal(
       await form.evaluate((element) => new globalThis.FormData(element).get("workEmail")),
       "alex@example.com",
+    );
+    const credentialsForm = page.getByRole("form", { name: "Account security" });
+    const password = credentialsForm.getByLabel("New password (required)", { exact: true });
+    const showPassword = credentialsForm.getByRole("button", { name: "Show password" });
+    assert.equal(await password.getAttribute("type"), "password");
+    assert.equal(await password.getAttribute("autocomplete"), "new-password");
+    assert.equal(await showPassword.getAttribute("type"), "button");
+    assert.equal(
+      await showPassword.getAttribute("aria-controls"),
+      await password.getAttribute("id"),
+    );
+    await password.fill("example-only");
+    await showPassword.click();
+    assert.equal(await password.getAttribute("type"), "text");
+    await credentialsForm.getByRole("button", { name: "Hide password" }).click();
+    assert.equal(await password.getAttribute("type"), "password");
+    assert.equal(
+      await credentialsForm.evaluate((element) =>
+        new globalThis.FormData(element).get("newPassword"),
+      ),
+      "example-only",
     );
     assert.deepEqual(errors, []);
 
