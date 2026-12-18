@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **32**
+- Completed: **33**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **162**
-- Overall completion: **16.41%**
+- Planned: **161**
+- Overall completion: **16.92%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-029 — Implement ScrollArea**
-- Current active story: **UI-030 — Test and document all atomic primitives and visual styles**
-- Next eligible after UI-030 completion: **UI-031 — Implement Field and form composition primitives**
+- Last completed story: **UI-030 — Test and document all atomic primitives and visual styles**
+- Current active story: **UI-031 — Implement Field and form composition primitives**
+- Next eligible after UI-031 completion: **UI-032 — Implement Input**
 
 ## Story summary
 
@@ -55,7 +55,8 @@
 | UI-027  | Implement Avatar and AvatarGroup                                               | Completed |
 | UI-028  | Implement AspectRatio and responsive Image                                     | Completed |
 | UI-029  | Implement ScrollArea                                                           | Completed |
-| UI-030  | Test and document all atomic primitives and visual styles                      | Verified  |
+| UI-030  | Test and document all atomic primitives and visual styles                      | Completed |
+| UI-031  | Implement Field and form composition primitives                                | Verified  |
 
 ---
 
@@ -752,9 +753,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-030 — Test and document all atomic primitives and visual styles
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added the atomic primitives gallery, browser coverage, and documentation index.
+- PR #34 merged at `cf0b6be821b20ab04c82d75e029d2b372db8acad`. Its tree matches implementation `72736b879169d0d5f1a40bffecfed7c73a921eba`.
+
+## UI-031 — Implement Field and form composition primitives
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added Field control associations and native Fieldset grouping.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -797,6 +805,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-031 — Implement Field and form composition primitives**, after UI-030 is merged and verified.
+**UI-032 — Implement Input**, after UI-031 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

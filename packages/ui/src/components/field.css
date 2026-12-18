@@ -1,0 +1,7 @@
+[data-rittick-fieldset] {
+  min-inline-size: 0;
+}
+
+[data-rittick-field-error] {
+  color: var(--rittick-danger, CanvasText);
+}

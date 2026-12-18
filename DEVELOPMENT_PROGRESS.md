@@ -2340,7 +2340,11 @@ corrections to the same PR.
 
 ## UI-030 — Test and document all atomic primitives and visual styles
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
+
+GitHub confirmed PR #34 merged at `cf0b6be821b20ab04c82d75e029d2b372db8acad`.
+The merged tree matches verified implementation `72736b879169d0d5f1a40bffecfed7c73a921eba`.
+Local main was fast-forwarded. The verified merge brought the completed count to 33.
 
 Branch `30/rittick-sdk/ui/test-and-document-atomic-primitives-and-visual-styles`
 starts at `70f433911f2b19a02279cd3ef2ba797e6e0b86b7`, the verified UI-029 merge.
@@ -2376,3 +2380,45 @@ documentation. No runtime code or dependencies changed.
 Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
 to reproduce. Open **Development → Atomic Primitives** in Storybook for the
 light and dark galleries. Apply review corrections to the same PR.
+
+## UI-031 — Implement Field and form composition primitives
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `31/rittick-sdk/ui/implement-field-and-form-composition-primitives`
+starts at `cf0b6be821b20ab04c82d75e029d2b372db8acad`, the verified UI-030 merge.
+The story PR and branch history identify the implementation commit.
+Completion becomes effective on verified merge of the story PR.
+
+Field connects one caller-rendered control to a visible label, optional help,
+and error. It provides stable IDs and passes required, disabled, and ARIA
+attributes to the control. Fieldset uses a native legend and fieldset behavior.
+Both export from the package root. Callers own values, validation, and
+submission. See [Field and Fieldset](docs/ui/field.md). No dependencies changed.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 94 tests,
+  including 89 existing tests. Coverage was 100% for lines and 98.14% for branches.
+  New cases cover native control props, label/help/error association, error
+  removal, separate IDs, disabled grouping, refs, and server rendering.
+- Lint, formatting, workspace validation, typecheck, library build, package
+  validation, and Git whitespace checks passed.
+
+- The 108-file packed React consumer passed in Windows Chromium 160.0.8195.19.
+  It verified label activation, native required validity, accessible message
+  links, and FormData. The initial consumer runs exposed a duplicate
+  fixture variable and an ambiguous locator after adding a second email
+  control. Both were corrected. Archive SHA-256
+  `8201ed2fef0ee065bc719bacca1a7a5e6d02465a1934d426b1ae8d2c40609817`.
+- Storybook built and served successfully. All 45 Chromium tests passed in
+  comparison mode, including 42 existing tests with their original baselines.
+  The three new cases verify light and dark coverage across all six styles,
+  320 CSS pixel reflow, keyboard navigation, and live error and disabled states.
+  The controls test passed after switching to Storybook's accessible switches.
+- Node 22, Firefox, WebKit, other platforms, and the broader release matrix
+  were outside this run.
+
+Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
+to reproduce. Open **Components → Field and Fieldset** in Storybook.
+Apply review corrections to the same PR.

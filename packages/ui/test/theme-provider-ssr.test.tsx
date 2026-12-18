@@ -13,6 +13,8 @@ import {
   CardTitle,
   Code,
   Container,
+  Field,
+  Fieldset,
   Flex,
   Grid,
   Heading,
@@ -33,6 +35,26 @@ import {
 } from "../src/index.js";
 
 import { ThemePortal } from "../src/theme/theme-portal.js";
+
+it("renders a named form group and generated field associations on the server", () => {
+  const markup = renderToString(
+    <Fieldset legend="Contact">
+      <Field label="Email" description="Use your work email." error="Enter an email.">
+        {(props) => <input {...props} type="email" />}
+      </Field>
+    </Fieldset>,
+  );
+
+  expect(markup).toContain("<legend>Contact</legend>");
+  const controlId = markup.match(/<label[^>]* for="([^"]+)"/u)?.[1];
+  const description = markup.match(/aria-describedby="([^"]+)"/u)?.[1];
+  expect(controlId).toBeTruthy();
+  expect(markup).toContain(`<input id="${controlId}"`);
+  expect(description?.split(" ")).toHaveLength(2);
+  for (const id of description?.split(" ") ?? []) {
+    expect(markup).toContain(`id="${id}"`);
+  }
+});
 
 it("renders named avatar fallback and group overflow on the server", () => {
   const html = renderToString(
