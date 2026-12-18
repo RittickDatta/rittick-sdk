@@ -61,6 +61,9 @@ const actualFiles = readdirSync(fileURLToPath(distDirectory)).sort();
 assert.deepEqual(actualFiles, expectedFiles, "Unexpected files in the UI-003 build output");
 const componentFiles = readdirSync(fileURLToPath(new URL("components/", distDirectory))).sort();
 assert.deepEqual(componentFiles, [
+  "aspect-ratio.d.ts",
+  "aspect-ratio.js",
+  "aspect-ratio.js.map",
   "avatar-group.d.ts",
   "avatar-group.js",
   "avatar-group.js.map",
@@ -103,6 +106,9 @@ assert.deepEqual(componentFiles, [
   "icon.d.ts",
   "icon.js",
   "icon.js.map",
+  "image.d.ts",
+  "image.js",
+  "image.js.map",
   "kbd.d.ts",
   "kbd.js",
   "kbd.js.map",
@@ -239,6 +245,14 @@ assert.deepEqual(
     "[data-rittick-spacer=flexible]",
     "[data-rittick-spacer=fixed]",
     "[data-rittick-card]",
+    "[data-rittick-aspect-ratio]",
+    "[data-rittick-aspect-ratio]>[data-rittick-image]",
+    "[data-rittick-image]",
+    "[data-rittick-image][data-rittick-image-fit=contain]",
+    "[data-rittick-image][data-rittick-image-fit=cover]",
+    "[data-rittick-image][data-rittick-image-fit=fill]",
+    "[data-rittick-image][data-rittick-image-fit=none]",
+    "[data-rittick-image][data-rittick-image-fit=scale-down]",
     "[data-rittick-avatar]",
     "[data-rittick-avatar=sm]",
     "[data-rittick-avatar=lg]",
@@ -275,6 +289,7 @@ assert.ok(sourceMap.sources.includes("../src/index.ts"));
 const publicModule = await import("@rittick/ui");
 
 assert.deepEqual(Object.keys(publicModule).sort(), [
+  "AspectRatio",
   "Avatar",
   "AvatarGroup",
   "Blockquote",
@@ -295,6 +310,7 @@ assert.deepEqual(Object.keys(publicModule).sort(), [
   "Heading",
   "Icon",
   "IconButton",
+  "Image",
   "Kbd",
   "Label",
   "Link",
@@ -338,6 +354,7 @@ for (const module of ["theme-portal", "theme-scope"]) {
 }
 
 for (const component of [
+  "aspect-ratio",
   "avatar",
   "avatar-group",
   "blockquote",
@@ -352,6 +369,7 @@ for (const component of [
   "heading",
   "icon",
   "icon-button",
+  "image",
   "kbd",
   "label",
   "link",
