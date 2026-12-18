@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **31**
+- Completed: **32**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **163**
-- Overall completion: **15.90%**
+- Planned: **162**
+- Overall completion: **16.41%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-028 — Implement AspectRatio and responsive Image**
-- Current active story: **UI-029 — Implement ScrollArea**
-- Next eligible after UI-029 completion: **UI-030 — Test and document all atomic primitives and visual styles**
+- Last completed story: **UI-029 — Implement ScrollArea**
+- Current active story: **UI-030 — Test and document all atomic primitives and visual styles**
+- Next eligible after UI-030 completion: **UI-031 — Implement Field and form composition primitives**
 
 ## Story summary
 
@@ -54,7 +54,8 @@
 | UI-026  | Implement Card and composable subcomponents                                    | Completed |
 | UI-027  | Implement Avatar and AvatarGroup                                               | Completed |
 | UI-028  | Implement AspectRatio and responsive Image                                     | Completed |
-| UI-029  | Implement ScrollArea                                                           | Verified  |
+| UI-029  | Implement ScrollArea                                                           | Completed |
+| UI-030  | Test and document all atomic primitives and visual styles                      | Verified  |
 
 ---
 
@@ -744,9 +745,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-029 — Implement ScrollArea
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added a focusable native scrolling viewport with axis selection.
+- PR #33 merged at `70f433911f2b19a02279cd3ef2ba797e6e0b86b7`. Its tree matches implementation `d60a94759592821d3016e6d8fce8e2d1b302a82f`.
+
+## UI-030 — Test and document all atomic primitives and visual styles
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added the atomic primitives gallery, browser coverage, and documentation index.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -789,6 +797,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-030 — Test and document all atomic primitives and visual styles**, after UI-029 is merged and verified.
+**UI-031 — Implement Field and form composition primitives**, after UI-030 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.
