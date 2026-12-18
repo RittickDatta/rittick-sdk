@@ -31,6 +31,8 @@ import {
   Link,
   NumberInput,
   PasswordInput,
+  RadioGroup,
+  RadioGroupItem,
   Separator,
   Spacer,
   Stack,
@@ -255,6 +257,19 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
             <Checkbox value="push" /> Push delivery
           </Label>
         </CheckboxGroup>
+      </form>
+      <form aria-label="Shipping preferences">
+        <RadioGroup legend="Delivery method" name="delivery" defaultValue="standard" required>
+          <Label>
+            <RadioGroupItem value="standard" /> Standard delivery
+          </Label>
+          <Label>
+            <RadioGroupItem value="overnight" disabled /> Overnight delivery
+          </Label>
+          <Label>
+            <RadioGroupItem value="express" /> Express delivery
+          </Label>
+        </RadioGroup>
       </form>
     </main>
   );

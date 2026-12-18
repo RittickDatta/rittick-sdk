@@ -30,6 +30,8 @@ import {
   Link,
   NumberInput,
   PasswordInput,
+  RadioGroup,
+  RadioGroupItem,
   SearchInput,
   Separator,
   Spacer,
@@ -123,6 +125,19 @@ it("renders a native checkbox with inherited form name and mixed semantics on th
   expect(markup).toContain("<legend>Alerts</legend>");
   expect(markup).toMatch(/<input[^>]*type="checkbox"[^>]*name="alerts"[^>]*value="email"/u);
   expect(markup).toContain('aria-checked="mixed"');
+});
+
+it("renders named native radios and the default selection on the server", () => {
+  const markup = renderToString(
+    <RadioGroup legend="Delivery" name="delivery" defaultValue="standard">
+      <RadioGroupItem aria-label="Standard" value="standard" />
+    </RadioGroup>,
+  );
+  expect(markup).toContain('role="radiogroup"');
+  expect(markup).toContain("<legend>Delivery</legend>");
+  expect(markup).toMatch(/<input[^>]*type="radio"[^>]*name="delivery"/u);
+  expect(markup).toContain('checked=""');
+  expect(markup).toContain('value="standard"');
 });
 
 it("renders named avatar fallback and group overflow on the server", () => {

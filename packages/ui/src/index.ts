@@ -86,3 +86,5 @@ export { Checkbox } from "./components/checkbox.js";
 export type { CheckboxProps } from "./components/checkbox.js";
 export { CheckboxGroup } from "./components/checkbox-group.js";
 export type { CheckboxGroupProps } from "./components/checkbox-group.js";
+export { RadioGroup, RadioGroupItem } from "./components/radio-group.js";
+export type { RadioGroupProps, RadioGroupItemProps } from "./components/radio-group.js";
