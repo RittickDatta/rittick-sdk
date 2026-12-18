@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **39**
+- Completed: **40**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **155**
-- Overall completion: **20.00%**
+- Planned: **154**
+- Overall completion: **20.51%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-036 — Implement Checkbox and CheckboxGroup**
-- Current active story: **UI-037 — Implement RadioGroup**
-- Next eligible after UI-037 completion: **UI-038 — Implement Switch**
+- Last completed story: **UI-037 — Implement RadioGroup**
+- Current active story: **UI-038 — Implement Switch**
+- Next eligible after UI-038 completion: **UI-039 — Implement Select**
 
 ## Story summary
 
@@ -62,7 +62,8 @@
 | UI-034  | Implement Textarea and SearchInput                                             | Completed |
 | UI-035  | Implement InputGroup and NumberInput                                           | Completed |
 | UI-036  | Implement Checkbox and CheckboxGroup                                           | Completed |
-| UI-037  | Implement RadioGroup                                                           | Verified  |
+| UI-037  | Implement RadioGroup                                                           | Completed |
+| UI-038  | Implement Switch                                                               | Verified  |
 
 ---
 
@@ -808,9 +809,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-037 — Implement RadioGroup
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added a named group and native radio items for single selection.
+- PR #41 merged at `7d705982f814c0ef980413a4250ef0516d78d7f4`. Its tree matches implementation `4f816cfcc36349baae8aaf6592311e228874c6e3`.
+
+## UI-038 — Implement Switch
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added a native input with switch semantics and a themed track.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -853,6 +861,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-038 — Implement Switch**, after UI-037 is merged and verified.
+**UI-039 — Implement Select**, after UI-038 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

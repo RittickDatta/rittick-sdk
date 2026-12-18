@@ -15,6 +15,7 @@
 @import "./components/input.css" layer(rittick-components);
 @import "./components/input-group.css" layer(rittick-components);
 @import "./components/checkbox.css" layer(rittick-components);
+@import "./components/switch.css" layer(rittick-components);
 @import "./components/password-input.css" layer(rittick-components);
 
 @theme {

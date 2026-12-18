@@ -2653,7 +2653,11 @@ Apply review corrections to the same PR.
 
 ## UI-037 — Implement RadioGroup
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
+
+GitHub confirmed PR #41 merged at `7d705982f814c0ef980413a4250ef0516d78d7f4`.
+Its tree matches implementation `4f816cfcc36349baae8aaf6592311e228874c6e3`.
+Local main was fast-forwarded. The verified merge brought the completed count to 40.
 
 Branch `37/rittick-sdk/ui/implement-radio-group` starts at
 `eb6e748c13a5281b19217a7b0540099d29e6df04`, the verified UI-036 merge.
@@ -2690,3 +2694,28 @@ See [RadioGroup](docs/ui/radio-group.md). No dependencies changed.
 Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
 to reproduce. Open **Components → RadioGroup** in Storybook.
 Apply review corrections to the same PR.
+
+## UI-038 — Implement Switch
+
+Branch `38/rittick-sdk/ui/implement-switch` starts at
+`7d705982f814c0ef980413a4250ef0516d78d7f4`, the verified UI-037 merge.
+The story PR and branch history identify the implementation commit.
+Completion becomes effective on verified merge of the story PR.
+
+Switch uses native checkbox behavior with switch semantics and a themed
+track. See [Switch](docs/ui/switch.md). No dependencies changed.
+
+On Node 24.16.0 and npm 12.2.0, all 127 unit and server-rendering tests
+passed with 100% line and 97.95% branch coverage. Lint, formatting,
+workspace validation, typecheck, library build, and package validation passed.
+
+Rerun `npm run test:coverage`, `npm run test:visual`, and
+`npm run check:consumer` to reproduce. Apply review corrections in the story PR.
+
+All 65 Chromium tests passed in comparison mode, including 63 regressions.
+The new tests cover the six styles in both modes, forced-colors focus,
+keyboard activation, and reflow at 320 CSS pixels. The packed React consumer
+passed in Windows Chromium 160.0.8195.19 and verified keyboard activation
+and FormData. The 138-file archive SHA-256 was
+`dc0e0d4f51af1a38536ba87ab43860055acb033a608a3df25c5f89be7f8e8e52`.
+Node 22, Firefox, WebKit, and broader release checks were outside this run.

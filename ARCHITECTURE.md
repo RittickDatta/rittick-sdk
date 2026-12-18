@@ -767,6 +767,13 @@ navigation, mutual exclusion, constraint validation, and form submission.
 The group supports controlled and uncontrolled selection, and shares
 themed accent and focus styles with Checkbox. See [RadioGroup](docs/ui/radio-group.md).
 
+### Switch — UI-038
+
+Switch uses a native checkbox with switch semantics. A decorative track
+reflects the checked state through CSS and provides visible focus and
+forced-colors treatments. Native input state controls form participation.
+See [Switch](docs/ui/switch.md).
+
 ## Toolchain baseline
 
 ### UI test tooling
