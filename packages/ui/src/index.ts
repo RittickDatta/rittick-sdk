@@ -82,3 +82,7 @@ export { InputGroup } from "./components/input-group.js";
 export type { InputGroupProps } from "./components/input-group.js";
 export { NumberInput } from "./components/number-input.js";
 export type { NumberInputProps } from "./components/number-input.js";
+export { Checkbox } from "./components/checkbox.js";
+export type { CheckboxProps } from "./components/checkbox.js";
+export { CheckboxGroup } from "./components/checkbox-group.js";
+export type { CheckboxGroupProps } from "./components/checkbox-group.js";

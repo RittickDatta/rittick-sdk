@@ -751,6 +751,14 @@ a native numeric control and delegates editing, stepping, and constraint
 validation to the browser. See
 [InputGroup and NumberInput](docs/ui/input-group-and-number-input.md).
 
+### Checkbox and CheckboxGroup — UI-036
+
+Checkbox uses a native input with theme accent and focus styles. The caller
+controls the mixed state through a prop that synchronizes with the native
+indeterminate property. CheckboxGroup composes Fieldset for legend and
+disabled behavior and can supply a shared form name. See
+[Checkbox and CheckboxGroup](docs/ui/checkbox.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

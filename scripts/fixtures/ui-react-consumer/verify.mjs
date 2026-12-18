@@ -393,6 +393,18 @@ try {
     );
     await price.fill("2.75");
     assert.equal(await price.evaluate((element) => element.validity.stepMismatch), true);
+    const notificationSettings = page.getByRole("form", { name: "Notification settings" });
+    const channels = notificationSettings.getByRole("group", { name: "Delivery channels" });
+    const pushDelivery = channels.getByRole("checkbox", { name: "Push delivery" });
+    assert.equal(await pushDelivery.getAttribute("name"), "channels");
+    await pushDelivery.focus();
+    await page.keyboard.press("Space");
+    assert.deepEqual(
+      await notificationSettings.evaluate((element) =>
+        new globalThis.FormData(element).getAll("channels"),
+      ),
+      ["email", "push"],
+    );
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);
