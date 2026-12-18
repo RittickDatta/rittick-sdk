@@ -98,3 +98,8 @@ export { Combobox } from "./components/combobox.js";
 export type { ComboboxOption, ComboboxProps } from "./components/combobox.js";
 export { MultiSelect } from "./components/multi-select.js";
 export type { MultiSelectProps } from "./components/multi-select.js";
+
+export { Slider } from "./components/slider.js";
+export type { SliderProps } from "./components/slider.js";
+export { RangeSlider } from "./components/range-slider.js";
+export type { RangeSliderProps, RangeSliderValue } from "./components/range-slider.js";

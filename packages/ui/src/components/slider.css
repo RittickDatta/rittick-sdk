@@ -1,0 +1,5 @@
+[data-rittick-slider] {
+  accent-color: var(--rittick-primary, Highlight);
+  margin: 0;
+  max-inline-size: 100%;
+}
