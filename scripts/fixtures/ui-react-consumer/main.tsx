@@ -7,6 +7,7 @@ import {
   Avatar,
   AvatarGroup,
   Image,
+  ScrollArea,
   Card,
   CardContent,
   CardTitle,
@@ -190,6 +191,11 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
           fit="contain"
         />
       </AspectRatio>
+      <ScrollArea aria-label="Activity log" style={{ maxBlockSize: 64 }}>
+        <div style={{ minBlockSize: 200 }}>
+          <Text>Subscription renewed</Text>
+        </div>
+      </ScrollArea>
     </main>
   );
 }

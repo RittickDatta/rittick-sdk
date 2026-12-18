@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **30**
+- Completed: **31**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **164**
-- Overall completion: **15.38%**
+- Planned: **163**
+- Overall completion: **15.90%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-027 — Implement Avatar and AvatarGroup**
-- Current active story: **UI-028 — Implement AspectRatio and responsive Image**
-- Next eligible after UI-028 completion: **UI-029 — Implement ScrollArea**
+- Last completed story: **UI-028 — Implement AspectRatio and responsive Image**
+- Current active story: **UI-029 — Implement ScrollArea**
+- Next eligible after UI-029 completion: **UI-030 — Test and document all atomic primitives and visual styles**
 
 ## Story summary
 
@@ -53,7 +53,8 @@
 | UI-025  | Implement Container and Spacer                                                 | Completed |
 | UI-026  | Implement Card and composable subcomponents                                    | Completed |
 | UI-027  | Implement Avatar and AvatarGroup                                               | Completed |
-| UI-028  | Implement AspectRatio and responsive Image                                     | Verified  |
+| UI-028  | Implement AspectRatio and responsive Image                                     | Completed |
+| UI-029  | Implement ScrollArea                                                           | Verified  |
 
 ---
 
@@ -736,9 +737,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-028 — Implement AspectRatio and responsive Image
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added a CSS ratio frame and a native responsive image component.
+- PR #32 merged at `a48c51719f3183f131a9d93bb246a776b8e53f13`. Its tree matches implementation `6835ae6a28a86689d08e2fe01cdc8062fad27b27`.
+
+## UI-029 — Implement ScrollArea
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added a focusable native scrolling viewport with axis selection.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -781,6 +789,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-029 — Implement ScrollArea**, after UI-028 is merged and verified.
+**UI-030 — Test and document all atomic primitives and visual styles**, after UI-029 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

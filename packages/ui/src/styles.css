@@ -10,6 +10,7 @@
 @import "./components/card.css" layer(rittick-components);
 @import "./components/avatar.css" layer(rittick-components);
 @import "./components/media.css" layer(rittick-components);
+@import "./components/scroll-area.css" layer(rittick-components);
 
 @theme {
   --breakpoint-sm: 40rem;

@@ -305,6 +305,17 @@ try {
       ),
       "32px",
     );
+    const activity = page.getByRole("region", { name: "Activity log" });
+    await activity.focus();
+    await page.keyboard.press("ArrowDown");
+    await page.waitForFunction(() => globalThis.document.activeElement?.scrollTop > 0);
+    assert.deepEqual(
+      await activity.evaluate((element) => {
+        const css = globalThis.getComputedStyle(element);
+        return [element.tabIndex, element.clientHeight, css.overflowX, css.overflowY];
+      }),
+      [0, 64, "hidden", "auto"],
+    );
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);

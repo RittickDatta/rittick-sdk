@@ -64,3 +64,5 @@ export { AspectRatio } from "./components/aspect-ratio.js";
 export type { AspectRatioProps } from "./components/aspect-ratio.js";
 export { Image } from "./components/image.js";
 export type { ImageProps } from "./components/image.js";
+export { ScrollArea } from "./components/scroll-area.js";
+export type { ScrollAreaProps } from "./components/scroll-area.js";

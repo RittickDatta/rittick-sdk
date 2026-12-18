@@ -697,6 +697,13 @@ image semantics, responsive source selection, and loading controls. The compiled
 package CSS sizes standalone images and fits direct Image children within an
 AspectRatio frame. See [AspectRatio and Image](docs/ui/media.md).
 
+### ScrollArea — UI-029
+
+ScrollArea uses browser-native overflow and scrollbars, with vertical,
+horizontal, and two-axis modes. Its viewport is keyboard-focusable by default
+and uses the shared focus-visible styles. An accessible name exposes it as a
+region. See [ScrollArea](docs/ui/scroll-area.md).
+
 ## Toolchain baseline
 
 ### UI test tooling
