@@ -2564,7 +2564,11 @@ Apply review corrections to the same PR.
 
 ## UI-035 — Implement InputGroup and NumberInput
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
+
+GitHub confirmed PR #39 merged at `0a23071fe8311ab7fa0f12ef3d477917a7dbe192`.
+The merged tree matches verified implementation `7f105a3ff0ccbc59645434a79410107e69334531`.
+Local main was fast-forwarded. The verified merge brought the completed count to 38.
 
 Branch `35/rittick-sdk/ui/implement-input-group-and-number-input` starts at
 `79053ec2784796d8b533eda25fe95555c5b98f6f`, the verified UI-034 merge.
@@ -2601,4 +2605,44 @@ No dependencies changed.
 
 Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
 to reproduce. Open **Components → InputGroup and NumberInput** in Storybook.
+Apply review corrections to the same PR.
+
+## UI-036 — Implement Checkbox and CheckboxGroup
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `36/rittick-sdk/ui/implement-checkbox-and-checkbox-group` starts at
+`0a23071fe8311ab7fa0f12ef3d477917a7dbe192`, the verified UI-035 merge.
+The story PR and branch history identify the implementation commit.
+Completion becomes effective on verified merge of the story PR.
+
+Checkbox retains the native input and uses scoped accent and focus styles.
+The indeterminate prop synchronizes the mixed state with the native
+property. CheckboxGroup composes Fieldset for a legend and group disabling
+and can supply an inherited name for FormData. See
+[Checkbox and CheckboxGroup](docs/ui/checkbox.md). No dependencies changed.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 119 tests,
+  including 113 prior cases. Coverage was 100% for lines and 97.83% for branches.
+  New cases verify refs, controlled and uncontrolled selection, native mixed
+  state, FormData, group disabling, and server rendering. The initial test
+  used a value matcher that excludes checkboxes. The final test checks the
+  native value attribute and checked state separately.
+- Lint, formatting, workspace validation, typecheck, library build, package
+  validation, and Git whitespace checks passed.
+- The 132-file packed React consumer passed in Windows Chromium 160.0.8195.19.
+  It verified shared names, keyboard selection, and multiple FormData
+  entries. Archive SHA-256
+  `b9377299121c1d5f0e697a3ce40d48ad6c46c868b70118c607bcef5cb2cc8918`.
+- Storybook built and served successfully. All 60 Chromium tests passed in
+  comparison mode, including 57 existing cases on their original baselines.
+  Three new tests cover all six styles in light and dark, 320 CSS pixel
+  reflow, forced-colors focus, keyboard selection, and native group disabling.
+- Node 22, Firefox, WebKit, other platforms, and the broader release matrix
+  were outside this run.
+
+Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
+to reproduce. Open **Components → Checkbox and CheckboxGroup** in Storybook.
 Apply review corrections to the same PR.

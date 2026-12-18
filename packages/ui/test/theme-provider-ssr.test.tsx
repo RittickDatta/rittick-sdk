@@ -11,6 +11,8 @@ import {
   ButtonGroup,
   Card,
   CardTitle,
+  Checkbox,
+  CheckboxGroup,
   Code,
   Container,
   Field,
@@ -110,6 +112,17 @@ it("renders named input groups and native numeric constraints on the server", ()
   for (const attribute of ['min="1"', 'max="3"', 'step="0.5"', 'value="2.5"']) {
     expect(markup).toContain(attribute);
   }
+});
+
+it("renders a native checkbox with inherited form name and mixed semantics on the server", () => {
+  const markup = renderToString(
+    <CheckboxGroup legend="Alerts" name="alerts">
+      <Checkbox aria-label="Email" value="email" indeterminate />
+    </CheckboxGroup>,
+  );
+  expect(markup).toContain("<legend>Alerts</legend>");
+  expect(markup).toMatch(/<input[^>]*type="checkbox"[^>]*name="alerts"[^>]*value="email"/u);
+  expect(markup).toContain('aria-checked="mixed"');
 });
 
 it("renders named avatar fallback and group overflow on the server", () => {

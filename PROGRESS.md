@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **37**
+- Completed: **38**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **157**
-- Overall completion: **18.97%**
+- Planned: **156**
+- Overall completion: **19.49%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-034 — Implement Textarea and SearchInput**
-- Current active story: **UI-035 — Implement InputGroup and NumberInput**
-- Next eligible after UI-035 completion: **UI-036 — Implement Checkbox and CheckboxGroup**
+- Last completed story: **UI-035 — Implement InputGroup and NumberInput**
+- Current active story: **UI-036 — Implement Checkbox and CheckboxGroup**
+- Next eligible after UI-036 completion: **UI-037 — Implement RadioGroup**
 
 ## Story summary
 
@@ -60,7 +60,8 @@
 | UI-032  | Implement Input                                                                | Completed |
 | UI-033  | Implement PasswordInput                                                        | Completed |
 | UI-034  | Implement Textarea and SearchInput                                             | Completed |
-| UI-035  | Implement InputGroup and NumberInput                                           | Verified  |
+| UI-035  | Implement InputGroup and NumberInput                                           | Completed |
+| UI-036  | Implement Checkbox and CheckboxGroup                                           | Verified  |
 
 ---
 
@@ -792,9 +793,16 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-035 — Implement InputGroup and NumberInput
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added a layout for input add-ons and a themed native numeric control.
+- PR #39 merged at `0a23071fe8311ab7fa0f12ef3d477917a7dbe192`. Its tree matches implementation `7f105a3ff0ccbc59645434a79410107e69334531`.
+
+## UI-036 — Implement Checkbox and CheckboxGroup
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added native checkbox states and fieldset-based grouping with a shared form name.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -837,6 +845,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-036 — Implement Checkbox and CheckboxGroup**, after UI-035 is merged and verified.
+**UI-037 — Implement RadioGroup**, after UI-036 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

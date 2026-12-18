@@ -12,6 +12,8 @@ import {
   Card,
   CardContent,
   CardTitle,
+  Checkbox,
+  CheckboxGroup,
   Code,
   Container,
   Field,
@@ -243,6 +245,16 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
             </InputGroup>
           )}
         </Field>
+      </form>
+      <form aria-label="Notification settings">
+        <CheckboxGroup legend="Delivery channels" name="channels">
+          <Label>
+            <Checkbox value="email" defaultChecked /> Email delivery
+          </Label>
+          <Label>
+            <Checkbox value="push" /> Push delivery
+          </Label>
+        </CheckboxGroup>
       </form>
     </main>
   );
