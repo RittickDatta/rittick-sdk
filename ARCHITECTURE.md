@@ -704,6 +704,15 @@ horizontal, and two-axis modes. Its viewport is keyboard-focusable by default
 and uses the shared focus-visible styles. An accessible name exposes it as a
 region. See [ScrollArea](docs/ui/scroll-area.md).
 
+### Atomic primitive verification — UI-030
+
+The atomic primitives gallery composes all 32 public components introduced in
+UI-016 through UI-029 using the existing style showcase. Chromium checks cover
+the six styles in light and dark modes, native semantics, theme inheritance,
+keyboard toggle isolation, and 320 CSS pixel reflow. The
+[atomic primitives guide](docs/ui/atomic-primitives.md) indexes component APIs,
+style treatments, and verification commands.
+
 ## Toolchain baseline
 
 ### UI test tooling

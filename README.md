@@ -1,8 +1,8 @@
 # Rittick SDK workspace
 
 This npm workspace contains the private `@rittick/ui` package. Its ESM build, tests, and
-Storybook catalog are available for development. The root exports `ThemeProvider`, `useTheme`,
-and `useVisualStyle`. The UI component library and `@rittick/auth` package remain planned.
+Storybook catalog are available for development. The root exports theme tools
+and the [atomic UI primitives](docs/ui/atomic-primitives.md). The `@rittick/auth` package is planned.
 
 ## Bootstrap
 

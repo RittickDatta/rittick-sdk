@@ -2293,7 +2293,11 @@ Apply review corrections to the same PR.
 
 ## UI-029 — Implement ScrollArea
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
+
+GitHub confirmed PR #33 merged at `70f433911f2b19a02279cd3ef2ba797e6e0b86b7`.
+The merged tree matches verified implementation `d60a94759592821d3016e6d8fce8e2d1b302a82f`.
+Local main was fast-forwarded. The verified merge brought the completed count to 32.
 
 Branch `29/rittick-sdk/ui/implement-scroll-area` starts at
 `a48c51719f3183f131a9d93bb246a776b8e53f13`, the verified UI-028 merge.
@@ -2333,3 +2337,42 @@ No dependencies were added.
 Run `npm run test:coverage`, `npm run check:consumer`, and `npm run test:visual`
 to reproduce. Open **Components → ScrollArea** in Storybook. Apply review
 corrections to the same PR.
+
+## UI-030 — Test and document all atomic primitives and visual styles
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `30/rittick-sdk/ui/test-and-document-atomic-primitives-and-visual-styles`
+starts at `70f433911f2b19a02279cd3ef2ba797e6e0b86b7`, the verified UI-029 merge.
+The story PR and branch history identify the implementation commit.
+Completion becomes effective on verified merge of the story PR.
+
+The Storybook atomic primitives gallery composes all 32 public components
+introduced in UI-016 through UI-029 in all six styles in light and dark modes.
+The [atomic primitives guide](docs/ui/atomic-primitives.md)
+links each component family to its reference and describes style treatments
+and verification. This story changes development stories, tests, and
+documentation. No runtime code or dependencies changed.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 89 existing
+  tests, with 100% line and 97.91% branch coverage. Lint, formatting, workspace
+  validation, typecheck, build, package validation, and Git whitespace checks
+  passed. The reference lists all 32 public components and its local guide
+  links resolve.
+- The 102-file packed React consumer passed in Windows Chromium 160.0.8195.19.
+  Its archive SHA-256 matches UI-029,
+  `3481ef5a6166ae5b73134cbeb4847b071b501c59fe23887a78cd26b7fa70dd86`.
+
+- Storybook built and served successfully. All 42 Chromium tests passed,
+  including 40 existing tests with their original baselines. The two new
+  tests verify the complete gallery in both modes, keyboard toggle isolation,
+  and 320 CSS pixel reflow. The new Windows baselines were reviewed and then
+  verified in comparison mode.
+- Node 22, Firefox, WebKit, non-Windows baselines, and the broader release
+  matrix were outside this run.
+
+Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
+to reproduce. Open **Development → Atomic Primitives** in Storybook for the
+light and dark galleries. Apply review corrections to the same PR.
