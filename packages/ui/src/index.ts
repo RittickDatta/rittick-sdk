@@ -70,3 +70,5 @@ export { Field } from "./components/field.js";
 export type { FieldProps, FieldControlProps } from "./components/field.js";
 export { Fieldset } from "./components/fieldset.js";
 export type { FieldsetProps } from "./components/fieldset.js";
+export { Input } from "./components/input.js";
+export type { InputProps } from "./components/input.js";

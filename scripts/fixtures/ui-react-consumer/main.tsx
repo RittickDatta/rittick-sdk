@@ -21,6 +21,7 @@ import {
   HStack,
   Icon,
   IconButton,
+  Input,
   Kbd,
   Label,
   Link,
@@ -206,7 +207,9 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
             error="Enter an email."
             required
           >
-            {(props) => <input {...props} name="workEmail" type="email" />}
+            {(props) => (
+              <Input {...props} name="workEmail" type="email" visualStyle="neubrutalism" />
+            )}
           </Field>
         </Fieldset>
       </form>

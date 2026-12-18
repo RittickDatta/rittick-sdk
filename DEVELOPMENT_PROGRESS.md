@@ -2383,7 +2383,11 @@ light and dark galleries. Apply review corrections to the same PR.
 
 ## UI-031 — Implement Field and form composition primitives
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
+
+GitHub confirmed PR #35 merged at `b190fb1d4f6ea25907f22ad29462fa8f603bbbca`.
+The merged tree matches verified implementation `b56421aa6c14164dfa36f32c1bb4eee3fb623c0d`.
+Local main was fast-forwarded. The verified merge brought the completed count to 34.
 
 Branch `31/rittick-sdk/ui/implement-field-and-form-composition-primitives`
 starts at `cf0b6be821b20ab04c82d75e029d2b372db8acad`, the verified UI-030 merge.
@@ -2421,4 +2425,43 @@ submission. See [Field and Fieldset](docs/ui/field.md). No dependencies changed.
 
 Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
 to reproduce. Open **Components → Field and Fieldset** in Storybook.
+Apply review corrections to the same PR.
+
+## UI-032 — Implement Input
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `32/rittick-sdk/ui/implement-input` starts at
+`b190fb1d4f6ea25907f22ad29462fa8f603bbbca`, the verified UI-031 merge.
+The story PR and branch history identify the implementation commit.
+Completion becomes effective on verified merge of the story PR.
+
+Input wraps a native input with the existing field recipe, scoped theme
+tokens, and shared focus and motion styles. It preserves native props, refs,
+controlled and uncontrolled values, and form behavior. It accepts control
+props from Field. See [Input](docs/ui/input.md). No dependencies changed.
+
+### Verification and recovery
+
+- On Node 24.16.0 and npm 12.2.0, `npm run test:coverage` passed all 99 tests,
+  including 94 existing tests. Coverage was 100% for lines and 98.15% for
+  branches. New tests cover native attributes, refs and values, Field
+  composition, and server rendering.
+- Lint, formatting, workspace validation, typecheck, library build, package
+  validation, and Git whitespace checks passed.
+
+- The 111-file packed React consumer passed in Windows Chromium 160.0.8195.19.
+  It verified Field composition, native required validity and FormData, the
+  visual-style override, and the invalid border. Archive SHA-256
+  `aaf862f17513c873fb0b81cbcb22faa2462d8e9e8f1096f76ef95143c32ba9c8`.
+- Storybook built and served successfully. All 48 Chromium tests passed in
+  comparison mode, including 45 existing tests with their original baselines.
+  The three new cases verify six styles in both color modes, 320 CSS pixel
+  reflow, styling for invalid and focused inputs, reduced motion, keyboard
+  editing, and native read-only and disabled controls.
+- Node 22, Firefox, WebKit, other platforms, and the broader release matrix
+  were outside this run.
+
+Run `npm run test:coverage`, `npm run test:visual`, and `npm run check:consumer`
+to reproduce. Open **Components → Input** in Storybook.
 Apply review corrections to the same PR.
