@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect, useState } from "react";
+import { useStorybookPalette } from "../.storybook/storybook-brand.js";
 import {
   Alert,
   Button,
@@ -32,6 +33,7 @@ type ExampleProps = {
 };
 
 function ReviewAndSave({ colorMode, visualStyle, failFirstSave }: ExampleProps) {
+  const semantic = useStorybookPalette(colorMode);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [saveState, setSaveState] = useState<"idle" | "saving" | "error" | "saved">("idle");
   const [failedOnce, setFailedOnce] = useState(false);
@@ -61,7 +63,7 @@ function ReviewAndSave({ colorMode, visualStyle, failFirstSave }: ExampleProps) 
   }
 
   return (
-    <ThemeProvider colorMode={colorMode} visualStyle={visualStyle}>
+    <ThemeProvider colorMode={colorMode} visualStyle={visualStyle} semantic={semantic}>
       <Toaster>
         <VStack>
           <h2>Release notes</h2>

@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **53**
+- Completed: **54**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **142**
-- Overall completion: **27.18%**
+- Planned: **140**
+- Overall completion: **27.69%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-050`
-- Current active story: `UI-051` (verified, awaiting merge)
-- Next eligible after UI-051 completion: `UI-052`
-- Latest verified story merge: `b769b7b3e440fa200dffad362f5dcafb7e543849`
+- Last completed story: `UI-051`
+- Current active story: `UI-052` (verified, awaiting merge)
+- Next eligible after UI-052 completion: `UI-053`
+- Latest verified story merge: `1ad2b4016fae428ec5937d2230f7d380d1549104`
 
 ---
 
@@ -3131,7 +3131,7 @@ Completion took effect on verified merge of PR #55.
 
 ## UI-051 — Create feedback and overlay integration examples
 
-**Status: Verified, awaiting owner merge and confirmation.** Branch
+**Status: Completed.** Branch
 `51/rittick-sdk/ui/create-feedback-and-overlay-integration-examples` starts at
 `b769b7b3e440fa200dffad362f5dcafb7e543849`, the verified UI-050 merge.
 The prerequisite feedback and overlay components UI-046 through UI-050 are completed.
@@ -3161,5 +3161,52 @@ After review changes, rerun `npm run test:coverage`, `npm run check:consumer`,
 `npm run test:visual -- scripts/visual/feedback-and-overlay.spec.mjs --browser=all`
 on the same branch. Full Firefox and WebKit regression suites, Node 22
 validation, manual assistive-technology review and packed SSR hydration were
-outside this example verification. Completion becomes effective on verified
-merge of the story PR.
+outside this example verification. Completion took effect on verified merge of
+[PR #56](https://github.com/RittickDatta/rittick-sdk/pull/56) at
+`1ad2b4016fae428ec5937d2230f7d380d1549104`. Implementation commit
+`ba4aaae6c8ec88dc22d268130c573b7657c45df9` is the second parent of that merge.
+
+## UI-052 — Complete component, accessibility, theme and visual-style testing
+
+**Status: Verified, awaiting owner merge and confirmation.** Branch
+`52/rittick-sdk/ui/complete-component-accessibility-theme-and-visual-style-testing`
+starts at `1ad2b4016fae428ec5937d2230f7d380d1549104`. GitHub reported PR #56
+merged into main on 2026-12-19 at 05:57:28 UTC. The UI-051 examples and
+verification records are present at that merge, and local main was fast-forwarded.
+The lifecycle totals reconcile 54 completed stories and 140 planned stories
+with UI-052 and the 195 approved roadmap IDs.
+
+The matrix reuses the UI-051 retry story. It checks keyboard tab selection,
+visible focus and Escape focus return, reduced-motion loading, the inline error
+and retry, themed dialog and toast portals, notification dismissal, and 320px
+reflow. Scoped axe checks audit the open dialog, error and toast. The existing
+Storybook palette helper corrects light-palette inheritance in the dark example.
+The test asserts computed text color in both modes. Twelve Windows Chromium
+snapshots record the resulting inline error across all six styles and both modes.
+
+The change follows ADR-008 and ADR-010. Package APIs, dependencies and release
+configuration are unaffected.
+
+On Node 24.16.0, lint, workspace validation, typecheck, library and Storybook
+builds, and package validation passed. The packed React consumer passed in
+Chromium 160.0.8195.19. The Storybook and packed consumer builds emitted
+existing bundler warnings for Radix module directives.
+The coverage suite passed all 160 tests on Node 24.16.0 and 22.13.0, with
+98.67% line and 93.09% branch coverage on both.
+
+For browser validation, the default preview encountered a Vite command lock.
+Temporary Playwright configs served the built Storybook on alternate ports
+using Vite's preview-only lock bypass and preserved all assertions. To resume
+from a clean preview, run `npm run test:visual`, then
+`npm run test:visual -- scripts/visual/feedback-matrix.spec.mjs scripts/visual/feedback-and-overlay.spec.mjs --browser=all`.
+Use missing-baseline generation only when adding new snapshots, and review
+intentional changes before updating existing baselines.
+
+The final Chromium run passed 109 checks, including 97 previous-story
+regressions and all 12 new snapshot comparisons with updates disabled. The
+14 targeted feedback checks passed separately in both Firefox and WebKit.
+The full Firefox and WebKit suites, manual keyboard and assistive-technology
+review, and packed SSR hydration were not executed here. Existing source
+SSR and hydration cases passed in the Vitest suite. UI-053 owns the separate
+release verification. Completion becomes effective on verified merge of
+this story PR.

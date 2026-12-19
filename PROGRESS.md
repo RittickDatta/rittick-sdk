@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **53**
+- Completed: **54**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **142**
-- Overall completion: **27.18%**
+- Planned: **140**
+- Overall completion: **27.69%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-050 — Implement Toast and Toaster**
-- Current active story: **UI-051 — Create feedback and overlay integration examples**
-- Next eligible after UI-051 completion: **UI-052 — Complete component, accessibility, theme and visual-style testing**
+- Last completed story: **UI-051 — Create feedback and overlay integration examples**
+- Current active story: **UI-052 — Complete component, accessibility, theme and visual-style testing**
+- Next eligible after UI-052 completion: **UI-053 — Publish authentication-ready @rittick/ui release**
 
 ## Story summary
 
@@ -76,7 +76,8 @@
 | UI-048  | Implement Dialog                                                               | Completed |
 | UI-049  | Implement Tabs                                                                 | Completed |
 | UI-050  | Implement Toast and Toaster                                                    | Completed |
-| UI-051  | Create feedback and overlay integration examples                               | Verified  |
+| UI-051  | Create feedback and overlay integration examples                               | Completed |
+| UI-052  | Complete component, accessibility, theme and visual-style testing              | Verified  |
 
 ---
 
@@ -940,12 +941,25 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-051 — Create feedback and overlay integration examples
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 See [Feedback and overlay integration](docs/ui/feedback-and-overlay.md).
 
 - Storybook demonstrates keyboard review and cancellation, pending feedback,
   inline failure and retry, and a dismissible success notification.
 - Both example flows passed in Chromium, Firefox, and WebKit.
+- Completion took effect on verified merge of [PR #56](https://github.com/RittickDatta/rittick-sdk/pull/56) at `1ad2b4016fae428ec5937d2230f7d380d1549104`.
+
+## UI-052 — Complete component, accessibility, theme and visual-style testing
+
+**Status: Verified, awaiting owner merge and confirmation.** Built on verified UI-051 merge
+`1ad2b4016fae428ec5937d2230f7d380d1549104`.
+
+- The feedback and overlay test matrix combines six visual styles and two
+  color modes, with keyboard, theme, accessibility, and 320px reflow checks.
+- The example applies the correct Storybook palette for its mode. Twelve
+  Windows Chromium snapshots cover the inline error state.
+- All 109 Chromium cases and 14 targeted cases each in Firefox and WebKit
+  passed. All 160 Vitest cases passed on Node 22 and 24.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -988,6 +1002,4 @@ Not yet implemented:
 
 ## Next story
 
-**UI-052 — Complete component, accessibility, theme and visual-style testing**, after UI-051 is merged and verified.
-
-See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.
+**UI-053 — Publish authentication-ready @rittick/ui release**, after UI-052 is merged and verified.
