@@ -25,6 +25,7 @@
 @import "./components/spinner.css" layer(rittick-components);
 @import "./components/dialog.css" layer(rittick-components);
 @import "./components/tabs.css" layer(rittick-components);
+@import "./components/toast.css" layer(rittick-components);
 
 @theme {
   --breakpoint-sm: 40rem;

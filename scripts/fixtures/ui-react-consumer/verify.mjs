@@ -469,6 +469,18 @@ try {
     await accountPanel.waitFor();
     assert.equal(await accountPanel.textContent(), "Account options");
 
+    const notifications = page.getByRole("region", { name: "Notifications (F8)" });
+    const saved = notifications.getByText("Preferences saved");
+    await saved.waitFor();
+    assert.equal(
+      await notifications
+        .locator("ol")
+        .evaluate((element) => globalThis.getComputedStyle(element).position),
+      "fixed",
+    );
+    await notifications.getByRole("button", { name: "Dismiss saved preferences" }).click();
+    await saved.waitFor({ state: "hidden" });
+
     const detailsTrigger = page.getByRole("button", { name: "Open preference details" });
     await detailsTrigger.click();
     const details = page.getByRole("dialog", { name: "Preference details" });

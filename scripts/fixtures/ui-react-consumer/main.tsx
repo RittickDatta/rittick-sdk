@@ -10,6 +10,10 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  Toast,
+  ToastClose,
+  ToastTitle,
+  Toaster,
   Spinner,
   Blockquote,
   Box,
@@ -358,6 +362,12 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
         <TabsContent value="display">Display options</TabsContent>
         <TabsContent value="account">Account options</TabsContent>
       </Tabs>
+      <Toaster duration={Infinity}>
+        <Toast defaultOpen variant="success">
+          <ToastTitle>Preferences saved</ToastTitle>
+          <ToastClose>Dismiss saved preferences</ToastClose>
+        </Toast>
+      </Toaster>
       <form aria-label="Display feedback">
         <SegmentedControl
           legend="Layout"
