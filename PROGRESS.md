@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **50**
+- Completed: **51**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **145**
-- Overall completion: **25.64%**
+- Planned: **144**
+- Overall completion: **26.15%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-047 — Implement Spinner**
-- Current active story: **UI-048 — Implement Dialog**
-- Next eligible after UI-048 completion: **UI-049 — Implement Tabs**
+- Last completed story: **UI-048 — Implement Dialog**
+- Current active story: **UI-049 — Implement Tabs**
+- Next eligible after UI-049 completion: **UI-050 — Implement Toast and Toaster**
 
 ## Story summary
 
@@ -73,7 +73,8 @@
 | UI-045  | Complete form tests, visual-style validation and release readiness             | Completed |
 | UI-046  | Implement Alert                                                                | Completed |
 | UI-047  | Implement Spinner                                                              | Completed |
-| UI-048  | Implement Dialog                                                               | Verified  |
+| UI-048  | Implement Dialog                                                               | Completed |
+| UI-049  | Implement Tabs                                                                 | Verified  |
 
 ---
 
@@ -907,13 +908,21 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-048 — Implement Dialog
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** [PR #53](https://github.com/RittickDatta/rittick-sdk/pull/53) merged on 2026-12-19 at `8dbb14ea6e6ab0d9edcbe289c0f417683268c222`. Its tree matches implementation `e53beb43bd98fab98f680b1b5ae67410d794e595`. Local main was fast-forwarded.
 
 - Added a Radix-based modal Dialog with themed portals, controlled and
   uncontrolled state, and keyboard focus containment and restoration.
 - Passed 153 unit and server-rendering tests on Node 22 and 24, 90 Chromium
   tests, and nine targeted browser cases. The packed React consumer passed
   on both Node versions.
+- Completion becomes effective on verified merge of the story PR.
+
+## UI-049 — Implement Tabs
+
+**Status: Verified, awaiting owner merge and confirmation.** See [Tabs usage](docs/ui/tabs.md).
+
+- Passed 155 unit and server-rendering tests on Node 22 and 24, 92 Chromium
+  cases, six targeted cross-browser cases, and both packed consumer runs.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -956,6 +965,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-049 — Implement Tabs**, after UI-048 is merged and verified.
+**UI-050 — Implement Toast and Toaster**, after UI-049 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.
