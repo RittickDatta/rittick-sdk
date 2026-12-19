@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **54**
-- Verified (awaiting completion): **1**
-- In progress: **0**
+- Completed: **55**
+- Verified (awaiting completion): **0**
+- In progress: **1**
 - Blocked: **0**
 - Planned: **140**
-- Overall completion: **27.69%**
+- Overall completion: **28.21%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-051`
-- Current active story: `UI-052` (verified, awaiting merge)
-- Next eligible after UI-052 completion: `UI-053`
-- Latest verified story merge: `1ad2b4016fae428ec5937d2230f7d380d1549104`
+- Last completed story: `UI-052`
+- Current active story: `UI-053` (in progress)
+- Next eligible after UI-053 completion: `AUTH-001`
+- Latest verified story merge: `608e2e9ef6902194e7947445de40514b2b7864b1`
 
 ---
 
@@ -3168,7 +3168,7 @@ outside this example verification. Completion took effect on verified merge of
 
 ## UI-052 — Complete component, accessibility, theme and visual-style testing
 
-**Status: Verified, awaiting owner merge and confirmation.** Branch
+**Status: Completed.** Branch
 `52/rittick-sdk/ui/complete-component-accessibility-theme-and-visual-style-testing`
 starts at `1ad2b4016fae428ec5937d2230f7d380d1549104`. GitHub reported PR #56
 merged into main on 2026-12-19 at 05:57:28 UTC. The UI-051 examples and
@@ -3208,5 +3208,63 @@ regressions and all 12 new snapshot comparisons with updates disabled. The
 The full Firefox and WebKit suites, manual keyboard and assistive-technology
 review, and packed SSR hydration were not executed here. Existing source
 SSR and hydration cases passed in the Vitest suite. UI-053 owns the separate
-release verification. Completion becomes effective on verified merge of
-this story PR.
+release verification. Completion took effect on [PR #57](https://github.com/RittickDatta/rittick-sdk/pull/57)
+merge at `608e2e9ef6902194e7947445de40514b2b7864b1`. The implementation
+commit was `59b6aec5b6f094e761e12cbf785f7d376ab04c0b`.
+
+## UI-053 — Publish authentication-ready @rittick/ui release
+
+**Status: In progress.** Branch
+`53/rittick-sdk/ui/publish-authentication-ready-ui-release` starts at
+`608e2e9ef6902194e7947445de40514b2b7864b1`. GitHub reported the UI-052 PR
+merged to main on 2026-12-19 at 06:08:17 UTC. Local main was fast-forwarded
+and contains the component, browser, and progress evidence.
+
+The first release candidate is `0.1.0`. Changesets CLI 3.2.0 manages future
+UI versions. The release workflow checks the archive in clean React 19 SPA
+and SSR consumers on Node 22 and 24. It packages the existing component and
+stylesheet exports and records source revision, archive integrity, inventory
+and size measurements. The registry check compares integrity and installs
+the published version in a fresh consumer.
+
+The first audit reported a critical advisory in the transitive development
+dependency `cross-spawn`. Updating it to 7.1.2 and `minimatch` to 11.0.19
+cleared the audit. The publish and recovery procedure is in the
+[UI release runbook](docs/ui/release.md).
+
+Local validation passed `npm run lint`, `npm run format:check`,
+`npm run check:workspace`, `npm run typecheck`, `npm run build`,
+`npm run build-storybook` (through Playwright), `npm run check:package`,
+and actionlint 1.7.12. All 160 `test:coverage` cases
+passed on Node 22.13.0 and 24.16.0 with 98.67% line and 93.09% branch coverage.
+The full Windows Chromium `test:visual` suite passed 109 cases with snapshot
+updates disabled. The targeted `--browser=all` run across the feedback matrix
+and feedback integration specs passed all 42 cases, 14 each in Chromium,
+Firefox, and WebKit. The first sandboxed Playwright attempt lacked browser
+access. The successful runs used the installed host browser cache.
+
+The first hosted package job failed on a fresh checkout because the
+candidate directory's parent was missing. The pack script now creates
+parents while still requiring a fresh candidate directory.
+
+The same 53,232-byte tarball passed the clean React 19 consumer on both Node
+versions, with TypeScript 5.8.3 and 5.9.3 in NodeNext and Bundler modes.
+The tests checked CSS, React singleton resolution, selective bundling, SSR
+markup, DOM reuse during hydration, and interactions. Local npm 10.9.2 and
+12.2.0 produced the same tarball integrity:
+
+```text
+sha512-cXXKX4yiaxKUWcbBV9urr6NpiaM/0JALDEAvvnuJofMaAgQuLejEm+oPkd4NCQbWIGVtPCViv1ZvcCFIvh1tuQ==
+```
+
+Initial local size measurements are 50,911 bytes of shipped JavaScript,
+21,945 bytes of CSS (4,059 gzipped), and 1,781 gzipped bytes for the Button
+fixture bundle. The representative SSR render took 32.7–33.3 ms and browser
+hydration 17.4–17.9 ms. These readings provide a baseline for review of the
+merged candidate. The Vite fixtures emitted existing Radix module-directive warnings.
+
+Publication remains pending manual keyboard and assistive-technology review,
+maintainer confirmation of npm scope and license, the protected deployment
+setup, and release verification on the merged revision. The public registry
+lookup returned 404 for `@rittick/ui` before this work. An npm scope
+maintainer may need to bootstrap the first version from the verified artifact.

@@ -8,5 +8,5 @@
     "noEmit": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["main.tsx"]
+  "include": ["main.tsx", "client.tsx", "server.tsx"]
 }

@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { realpathSync } from "node:fs";
+import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 import { chromium } from "playwright-core";
-import { preview } from "vite";
+import { build, preview } from "vite";
 
 const requireFromApp = createRequire(import.meta.url);
 const uiEntry = import.meta.resolve("@rittick/ui");
@@ -19,6 +20,52 @@ assert.throws(() => requireFromApp.resolve("@tailwindcss/cli"), { code: "MODULE_
 assert.ok(import.meta.resolve("@rittick/ui/styles.css").endsWith("/dist/styles.css"));
 await assert.rejects(import("@rittick/ui/dist/theme/theme-provider.js"), {
   code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+});
+
+const { markup, renderMilliseconds } = await import("./dist-server/server.js");
+assert.match(markup, /Packed UI consumer/u);
+const html = readFileSync(new URL("./dist/index.html", import.meta.url), "utf8");
+assert.ok(html.includes('<div id="root"></div>'));
+writeFileSync(
+  new URL("./dist/ssr.html", import.meta.url),
+  html.replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`),
+);
+
+await build({
+  logLevel: "warn",
+  build: {
+    write: false,
+    rolldownOptions: {
+      input: "\0rittick-tree-shaking",
+      plugins: [
+        {
+          name: "rittick-consumer-tree-shaking",
+          resolveId(id) {
+            if (id === "\0rittick-tree-shaking") return id;
+            if (id === "@rittick/ui") return fileURLToPath(uiEntry);
+          },
+          load(id) {
+            if (id === "\0rittick-tree-shaking") {
+              return 'import { Button } from "@rittick/ui"; globalThis.rittickButton = Button;';
+            }
+          },
+          generateBundle(_options, bundle) {
+            const modules = Object.values(bundle)
+              .filter((asset) => asset.type === "chunk")
+              .flatMap((chunk) => Object.entries(chunk.modules))
+              .filter(([, module]) => module.renderedLength > 0)
+              .map(([id]) => id.replaceAll("\\", "/"));
+            assert.ok(modules.some((id) => id.endsWith("/dist/components/button.js")));
+            assert.ok(!modules.some((id) => id.endsWith("/dist/components/dialog.js")));
+            const bytes = Object.values(bundle)
+              .filter((asset) => asset.type === "chunk")
+              .reduce((total, chunk) => total + gzipSync(chunk.code).length, 0);
+            console.log(`Button consumer JavaScript bundle: ${bytes} bytes gzipped`);
+          },
+        },
+      ],
+    },
+  },
 });
 
 const server = await preview({ preview: { host: "127.0.0.1", port: 0, strictPort: true } });
@@ -530,7 +577,41 @@ try {
     );
     assert.deepEqual(errors, []);
 
-    console.log(`Packed React consumer passed in Chromium ${browser.version()}`);
+    const baseURL = `http://127.0.0.1:${address.port}`;
+    const serverPage = await browser.newPage({ javaScriptEnabled: false });
+    await serverPage.goto(`${baseURL}/ssr.html`);
+    await serverPage.getByRole("heading", { name: "Packed UI consumer" }).waitFor();
+    await serverPage.close();
+
+    const hydrated = await browser.newPage();
+    hydrated.on("pageerror", (error) => errors.push(error.message));
+    await hydrated.addInitScript(() => {
+      new globalThis.MutationObserver((_records, observer) => {
+        const heading = globalThis.document.querySelector("#root h1");
+        if (heading) {
+          globalThis.rittickServerHeading = heading;
+          observer.disconnect();
+        }
+      }).observe(globalThis.document, { childList: true, subtree: true });
+    });
+    await hydrated.goto(`${baseURL}/ssr.html`);
+    await hydrated.getByRole("button", { name: "Toggle color mode" }).click();
+    await hydrated.getByText("dark", { exact: true }).waitFor();
+    assert.ok(
+      await hydrated
+        .locator("#root h1")
+        .evaluate((heading) => heading === globalThis.rittickServerHeading),
+    );
+    assert.deepEqual(errors, []);
+
+    const hydrationMilliseconds = await hydrated.evaluate(
+      () => globalThis.performance.getEntriesByName("rittick-hydration")[0]?.duration,
+    );
+    assert.ok(Number.isFinite(hydrationMilliseconds), "Expected a hydration measurement");
+    console.log(
+      `React server render: ${renderMilliseconds.toFixed(1)} ms; hydration: ${hydrationMilliseconds.toFixed(1)} ms`,
+    );
+    console.log(`Packed React SPA and SSR consumer passed in Chromium ${browser.version()}`);
   } finally {
     await browser.close();
   }
