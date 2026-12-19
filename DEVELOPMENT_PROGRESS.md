@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **52**
+- Completed: **53**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **143**
-- Overall completion: **26.67%**
+- Planned: **142**
+- Overall completion: **27.18%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-049`
-- Current active story: `UI-050` (verified, awaiting merge)
-- Next eligible after UI-050 completion: `UI-051`
-- Latest verified story merge: `242ee8bb761e95d7d2a214cd13e6c943c5dc0348`
+- Last completed story: `UI-050`
+- Current active story: `UI-051` (verified, awaiting merge)
+- Next eligible after UI-051 completion: `UI-052`
+- Latest verified story merge: `b769b7b3e440fa200dffad362f5dcafb7e543849`
 
 ---
 
@@ -3088,7 +3088,7 @@ Completion becomes effective on verified merge of the story PR.
 
 ## UI-050 — Implement Toast and Toaster
 
-**Status: Verified, awaiting owner merge and confirmation.** Branch
+**Status: Completed.** [PR #55](https://github.com/RittickDatta/rittick-sdk/pull/55) merged on 2026-12-19 at `b769b7b3e440fa200dffad362f5dcafb7e543849`. Its tree matches verified implementation `852e82fd47f009b20ca501c81f2dd90fc479d4fa`. Branch
 `50/rittick-sdk/ui/implement-toast-and-toaster` starts at
 `242ee8bb761e95d7d2a214cd13e6c943c5dc0348`, the confirmed merge of UI-049.
 
@@ -3127,4 +3127,39 @@ After review changes, rerun `npm run test:coverage`, `npm run build`,
 and `npm run test:visual -- scripts/visual/toast.spec.mjs --browser=all`
 on this branch. Full Firefox and WebKit regression suites, packed SSR hydration,
 and manual assistive-technology review remain release validation work.
-Completion becomes effective on verified merge of the story PR.
+Completion took effect on verified merge of PR #55.
+
+## UI-051 — Create feedback and overlay integration examples
+
+**Status: Verified, awaiting owner merge and confirmation.** Branch
+`51/rittick-sdk/ui/create-feedback-and-overlay-integration-examples` starts at
+`b769b7b3e440fa200dffad362f5dcafb7e543849`, the verified UI-050 merge.
+The prerequisite feedback and overlay components UI-046 through UI-050 are completed.
+
+The [integration guide](docs/ui/feedback-and-overlay.md) describes the Storybook
+success and retry flows. The examples use the public UI APIs, with no change
+to dependencies, package exports or accepted ADRs.
+
+On Node 24.16.0, lint, formatting, workspace validation, typecheck, library and Storybook builds,
+and package validation passed. The packed React consumer passed in Chromium
+160.0.8195.19, with the existing Radix module-directive warnings. All 160 Vitest
+regressions passed with 98.67% line and 93.09% branch coverage.
+
+The full Chromium suite passed all 97 checks, including 95 regressions.
+Six targeted Playwright checks passed across Chromium, Firefox and WebKit.
+They cover keyboard tab selection, Escape and focus return, pending status,
+inline error and retry, toast dismissal, scoped dialog axe checks and 320px
+reflow. The default preview command hit an existing Vite lock. A temporary
+Playwright config ran the built Storybook on an alternate port with the Vite
+command lock bypass limited to that preview process. The sandbox lacked the
+installed browser cache, so browser and packed-consumer validation used the
+host environment. Initial typecheck and lint failures were corrected by using
+the supported Button variant and referencing the browser document via globalThis.
+
+After review changes, rerun `npm run test:coverage`, `npm run check:consumer`,
+`npm run test:visual` and
+`npm run test:visual -- scripts/visual/feedback-and-overlay.spec.mjs --browser=all`
+on the same branch. Full Firefox and WebKit regression suites, Node 22
+validation, manual assistive-technology review and packed SSR hydration were
+outside this example verification. Completion becomes effective on verified
+merge of the story PR.
