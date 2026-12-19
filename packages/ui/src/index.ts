@@ -111,3 +111,8 @@ export type {
 } from "./components/segmented-control.js";
 export { RatingInput } from "./components/rating-input.js";
 export type { RatingInputProps, RatingValue } from "./components/rating-input.js";
+
+export { OTPInput } from "./components/otp-input.js";
+export type { OTPInputProps } from "./components/otp-input.js";
+export { TagInput } from "./components/tag-input.js";
+export type { TagInputProps } from "./components/tag-input.js";

@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **44**
+- Completed: **45**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **150**
-- Overall completion: **22.56%**
+- Planned: **149**
+- Overall completion: **23.08%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-041 — Implement Slider and RangeSlider**
-- Current active story: **UI-042 — Implement SegmentedControl and RatingInput**
-- Next eligible after UI-042 completion: **UI-043 — Implement OTPInput and TagInput**
+- Last completed story: **UI-042 — Implement SegmentedControl and RatingInput**
+- Current active story: **UI-043 — Implement OTPInput and TagInput**
+- Next eligible after UI-043 completion: **UI-044 — Implement form integration examples with React Hook Form and Zod**
 
 ## Story summary
 
@@ -67,7 +67,8 @@
 | UI-039  | Implement Select                                                               | Completed |
 | UI-040  | Implement Combobox and MultiSelect                                             | Completed |
 | UI-041  | Implement Slider and RangeSlider                                               | Completed |
-| UI-042  | Implement SegmentedControl and RatingInput                                     | Verified  |
+| UI-042  | Implement SegmentedControl and RatingInput                                     | Completed |
+| UI-043  | Implement OTPInput and TagInput                                                | Verified  |
 
 ---
 
@@ -848,9 +849,17 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-042 — Implement SegmentedControl and RatingInput
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added segmented choices and a five-point rating control.
+- PR #47 merged at `b96a70d8128d0b4f5ef655a07fb210937cc8dba6`, matching implementation `9ce5042ee2fa8655458e0b6a1d2af6d5ce595168`.
+
+## UI-043 — Implement OTPInput and TagInput
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added numeric text code entry and editable tags with repeated form values.
+- All 144 unit and server-rendering tests and all 77 Chromium tests passed. The package and packed React consumer checks passed.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -893,6 +902,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-043 — Implement OTPInput and TagInput**, after UI-042 is merged and verified.
+**UI-044 — Implement form integration examples with React Hook Form and Zod**, after UI-043 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

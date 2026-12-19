@@ -2820,6 +2820,10 @@ Node 22, Firefox, WebKit, and broader release checks were outside this run.
 
 ## UI-042 — Implement SegmentedControl and RatingInput
 
+**Status: Completed.** PR #47 merged at `b96a70d8128d0b4f5ef655a07fb210937cc8dba6`.
+Its tree matches implementation `9ce5042ee2fa8655458e0b6a1d2af6d5ce595168`.
+Local main was fast-forwarded. The completed count is 45.
+
 Branch `42/rittick-sdk/ui/implement-segmented-control-and-rating-input`
 starts at `bc75e8777891eee87495717b658ac25587e35986`, the verified UI-041 merge.
 Completion becomes effective on verified merge of the story PR.
@@ -2843,3 +2847,31 @@ and the packed React consumer passed. Windows Chromium 160.0.8195.19
 verified submitted segment and rating values. The 159-file archive SHA-256
 was `98062c55021483769ce37917e9b13ed29699b8a138641ca81003c56466c40954`.
 Node 22, Firefox, WebKit, and broader release checks were outside this run.
+
+## UI-043 — Implement OTPInput and TagInput
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `43/rittick-sdk/ui/implement-otp-input-and-tag-input` starts at
+`b96a70d8128d0b4f5ef655a07fb210937cc8dba6`, the verified UI-042 merge.
+Completion becomes effective on verified merge of the story PR.
+
+OTPInput normalizes a numeric-text code in a single input. TagInput
+separates editable text from committed tags and submits repeated names.
+See [OTPInput and TagInput](docs/ui/otp-input-and-tag-input.md).
+No dependencies changed.
+
+On Node 24.16.0 and npm 12.2.0, all 144 unit and server-rendering tests
+passed with 98.58% line and 92.89% branch coverage. Lint, formatting,
+workspace validation, and typecheck passed.
+
+All 77 Chromium tests passed, including 75 existing regressions. The new cases
+verify editing, focus, and reflow at 320 CSS pixels across six styles in both
+color modes. The library build, Storybook build, package validation, and packed
+React consumer passed. Chromium 160.0.8195.19 verified the OTP and repeated tag
+values in FormData. The 165-file archive SHA-256 was
+`567dae7d95c4c2556eb4be872fa5518e493217dcb0660714be70381582dda577`.
+Node 22, Firefox, WebKit, and broader release checks were outside this run.
+
+Rerun `npm run test:coverage`, `npm run test:visual`, and
+`npm run check:consumer` to reproduce. Apply review fixes to the same PR.
