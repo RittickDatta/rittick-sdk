@@ -459,6 +459,17 @@ try {
         ["to", "8"],
       ],
     );
+    const detailsTrigger = page.getByRole("button", { name: "Open preference details" });
+    await detailsTrigger.click();
+    const details = page.getByRole("dialog", { name: "Preference details" });
+    await details.waitFor();
+    assert.equal(
+      await details.evaluate((element) => globalThis.getComputedStyle(element).position),
+      "fixed",
+    );
+    await details.getByRole("button", { name: "Close preference details" }).click();
+    await details.waitFor({ state: "hidden" });
+
     const spinner = page.getByRole("status", { name: "Loading preferences" });
     assert.equal(
       await spinner.evaluate((element) => globalThis.getComputedStyle(element).width),

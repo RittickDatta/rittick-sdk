@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **49**
+- Completed: **50**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **146**
-- Overall completion: **25.13%**
+- Planned: **145**
+- Overall completion: **25.64%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-046 — Implement Alert**
-- Current active story: **UI-047 — Implement Spinner**
-- Next eligible after UI-047 completion: **UI-048 — Implement Dialog**
+- Last completed story: **UI-047 — Implement Spinner**
+- Current active story: **UI-048 — Implement Dialog**
+- Next eligible after UI-048 completion: **UI-049 — Implement Tabs**
 
 ## Story summary
 
@@ -72,7 +72,8 @@
 | UI-044  | Implement form integration examples with React Hook Form and Zod               | Completed |
 | UI-045  | Complete form tests, visual-style validation and release readiness             | Completed |
 | UI-046  | Implement Alert                                                                | Completed |
-| UI-047  | Implement Spinner                                                              | Verified  |
+| UI-047  | Implement Spinner                                                              | Completed |
+| UI-048  | Implement Dialog                                                               | Verified  |
 
 ---
 
@@ -895,13 +896,24 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-047 — Implement Spinner
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** [PR #52](https://github.com/RittickDatta/rittick-sdk/pull/52) merged on 2026-12-19 at `a07df342fc1c80f7b3b4c7aa0614f082664b0518`. Its tree matches implementation `b9b851b67c6bb073c379b5ebb21a0a776a9e58d3`.
 
 - The themed Spinner offers three sizes, optional status semantics, reduced motion,
   and forced-colors support.
 - Passed 150 unit and server-rendering tests on Node 22 and 24, 87 Chromium
   tests, and six targeted cross-browser cases. Packed React consumer checks
   passed on both Node versions.
+- Completion becomes effective on verified merge of the story PR.
+
+## UI-048 — Implement Dialog
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added a Radix-based modal Dialog with themed portals, controlled and
+  uncontrolled state, and keyboard focus containment and restoration.
+- Passed 153 unit and server-rendering tests on Node 22 and 24, 90 Chromium
+  tests, and nine targeted browser cases. The packed React consumer passed
+  on both Node versions.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -944,6 +956,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-048 — Implement Dialog**, after UI-047 is merged and verified.
+**UI-049 — Implement Tabs**, after UI-048 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

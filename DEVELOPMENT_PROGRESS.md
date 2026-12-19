@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **49**
+- Completed: **50**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **146**
-- Overall completion: **25.13%**
+- Planned: **145**
+- Overall completion: **25.64%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-046`
-- Current active story: `UI-047` (verified, awaiting merge)
-- Next eligible after UI-047 completion: `UI-048`
-- Latest verified story merge: `e75fcc99fc10681198a024f40ad77cf61d63ff3a`
+- Last completed story: `UI-047`
+- Current active story: `UI-048` (verified, awaiting merge)
+- Next eligible after UI-048 completion: `UI-049`
+- Latest verified story merge: `a07df342fc1c80f7b3b4c7aa0614f082664b0518`
 
 ---
 
@@ -2978,7 +2978,7 @@ this story's verification. Completion becomes effective on verified merge.
 
 ## UI-047 — Implement Spinner
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** [PR #52](https://github.com/RittickDatta/rittick-sdk/pull/52) merged on 2026-12-19 at `a07df342fc1c80f7b3b4c7aa0614f082664b0518`. Its tree matches implementation `b9b851b67c6bb073c379b5ebb21a0a776a9e58d3`. Local main was fast-forwarded. The completed count is 50.
 
 Branch `47/rittick-sdk/ui/implement-spinner` starts at `e75fcc99fc10681198a024f40ad77cf61d63ff3a`, the verified UI-046 merge.
 
@@ -3010,3 +3010,44 @@ Re-run `npm run test:coverage`, `npm run test:visual`,
 branch. Full Firefox and WebKit regressions, automated axe scanning, manual
 assistive-technology review, and packed SSR hydration were outside this story's
 verification. Completion becomes effective on verified merge.
+
+## UI-048 — Implement Dialog
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `48/rittick-sdk/ui/implement-dialog` starts at
+`a07df342fc1c80f7b3b4c7aa0614f082664b0518`, the verified UI-047 merge.
+
+Dialog uses the ADR-008 themed portal and the shared surface recipe. Added
+`@radix-ui/react-dialog@1.3.6` as a runtime dependency and
+`@axe-core/playwright@4.14.1` as a development dependency.
+See [Dialog usage](docs/ui/dialog.md).
+
+Lint, formatting, workspace validation, typecheck, library build, Storybook
+build, and package validation passed on Node 24.16.0 and npm 12.2.0.
+`npm run test:coverage` passed 153 tests on Node 24.16.0 and 22.13.0, including
+150 regressions, with 98.62% line and 93.05% branch coverage. Dialog tests cover
+accessible naming, both state modes, focus restoration, theme inheritance
+in a custom host, and hydration with an initially open dialog.
+
+`npm run test:visual` passed all 90 Chromium tests, including 87 regressions
+and 12 Windows Dialog baselines. The Dialog spec passed nine cases in
+Chromium, Firefox, and WebKit, including keyboard focus, dismissal, 320px
+reflow, reduced motion, forced colors, and scoped axe checks across six
+styles in both modes. The initial browser run built Storybook but hit an
+existing Vite preview lock. Passing runs used the installed browsers and
+a temporary config with a separate preview port and the built Storybook.
+
+`npm run check:consumer` passed on both Node lines in Chromium 160.0.8195.19
+and verified the public Dialog API and compiled styling. The 174-file tarball
+SHA-256 was `80fb85cfc866b214f317075f197b534dbc1ffd7162c188a6c94e41566ba1b0a5`
+on both runs. The Vite consumer emitted Radix module-directive warnings.
+npm 12.2.0 emitted a CLI compatibility warning on Node 22.13.0.
+`npm audit --omit=dev --audit-level=moderate` reported zero vulnerabilities.
+
+Rerun the coverage, package, packed consumer, and visual checks after review
+fixes on the same branch and pull request. Use
+`npm run test:visual -- scripts/visual/dialog.spec.mjs --browser=all` for the
+Dialog matrix. Full Firefox and WebKit regressions, manual screen-reader
+review, and packed SSR hydration were outside this story's verification.
+Completion becomes effective on verified merge of the story PR.

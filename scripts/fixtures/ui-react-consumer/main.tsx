@@ -1,5 +1,11 @@
 import {
   Alert,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
   Spinner,
   Blockquote,
   Box,
@@ -330,6 +336,16 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
         Display preferences saved.
       </Alert>
       <Spinner label="Loading preferences" size="sm" />
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button>Open preference details</Button>
+        </DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Preference details</DialogTitle>
+          <DialogDescription>Manage your display preferences.</DialogDescription>
+          <DialogClose>Close preference details</DialogClose>
+        </DialogContent>
+      </Dialog>
       <form aria-label="Display feedback">
         <SegmentedControl
           legend="Layout"
