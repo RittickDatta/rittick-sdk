@@ -118,3 +118,5 @@ export { TagInput } from "./components/tag-input.js";
 export type { TagInputProps } from "./components/tag-input.js";
 export { Alert } from "./components/alert.js";
 export type { AlertProps, AlertTone } from "./components/alert.js";
+export { Spinner } from "./components/spinner.js";
+export type { SpinnerProps, SpinnerSize } from "./components/spinner.js";

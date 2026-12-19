@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **48**
+- Completed: **49**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
 - Planned: **146**
-- Overall completion: **24.62%**
+- Overall completion: **25.13%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-045 — Complete form tests, visual-style validation and release readiness**
-- Current active story: **UI-046 — Implement Alert**
-- Next eligible after UI-046 completion: **UI-047 — Implement Spinner**
+- Last completed story: **UI-046 — Implement Alert**
+- Current active story: **UI-047 — Implement Spinner**
+- Next eligible after UI-047 completion: **UI-048 — Implement Dialog**
 
 ## Story summary
 
@@ -71,7 +71,8 @@
 | UI-043  | Implement OTPInput and TagInput                                                | Completed |
 | UI-044  | Implement form integration examples with React Hook Form and Zod               | Completed |
 | UI-045  | Complete form tests, visual-style validation and release readiness             | Completed |
-| UI-046  | Implement Alert                                                                | Verified  |
+| UI-046  | Implement Alert                                                                | Completed |
+| UI-047  | Implement Spinner                                                              | Verified  |
 
 ---
 
@@ -884,12 +885,23 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-046 — Implement Alert
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** [PR #51](https://github.com/RittickDatta/rittick-sdk/pull/51) merged on 2026-12-19 at `e75fcc99fc10681198a024f40ad77cf61d63ff3a`. Its tree matches implementation `4b02b6fb1d273ec8483f9ac658d94e415bd8275f`.
 
 - Added themed inline alerts with four tones and opt-in live-region roles.
 - Passed 147 unit and server-rendering tests on Node 22 and 24, 85 Chromium
   tests, and six targeted cross-browser cases. The packed React consumer passed
   on both Node versions.
+- Completion becomes effective on verified merge of the story PR.
+
+## UI-047 — Implement Spinner
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- The themed Spinner offers three sizes, optional status semantics, reduced motion,
+  and forced-colors support.
+- Passed 150 unit and server-rendering tests on Node 22 and 24, 87 Chromium
+  tests, and six targeted cross-browser cases. Packed React consumer checks
+  passed on both Node versions.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -932,6 +944,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-047 — Implement Spinner**, after UI-046 is merged and verified.
+**UI-048 — Implement Dialog**, after UI-047 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

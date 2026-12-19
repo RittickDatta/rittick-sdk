@@ -22,6 +22,7 @@
 @import "./components/tag-input.css" layer(rittick-components);
 @import "./components/password-input.css" layer(rittick-components);
 @import "./components/alert.css" layer(rittick-components);
+@import "./components/spinner.css" layer(rittick-components);
 
 @theme {
   --breakpoint-sm: 40rem;

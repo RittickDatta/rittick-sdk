@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **48**
+- Completed: **49**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
 - Planned: **146**
-- Overall completion: **24.62%**
+- Overall completion: **25.13%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-045`
-- Current active story: `UI-046` (verified, awaiting merge)
-- Next eligible after UI-046 completion: `UI-047`
-- Latest verified story merge: `8f610ca3cc080c53ef4f2c0c64571d011b0fb26e`
+- Last completed story: `UI-046`
+- Current active story: `UI-047` (verified, awaiting merge)
+- Next eligible after UI-047 completion: `UI-048`
+- Latest verified story merge: `e75fcc99fc10681198a024f40ad77cf61d63ff3a`
 
 ---
 
@@ -2945,7 +2945,7 @@ ADR-010. Apply review fixes to the same branch and pull request.
 
 ## UI-046 — Implement Alert
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** [PR #51](https://github.com/RittickDatta/rittick-sdk/pull/51) merged on 2026-12-19 at `e75fcc99fc10681198a024f40ad77cf61d63ff3a`. Its tree matches implementation `4b02b6fb1d273ec8483f9ac658d94e415bd8275f`. Local main was fast-forwarded. The completed count is 49.
 
 Branch `46/rittick-sdk/ui/implement-alert` starts at
 `8f610ca3cc080c53ef4f2c0c64571d011b0fb26e`, the verified UI-045 merge.
@@ -2975,3 +2975,38 @@ Rerun `npm run test:coverage`, `npm run test:visual`,
 on this branch. Full Firefox and WebKit regressions, automated axe scanning,
 manual assistive-technology testing, and packed SSR hydration were outside
 this story's verification. Completion becomes effective on verified merge.
+
+## UI-047 — Implement Spinner
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `47/rittick-sdk/ui/implement-spinner` starts at `e75fcc99fc10681198a024f40ad77cf61d63ff3a`, the verified UI-046 merge.
+
+Spinner uses the theme foreground and shared motion preferences. Its three
+sizes and optional status label are covered in [the usage guide](docs/ui/spinner.md).
+The compiled stylesheet includes a namespaced animation. No dependencies changed.
+
+On Node 24.16.0 and npm 12.2.0, lint, formatting, workspace validation,
+typecheck, library build, Storybook build, and package validation passed.
+Coverage passed all 150 unit and server-rendering tests on Node 24.16.0 and
+22.13.0, including 147 regressions, with 98.61% line and 93.05% branch coverage.
+
+The full Chromium suite passed 87 tests, including 85 regressions. The two
+targeted Spinner cases passed in Chromium, Firefox, and WebKit and cover six
+styles, both modes, size, system reduced motion, and forced colors. The initial
+visual attempts hit an existing Vite preview lock and browser discovery under
+the sandbox. The passing runs used the installed browsers and a temporary copy
+of the existing Playwright config with a separate preview port and the already
+built Storybook output.
+
+The packed React consumer checked the public export and compiled sizing on
+Node 24 and 22 in Chromium 160.0.8195.19. The 171-file tarball SHA-256 was
+`3010a20d69fbbae39c4a48c4ec6d93b27dbccff2883de47ea3f56877d6ec79d4`.
+`npm audit --omit=dev --audit-level=moderate` reported zero vulnerabilities.
+
+Re-run `npm run test:coverage`, `npm run test:visual`,
+`npm run test:visual -- scripts/visual/spinner.spec.mjs --browser=all`,
+`npm run check:package`, and `npm run check:consumer` after review fixes on this
+branch. Full Firefox and WebKit regressions, automated axe scanning, manual
+assistive-technology review, and packed SSR hydration were outside this story's
+verification. Completion becomes effective on verified merge.

@@ -1,5 +1,6 @@
 import {
   Alert,
+  Spinner,
   Blockquote,
   Box,
   Button,
@@ -328,6 +329,7 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
       <Alert tone="success" role="status">
         Display preferences saved.
       </Alert>
+      <Spinner label="Loading preferences" size="sm" />
       <form aria-label="Display feedback">
         <SegmentedControl
           legend="Layout"

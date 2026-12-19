@@ -1,0 +1,38 @@
+[data-rittick-spinner] {
+  --rittick-motion-duration: 800ms;
+  --rittick-spinner-size: 1.5rem;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  inline-size: var(--rittick-spinner-size);
+  block-size: var(--rittick-spinner-size);
+  vertical-align: middle;
+  color: var(--rittick-foreground, CanvasText);
+  border: max(2px, calc(var(--rittick-spinner-size) / 8)) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation-name: rittick-spinner-rotate;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+[data-rittick-spinner="sm"] {
+  --rittick-spinner-size: 1rem;
+}
+
+[data-rittick-spinner="lg"] {
+  --rittick-spinner-size: 2rem;
+}
+
+@keyframes rittick-spinner-rotate {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (forced-colors: active) {
+  [data-rittick-spinner] {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+}

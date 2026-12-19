@@ -459,6 +459,11 @@ try {
         ["to", "8"],
       ],
     );
+    const spinner = page.getByRole("status", { name: "Loading preferences" });
+    assert.equal(
+      await spinner.evaluate((element) => globalThis.getComputedStyle(element).width),
+      "16px",
+    );
     const alert = page.getByRole("status").filter({ hasText: "Display preferences saved." });
     assert.equal(
       await alert.evaluate(
