@@ -11,7 +11,7 @@ import {
   rmSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const npmCli = process.env.npm_execpath;
@@ -30,36 +30,21 @@ function npm(args, cwd) {
 }
 
 try {
-  const tarballOption = process.argv.find((argument) => argument.startsWith("--tarball="));
-  let tarball;
-  if (tarballOption) {
-    tarball = resolve(tarballOption.slice("--tarball=".length));
-  } else {
-    npm(["pack", "--workspace=@rittick/ui", "--pack-destination", scratch], workspace);
-    const archives = readdirSync(scratch).filter((file) => file.endsWith(".tgz"));
-    assert.equal(archives.length, 1, "Expected exactly one packed UI archive");
-    tarball = join(scratch, archives[0]);
-  }
+  npm(["pack", "--workspace=@rittick/ui", "--pack-destination", scratch], workspace);
+  const archives = readdirSync(scratch).filter((file) => file.endsWith(".tgz"));
+  assert.equal(archives.length, 1, "Expected exactly one packed UI archive");
+  const tarball = join(scratch, archives[0]);
   const sha256 = createHash("sha256").update(readFileSync(tarball)).digest("hex");
-  console.log(`Testing ${basename(tarball)} (SHA-256 ${sha256})`);
+  console.log(`Testing ${archives[0]} (SHA-256 ${sha256})`);
 
   mkdirSync(consumer);
-  for (const file of [
-    "package.json",
-    "index.html",
-    "main.tsx",
-    "client.tsx",
-    "server.tsx",
-    "tsconfig.json",
-    "verify.mjs",
-  ]) {
+  for (const file of ["package.json", "index.html", "main.tsx", "tsconfig.json", "verify.mjs"]) {
     copyFileSync(new URL(file, fixture), join(consumer, file));
   }
 
   npm(["install", "--no-save", "--no-audit", "--no-fund", tarball], consumer);
   npm(["run", "typecheck"], consumer);
   npm(["run", "build"], consumer);
-  npm(["run", "build:ssr"], consumer);
   if (process.argv.includes("--install-browser")) {
     npm(["run", "install:browser"], consumer);
   }

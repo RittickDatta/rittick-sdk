@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **55**
-- Verified (awaiting completion): **0**
-- In progress: **1**
+- Completed: **54**
+- Verified (awaiting completion): **1**
+- In progress: **0**
 - Blocked: **0**
 - Planned: **140**
-- Overall completion: **28.21%**
+- Overall completion: **27.69%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-052 — Complete component, accessibility, theme and visual-style testing**
-- Current active story: **UI-053 — Publish authentication-ready @rittick/ui release**
-- Next eligible after UI-053 completion: **AUTH-001 — Initialize authentication repository, workspace and package architecture**
+- Last completed story: **UI-051 — Create feedback and overlay integration examples**
+- Current active story: **UI-052 — Complete component, accessibility, theme and visual-style testing**
+- Next eligible after UI-052 completion: **UI-053 — Publish authentication-ready @rittick/ui release**
 
 ## Story summary
 
@@ -77,8 +77,7 @@
 | UI-049  | Implement Tabs                                                                 | Completed |
 | UI-050  | Implement Toast and Toaster                                                    | Completed |
 | UI-051  | Create feedback and overlay integration examples                               | Completed |
-| UI-052  | Complete component, accessibility, theme and visual-style testing              | Completed |
-| UI-053  | Publish authentication-ready @rittick/ui release                               | Active    |
+| UI-052  | Complete component, accessibility, theme and visual-style testing              | Verified  |
 
 ---
 
@@ -952,7 +951,7 @@ See [Feedback and overlay integration](docs/ui/feedback-and-overlay.md).
 
 ## UI-052 — Complete component, accessibility, theme and visual-style testing
 
-**Status: Completed.** Built on verified UI-051 merge
+**Status: Verified, awaiting owner merge and confirmation.** Built on verified UI-051 merge
 `1ad2b4016fae428ec5937d2230f7d380d1549104`.
 
 - The feedback and overlay test matrix combines six visual styles and two
@@ -961,22 +960,14 @@ See [Feedback and overlay integration](docs/ui/feedback-and-overlay.md).
   Windows Chromium snapshots cover the inline error state.
 - All 109 Chromium cases and 14 targeted cases each in Firefox and WebKit
   passed. All 160 Vitest cases passed on Node 22 and 24.
-- Completion took effect on verified merge of [PR #57](https://github.com/RittickDatta/rittick-sdk/pull/57)
-  at `608e2e9ef6902194e7947445de40514b2b7864b1`.
-
-## UI-053 — Publish authentication-ready @rittick/ui release
-
-**Status: In progress.** The `0.1.0` candidate adds independent UI versioning,
-packed SPA and SSR checks, and a reviewed release workflow. Manual accessibility
-evidence and maintainer approval are required before publishing. Completion
-takes effect once the story PR is merged and the published npm artifact is verified.
+- Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
 
 The completed foundation provides:
 
 - npm monorepo initialization.
-- UI workspace package.
+- Private UI workspace package.
 - Strict TypeScript configuration.
 - Workspace validation.
 - UI typechecking.
@@ -1003,9 +994,12 @@ The completed foundation provides:
 
 Not yet implemented:
 
+- React UI components beyond the implemented typography, button, icon, and layout primitives.
+- Broader component and brand-theme visual regression coverage and integration with future overlay components.
+- Full React component-suite and SSR consumer validation.
 - Authentication package.
-- Authentication package release workflows.
+- CI and publishing workflows.
 
 ## Next story
 
-**AUTH-001 — Initialize authentication repository, workspace and package architecture**, after UI-053 completes.
+**UI-053 — Publish authentication-ready @rittick/ui release**, after UI-052 is merged and verified.

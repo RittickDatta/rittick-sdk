@@ -3,9 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "node node_modules/typescript/bin/tsc --project tsconfig.json && node node_modules/typescript/bin/tsc --project tsconfig.json --module NodeNext --moduleResolution NodeNext && node node_modules/typescript-minimum/bin/tsc --project tsconfig.json && node node_modules/typescript-minimum/bin/tsc --project tsconfig.json --module NodeNext --moduleResolution NodeNext",
+    "typecheck": "tsc --project tsconfig.json && tsc --project tsconfig.json --module NodeNext --moduleResolution NodeNext",
     "build": "vite build",
-    "build:ssr": "vite build --ssr server.tsx --outDir dist-server",
     "install:browser": "playwright-core install chromium",
     "verify": "node verify.mjs"
   },
@@ -18,7 +17,6 @@
     "@types/react-dom": "19.3.0",
     "playwright-core": "1.66.0",
     "typescript": "5.9.3",
-    "typescript-minimum": "npm:typescript@5.8.3",
     "vite": "8.4.2"
   }
 }

@@ -1,6 +1,6 @@
 # Rittick SDK workspace
 
-This npm workspace contains the `@rittick/ui` package. Its ESM build, tests, and
+This npm workspace contains the private `@rittick/ui` package. Its ESM build, tests, and
 Storybook catalog are available for development. The root exports theme tools
 and the [atomic UI primitives](docs/ui/atomic-primitives.md). The `@rittick/auth` package is planned.
 
@@ -35,8 +35,6 @@ precompiled, so the consumer needs no Tailwind build setup.
 Run `npm run check:consumer` to build and test the packed library in a standalone React app.
 Use `npm run check:consumer -- --install-browser` to install Playwright Chromium for this check,
 or set `RITTICK_BROWSER_CHANNEL=msedge` to use an installed Edge browser.
-
-See the [UI release runbook](docs/ui/release.md) for candidate verification and publication.
 
 See the [UI package conventions](ARCHITECTURE.md#ui-package-conventions--ui-007) for source layout,
 public exports, and visual styles. Follow roadmap status in [PROGRESS.md](PROGRESS.md).

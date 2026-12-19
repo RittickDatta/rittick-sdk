@@ -917,6 +917,7 @@ the approved toolchain.
   - Cyberpunk.
   - Neubrutalism.
 - Component documentation.
+- Full React component-suite and SSR consumer validation.
 
 ### Authentication package
 
@@ -931,10 +932,17 @@ will provide explicit entry points:
 Authentication implementation remains governed by
 the accepted authentication ADRs.
 
-### Planned authentication release infrastructure
+### Release infrastructure
 
-The authentication package will have its own versioning, workflow and
-package-specific release gates when those surfaces exist.
+Not yet implemented:
+
+- CI compatibility matrix.
+- Changesets and independent release workflows.
+- Trusted npm publishing.
+- Full packed-consumer release validation.
+- Production release automation.
+
+No package is approved for publication at this stage.
 
 ### Toast and Toaster — UI-050
 
@@ -963,17 +971,3 @@ It checks keyboard focus, pending and retry states, reduced motion, portal
 theme inheritance, and scoped axe rules. Windows Chromium snapshots track
 the error state for each combination. The existing component suites cover
 isolated behaviors, forced colors, and React 19 hydration.
-
-### UI package release — UI-053
-
-UI has its own SemVer version, Changesets configuration, and release
-workflow. CI packs on Windows, checks the inventory and records the source
-commit and archive integrity. The same candidate is tested on Node 22 and
-24 in a clean React 19 consumer, including browser hydration of server-rendered
-markup. Windows Chromium compares the existing snapshots. Representative
-feedback flows also run in Firefox and WebKit.
-
-Publication uses a manually dispatched main-branch run after candidate
-validation and owner approval in the protected npm environment. The release
-workflow sends the tested archive to npm and a separate job confirms the
-registry integrity and installed exports. See the [release runbook](docs/ui/release.md).

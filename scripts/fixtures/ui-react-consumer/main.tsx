@@ -73,6 +73,7 @@ import type { ResolvedColorMode, VisualStyle } from "@rittick/ui";
 import "@rittick/ui/styles.css";
 import { useState } from "react";
 import type { CSSProperties } from "react";
+import { createRoot } from "react-dom/client";
 
 const styles: readonly VisualStyle[] = [
   "claymorphism",
@@ -390,7 +391,7 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
   );
 }
 
-export function App() {
+function App() {
   const [mode, setMode] = useState<ResolvedColorMode>("light");
 
   return (
@@ -401,3 +402,7 @@ export function App() {
     </ThemeProvider>
   );
 }
+
+const root = document.getElementById("root");
+if (!root) throw new Error("Missing consumer root");
+createRoot(root).render(<App />);
