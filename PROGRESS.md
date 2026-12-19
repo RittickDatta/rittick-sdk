@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **45**
+- Completed: **46**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **149**
-- Overall completion: **23.08%**
+- Planned: **148**
+- Overall completion: **23.59%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-042 — Implement SegmentedControl and RatingInput**
-- Current active story: **UI-043 — Implement OTPInput and TagInput**
-- Next eligible after UI-043 completion: **UI-044 — Implement form integration examples with React Hook Form and Zod**
+- Last completed story: **UI-043 — Implement OTPInput and TagInput**
+- Current active story: **UI-044 — Implement form integration examples with React Hook Form and Zod**
+- Next eligible after UI-044 completion: **UI-045 — Complete form tests, visual-style validation and release readiness**
 
 ## Story summary
 
@@ -68,7 +68,8 @@
 | UI-040  | Implement Combobox and MultiSelect                                             | Completed |
 | UI-041  | Implement Slider and RangeSlider                                               | Completed |
 | UI-042  | Implement SegmentedControl and RatingInput                                     | Completed |
-| UI-043  | Implement OTPInput and TagInput                                                | Verified  |
+| UI-043  | Implement OTPInput and TagInput                                                | Completed |
+| UI-044  | Implement form integration examples with React Hook Form and Zod               | Verified  |
 
 ---
 
@@ -856,10 +857,18 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-043 — Implement OTPInput and TagInput
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added numeric text code entry and editable tags with repeated form values.
 - All 144 unit and server-rendering tests and all 77 Chromium tests passed. The package and packed React consumer checks passed.
+- PR #48 merged at `4fca79d6860532a8817e94171c56326eeb15fdb6`, matching implementation `faf8a6a81a2d299d45e6f2ea2311b156a18d2d4f`.
+
+## UI-044 — Implement form integration examples with React Hook Form and Zod
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added a Storybook project form demonstrating `register`, `Controller`, and schema validation.
+- All 144 unit and server-rendering tests and all 78 Chromium tests passed. The package and packed React consumer checks passed.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -902,6 +911,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-044 — Implement form integration examples with React Hook Form and Zod**, after UI-043 is merged and verified.
+**UI-045 — Complete form tests, visual-style validation and release readiness**, after UI-044 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.
