@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **51**
+- Completed: **52**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **144**
-- Overall completion: **26.15%**
+- Planned: **143**
+- Overall completion: **26.67%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-048`
-- Current active story: `UI-049` (verified, awaiting merge)
-- Next eligible after UI-049 completion: `UI-050`
-- Latest verified story merge: `8dbb14ea6e6ab0d9edcbe289c0f417683268c222`
+- Last completed story: `UI-049`
+- Current active story: `UI-050` (verified, awaiting merge)
+- Next eligible after UI-050 completion: `UI-051`
+- Latest verified story merge: `242ee8bb761e95d7d2a214cd13e6c943c5dc0348`
 
 ---
 
@@ -3054,7 +3054,7 @@ Completion becomes effective on verified merge of the story PR.
 
 ## UI-049 — Implement Tabs
 
-**Status: Verified, awaiting owner merge and confirmation.** Branch `49/rittick-sdk/ui/implement-tabs` starts at `8dbb14ea6e6ab0d9edcbe289c0f417683268c222`. Added `@radix-ui/react-tabs@1.2.6`.
+**Status: Completed.** [PR #54](https://github.com/RittickDatta/rittick-sdk/pull/54) merged on 2026-12-19 at `242ee8bb761e95d7d2a214cd13e6c943c5dc0348`. Its tree matches verified implementation `c9cb12ce4f3c24702e6b2d81d3c22a75f0a6d176`. Local main was fast-forwarded. Branch `49/rittick-sdk/ui/implement-tabs` starts at `8dbb14ea6e6ab0d9edcbe289c0f417683268c222`. Added `@radix-ui/react-tabs@1.2.6`.
 
 Tabs adds controlled and uncontrolled selection, labeled tablists, disabled tabs,
 horizontal and vertical orientation, automatic and manual activation, and a
@@ -3084,4 +3084,47 @@ with a separate port to avoid an existing Vite preview lock. Rerun
 `npm run check:consumer` and `npm run test:visual` after review fixes.
 Full Firefox and WebKit regression suites, manual assistive-technology review,
 and packed SSR hydration were outside the story verification.
+Completion becomes effective on verified merge of the story PR.
+
+## UI-050 — Implement Toast and Toaster
+
+**Status: Verified, awaiting owner merge and confirmation.** Branch
+`50/rittick-sdk/ui/implement-toast-and-toaster` starts at
+`242ee8bb761e95d7d2a214cd13e6c943c5dc0348`, the confirmed merge of UI-049.
+
+Adds `@radix-ui/react-toast@1.3.6`, a configurable themed viewport, and
+composable notification content and controls. Uses the existing ADR-008 portal
+and surface recipe. See [Toast and Toaster usage](docs/ui/toast.md).
+
+Lint, formatting, typecheck, workspace validation, the library and Storybook builds, and
+package validation passed on Node 24.16.0 and npm 12.2.0. The 160-test Vitest
+coverage suite passed on Node 24.16.0 and Node 22.13.0, including 155
+regressions, with 98.67% line and 93.09% branch coverage. The toast suite covers
+stacking, independent dismissal, controlled state, actions, timer suspension
+and resumption, nested themes, a delayed custom host, and React hydration.
+An initial hydration assertion ran before the toast's viewport mount, and the
+updated test waits for the toast content. The package check initially flagged
+omissions in the expected files and CSS selectors, which were corrected.
+
+The Toast browser suite passed nine cases across Chromium, Firefox, and WebKit.
+It covers scoped axe checks and all six styles in light and dark modes, Windows
+Chromium visual snapshots, 320px reflow, keyboard dismissal and actions,
+forced colors, reduced motion, and live-region markup. An initial keyboard
+test skipped the toast itself in the tab order, which the updated test verifies.
+The default browser command hit an existing Vite preview lock. The passing
+runs used the built Storybook and a temporary config on a separate port.
+The full Chromium suite passed all 95 cases, including 92 regressions.
+
+The packed consumer passed on Node 24.16.0 and 22.13.0 with Chromium
+160.0.8195.19, verifying public exports, compiled viewport styling, and
+interactive dismissal. The Node 24 run produced a 180-file tarball with SHA-256
+`5784ba805b7b3495db64a90c38cc8bfea675f88bb7718b370e7ea56dda40f204`.
+Vite emitted Radix module-directive warnings.
+`npm audit --omit=dev --audit-level=moderate` found zero vulnerabilities.
+
+After review changes, rerun `npm run test:coverage`, `npm run build`,
+`npm run check:package`, `npm run check:consumer`, `npm run test:visual`,
+and `npm run test:visual -- scripts/visual/toast.spec.mjs --browser=all`
+on this branch. Full Firefox and WebKit regression suites, packed SSR hydration,
+and manual assistive-technology review remain release validation work.
 Completion becomes effective on verified merge of the story PR.

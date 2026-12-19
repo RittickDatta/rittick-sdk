@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **51**
+- Completed: **52**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **144**
-- Overall completion: **26.15%**
+- Planned: **143**
+- Overall completion: **26.67%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-048 — Implement Dialog**
-- Current active story: **UI-049 — Implement Tabs**
-- Next eligible after UI-049 completion: **UI-050 — Implement Toast and Toaster**
+- Last completed story: **UI-049 — Implement Tabs**
+- Current active story: **UI-050 — Implement Toast and Toaster**
+- Next eligible after UI-050 completion: **UI-051 — Create feedback and overlay integration examples**
 
 ## Story summary
 
@@ -74,7 +74,8 @@
 | UI-046  | Implement Alert                                                                | Completed |
 | UI-047  | Implement Spinner                                                              | Completed |
 | UI-048  | Implement Dialog                                                               | Completed |
-| UI-049  | Implement Tabs                                                                 | Verified  |
+| UI-049  | Implement Tabs                                                                 | Completed |
+| UI-050  | Implement Toast and Toaster                                                    | Verified  |
 
 ---
 
@@ -919,10 +920,21 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-049 — Implement Tabs
 
-**Status: Verified, awaiting owner merge and confirmation.** See [Tabs usage](docs/ui/tabs.md).
+**Status: Completed.** [PR #54](https://github.com/RittickDatta/rittick-sdk/pull/54) merged on 2026-12-19 at `242ee8bb761e95d7d2a214cd13e6c943c5dc0348`. Its tree matches verified implementation `c9cb12ce4f3c24702e6b2d81d3c22a75f0a6d176`. Local main was fast-forwarded. See [Tabs usage](docs/ui/tabs.md).
 
 - Passed 155 unit and server-rendering tests on Node 22 and 24, 92 Chromium
   cases, six targeted cross-browser cases, and both packed consumer runs.
+- Completion becomes effective on verified merge of the story PR.
+
+## UI-050 — Implement Toast and Toaster
+
+**Status: Verified, awaiting owner merge and confirmation.** See [Toast and Toaster usage](docs/ui/toast.md).
+
+- Adds themed notifications with controlled or uncontrolled state, timing,
+  accessible announcements, keyboard dismissal, actions and a configurable
+  portal host.
+- Passed 160 Vitest cases on Node 22 and 24, 95 Chromium cases, nine targeted
+  browser cases, and both packed React consumer runs.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -965,6 +977,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-050 — Implement Toast and Toaster**, after UI-049 is merged and verified.
+**UI-051 — Create feedback and overlay integration examples**, after UI-050 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

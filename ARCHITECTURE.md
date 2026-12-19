@@ -943,3 +943,14 @@ Not yet implemented:
 - Production release automation.
 
 No package is approved for publication at this stage.
+
+### Toast and Toaster — UI-050
+
+`Toaster` owns a Radix notification viewport in the shared SSR-safe themed
+portal. Its body host can be replaced by a consumer-supplied container.
+`Toast` applies its declaration-site theme and per-toast visual style to the
+shared surface recipe. Semantic accents use the existing theme tokens across
+all six visual styles. Radix handles stacking, live announcements, timeouts,
+pause and resume, keyboard access, and dismissal. Consumers own notification
+state and can compose title, description, action, and dismissal controls.
+See [Toast and Toaster usage](docs/ui/toast.md).
