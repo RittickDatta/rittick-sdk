@@ -459,6 +459,14 @@ try {
         ["to", "8"],
       ],
     );
+    const alert = page.getByRole("status").filter({ hasText: "Display preferences saved." });
+    assert.equal(
+      await alert.evaluate(
+        (element) => globalThis.getComputedStyle(element).borderInlineStartWidth,
+      ),
+      "4px",
+    );
+
     const feedback = page.getByRole("form", { name: "Display feedback" });
     await feedback.getByRole("radio", { name: "List", exact: true }).press("ArrowRight");
     await feedback.getByRole("radio", { name: "4 of 5 stars" }).click();

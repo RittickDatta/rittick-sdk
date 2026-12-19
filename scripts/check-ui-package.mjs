@@ -61,6 +61,9 @@ const actualFiles = readdirSync(fileURLToPath(distDirectory)).sort();
 assert.deepEqual(actualFiles, expectedFiles, "Unexpected files in the UI-003 build output");
 const componentFiles = readdirSync(fileURLToPath(new URL("components/", distDirectory))).sort();
 assert.deepEqual(componentFiles, [
+  "alert.d.ts",
+  "alert.js",
+  "alert.js.map",
   "aspect-ratio.d.ts",
   "aspect-ratio.js",
   "aspect-ratio.js.map",
@@ -318,6 +321,10 @@ assert.deepEqual(
     "[data-rittick-field-error]",
     "[data-rittick-input]",
     "[data-rittick-select]",
+    "[data-rittick-alert]",
+    "[data-rittick-alert=danger]",
+    "[data-rittick-alert=success]",
+    "[data-rittick-alert=warning]",
     "[data-rittick-tag-input]",
     "[data-rittick-tag-input]>[data-rittick-input]",
     "[data-rittick-tag-list]",
@@ -406,6 +413,7 @@ assert.ok(sourceMap.sources.includes("../src/index.ts"));
 const publicModule = await import("@rittick/ui");
 
 assert.deepEqual(Object.keys(publicModule).sort(), [
+  "Alert",
   "AspectRatio",
   "Avatar",
   "AvatarGroup",
@@ -536,6 +544,7 @@ for (const component of [
   "spacer",
   "stack",
   "switch",
+  "alert",
   "tag-input",
   "text",
   "textarea",

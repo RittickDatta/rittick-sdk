@@ -116,3 +116,5 @@ export { OTPInput } from "./components/otp-input.js";
 export type { OTPInputProps } from "./components/otp-input.js";
 export { TagInput } from "./components/tag-input.js";
 export type { TagInputProps } from "./components/tag-input.js";
+export { Alert } from "./components/alert.js";
+export type { AlertProps, AlertTone } from "./components/alert.js";

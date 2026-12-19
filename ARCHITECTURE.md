@@ -822,6 +822,12 @@ Windows Chromium baselines capture the two validation galleries. The form
 milestone uses the existing packed React consumer gate. The full publication
 gates remain governed by ADR-009 and ADR-010.
 
+### Alert — UI-046
+
+Alert presents inline feedback using the themed surface recipe and a semantic
+accent for each tone. It accepts a component visual-style override and native
+div props, including optional live-region roles. See [Alert](docs/ui/alert.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

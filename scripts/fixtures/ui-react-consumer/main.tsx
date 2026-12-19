@@ -1,4 +1,5 @@
 import {
+  Alert,
   Blockquote,
   Box,
   Button,
@@ -324,6 +325,9 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
           upperName="to"
         />
       </form>
+      <Alert tone="success" role="status">
+        Display preferences saved.
+      </Alert>
       <form aria-label="Display feedback">
         <SegmentedControl
           legend="Layout"

@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **29**
+- Completed: **48**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **165**
-- Overall completion: **14.87%**
+- Planned: **146**
+- Overall completion: **24.62%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-026`
-- Current active story: `UI-027` (verified, awaiting merge)
-- Next eligible after UI-027 completion: `UI-028`
-- Latest verified story merge: `3835181542969eb08af445fdbfd5f1fd1c29bc6f`
+- Last completed story: `UI-045`
+- Current active story: `UI-046` (verified, awaiting merge)
+- Next eligible after UI-046 completion: `UI-047`
+- Latest verified story merge: `8f610ca3cc080c53ef4f2c0c64571d011b0fb26e`
 
 ---
 
@@ -2906,7 +2906,7 @@ Rerun these checks after review fixes on the same branch and pull request.
 
 ## UI-045 — Complete form tests, visual-style validation and release readiness
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** [PR #50](https://github.com/RittickDatta/rittick-sdk/pull/50) merged on 2026-12-19 at `8f610ca3cc080c53ef4f2c0c64571d011b0fb26e`. Its tree matches implementation `4e9d731d1ed748fd2fec061f81940f8f0677bf28`. Local main was fast-forwarded. The completed count is 48.
 
 Branch `45/rittick-sdk/ui/complete-form-validation-and-release-readiness`
 starts at `33d47bfe812dc5a44d4044b074d39033f12f9092`, the verified UI-044 merge.
@@ -2942,3 +2942,36 @@ The full Firefox and WebKit regression suites, automated axe scan, manual
 assistive-technology review, and packed SSR hydration were outside this
 milestone's run. Publication requires the full release gates in ADR-009 and
 ADR-010. Apply review fixes to the same branch and pull request.
+
+## UI-046 — Implement Alert
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `46/rittick-sdk/ui/implement-alert` starts at
+`8f610ca3cc080c53ef4f2c0c64571d011b0fb26e`, the verified UI-045 merge.
+
+Alert uses the existing themed surface recipe with four accents and optional
+native live-region roles. See [Alert](docs/ui/alert.md). No dependencies changed.
+
+Lint, format, workspace validation, typecheck, library build, Storybook build,
+and package validation passed on Node 24.16.0 and npm 12.2.0.
+Coverage passed all 147 unit and server-rendering tests on Node 24.16.0 and
+22.13.0, including 144 regressions, with 98.59% line and 92.91% branch coverage.
+
+The full Chromium suite passed all 85 tests, including 83 regressions. The two
+targeted Alert cases also passed in Chromium, Firefox, and WebKit and cover
+six styles, both modes, forced colors, reduced motion and 320px reflow.
+The browser runs used the existing Playwright configuration with a temporary
+port override to work around an occupied preview port and Vite lock.
+
+The packed React consumer passed on Node 24 and 22 and verified the Alert
+export and compiled CSS in Chromium 160.0.8195.19. The 168-file tarball SHA-256
+was `bde80d1d6e808a2f3d64e6e569b5cf2efad68ce0764b21f9892d8b900bd911ce`.
+`npm audit --omit=dev --audit-level=moderate` reported zero vulnerabilities.
+
+Rerun `npm run test:coverage`, `npm run test:visual`,
+`npm run test:visual -- scripts/visual/alert.spec.mjs --browser=all`,
+`npm run check:package`, and `npm run check:consumer` after review fixes
+on this branch. Full Firefox and WebKit regressions, automated axe scanning,
+manual assistive-technology testing, and packed SSR hydration were outside
+this story's verification. Completion becomes effective on verified merge.
