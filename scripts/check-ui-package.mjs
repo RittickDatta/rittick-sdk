@@ -7,7 +7,8 @@ const packageRoot = new URL("../packages/ui/", import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL("package.json", packageRoot), "utf8"));
 
 assert.equal(manifest.name, "@rittick/ui");
-assert.equal(manifest.private, true);
+assert.equal(manifest.private, undefined);
+assert.equal(manifest.publishConfig.access, "public");
 assert.equal(manifest.type, "module");
 assert.equal(manifest.engines.node, "^22 || ^24");
 
@@ -26,7 +27,7 @@ assert.equal(manifest.main, manifest.exports["."].import);
 
 assert.equal(manifest.types, manifest.exports["."].types);
 
-assert.deepEqual(manifest.files, ["dist"]);
+assert.deepEqual(manifest.files, ["dist", "CHANGELOG.md"]);
 assert.deepEqual(manifest.sideEffects, ["**/*.css"]);
 
 assert.equal(manifest.peerDependencies.react, "^19.0.0");
