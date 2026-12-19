@@ -806,6 +806,13 @@ OTPInput is a single numeric-text input that normalizes code entry.
 TagInput keeps the edit draft separate from committed, repeated form values.
 Both compose the themed Input. See [OTPInput and TagInput](docs/ui/otp-input-and-tag-input.md).
 
+### Form integration examples — UI-044
+
+The Storybook project form uses React Hook Form to register a native Input and
+control TagInput, with Zod validation and Field error associations. React Hook
+Form, Zod, and the resolver are development dependencies for the example.
+See [React Hook Form and Zod](docs/ui/form-integration.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

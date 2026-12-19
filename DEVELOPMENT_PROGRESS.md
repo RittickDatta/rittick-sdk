@@ -2850,7 +2850,7 @@ Node 22, Firefox, WebKit, and broader release checks were outside this run.
 
 ## UI-043 — Implement OTPInput and TagInput
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** PR #48 merged at `4fca79d6860532a8817e94171c56326eeb15fdb6`. Its tree matches implementation `faf8a6a81a2d299d45e6f2ea2311b156a18d2d4f`. Local main was fast-forwarded. The completed count is 46.
 
 Branch `43/rittick-sdk/ui/implement-otp-input-and-tag-input` starts at
 `b96a70d8128d0b4f5ef655a07fb210937cc8dba6`, the verified UI-042 merge.
@@ -2875,3 +2875,28 @@ Node 22, Firefox, WebKit, and broader release checks were outside this run.
 
 Rerun `npm run test:coverage`, `npm run test:visual`, and
 `npm run check:consumer` to reproduce. Apply review fixes to the same PR.
+
+## UI-044 — Implement form integration examples with React Hook Form and Zod
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `44/rittick-sdk/ui/implement-react-hook-form-and-zod-examples` starts at
+`4fca79d6860532a8817e94171c56326eeb15fdb6`, the verified UI-043 merge.
+Completion becomes effective on verified merge of the story PR.
+
+The [Storybook form integration guide](docs/ui/form-integration.md) shows a
+registered Input and controlled TagInput with schema validation. Added pinned
+development dependencies `react-hook-form@7.94.0`, `zod@4.6.7`, and
+`@hookform/resolvers@7.0.22`.
+
+On Node 24.16.0 and npm 12.2.0, lint, formatting, workspace validation,
+typecheck, and both builds passed. `npm run test:coverage` passed all 144
+unit and SSR tests with 98.58% line and 92.89% branch coverage.
+`npm run test:visual` passed all 78 Chromium tests, including 77 regressions.
+The acceptance case checks error association, focus, trimmed submission, and reset.
+`npm run check:package` and `npm run check:consumer` passed. Chromium
+160.0.8195.19 verified the packed React consumer using the same 165-file archive
+SHA-256 as UI-043, `567dae7d95c4c2556eb4be872fa5518e493217dcb0660714be70381582dda577`.
+Node 22, Firefox, WebKit, and broader release checks were outside this run.
+
+Rerun these checks after review fixes on the same branch and pull request.
