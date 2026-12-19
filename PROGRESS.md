@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **52**
+- Completed: **53**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **143**
-- Overall completion: **26.67%**
+- Planned: **142**
+- Overall completion: **27.18%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-049 — Implement Tabs**
-- Current active story: **UI-050 — Implement Toast and Toaster**
-- Next eligible after UI-050 completion: **UI-051 — Create feedback and overlay integration examples**
+- Last completed story: **UI-050 — Implement Toast and Toaster**
+- Current active story: **UI-051 — Create feedback and overlay integration examples**
+- Next eligible after UI-051 completion: **UI-052 — Complete component, accessibility, theme and visual-style testing**
 
 ## Story summary
 
@@ -75,7 +75,8 @@
 | UI-047  | Implement Spinner                                                              | Completed |
 | UI-048  | Implement Dialog                                                               | Completed |
 | UI-049  | Implement Tabs                                                                 | Completed |
-| UI-050  | Implement Toast and Toaster                                                    | Verified  |
+| UI-050  | Implement Toast and Toaster                                                    | Completed |
+| UI-051  | Create feedback and overlay integration examples                               | Verified  |
 
 ---
 
@@ -928,13 +929,23 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-050 — Implement Toast and Toaster
 
-**Status: Verified, awaiting owner merge and confirmation.** See [Toast and Toaster usage](docs/ui/toast.md).
+**Status: Completed.** [PR #55](https://github.com/RittickDatta/rittick-sdk/pull/55) merged on 2026-12-19 at `b769b7b3e440fa200dffad362f5dcafb7e543849`. Its tree matches verified implementation `852e82fd47f009b20ca501c81f2dd90fc479d4fa`. See [Toast and Toaster usage](docs/ui/toast.md).
 
 - Adds themed notifications with controlled or uncontrolled state, timing,
   accessible announcements, keyboard dismissal, actions and a configurable
   portal host.
 - Passed 160 Vitest cases on Node 22 and 24, 95 Chromium cases, nine targeted
   browser cases, and both packed React consumer runs.
+- Completion took effect on verified merge of PR #55.
+
+## UI-051 — Create feedback and overlay integration examples
+
+**Status: Verified, awaiting owner merge and confirmation.**
+See [Feedback and overlay integration](docs/ui/feedback-and-overlay.md).
+
+- Storybook demonstrates keyboard review and cancellation, pending feedback,
+  inline failure and retry, and a dismissible success notification.
+- Both example flows passed in Chromium, Firefox, and WebKit.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -977,6 +988,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-051 — Create feedback and overlay integration examples**, after UI-050 is merged and verified.
+**UI-052 — Complete component, accessibility, theme and visual-style testing**, after UI-051 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

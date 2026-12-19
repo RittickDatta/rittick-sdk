@@ -954,3 +954,10 @@ all six visual styles. Radix handles stacking, live announcements, timeouts,
 pause and resume, keyboard access, and dismissal. Consumers own notification
 state and can compose title, description, action, and dismissal controls.
 See [Toast and Toaster usage](docs/ui/toast.md).
+
+### Feedback and overlay integration examples — UI-051
+
+The [Storybook examples](docs/ui/feedback-and-overlay.md) compose Alert, Spinner,
+Dialog, Tabs, and Toast using public UI APIs. A single ThemeProvider supplies the
+theme to both the dialog portal and the toaster. The example owns the
+simulated save state and keeps the toaster mounted when the dialog closes.
