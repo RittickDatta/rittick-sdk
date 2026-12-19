@@ -813,6 +813,15 @@ control TagInput, with Zod validation and Field error associations. React Hook
 Form, Zod, and the resolver are development dependencies for the example.
 See [React Hook Form and Zod](docs/ui/form-integration.md).
 
+### Form validation and release checks — UI-045
+
+The form example uses the existing Storybook gallery to test independent forms
+across six visual styles in light and dark modes. Playwright verifies keyboard
+validation, accessible error associations, narrow reflow, and reset behavior.
+Windows Chromium baselines capture the two validation galleries. The form
+milestone uses the existing packed React consumer gate. The full publication
+gates remain governed by ADR-009 and ADR-010.
+
 ## Toolchain baseline
 
 ### UI test tooling
