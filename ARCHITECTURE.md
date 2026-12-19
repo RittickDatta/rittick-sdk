@@ -838,6 +838,13 @@ div props, including optional live-region roles. See [Alert](docs/ui/alert.md).
 - Coverage measures UI source with ADR-010 thresholds of 80% for lines and branches. Declarations, tests, and stories are excluded. Tests cover the internal token and color-mode modules.
 - The root typecheck includes the test suite and Vitest configuration through a separate strict TypeScript project. The production build and package allowlist exclude the test tooling.
 
+### Spinner — UI-047
+
+`Spinner` is a CSS-driven loading indicator with three sizes that uses the
+resolved theme foreground and shared motion-preference rules. A supplied label
+exposes a status region. Without a label, the ring is decorative. Reduced motion
+keeps the ring static, and forced colors use the system text color.
+
 ### Package runtime compatibility
 
 - Supported Node.js release lines: 22.x and 24.x.

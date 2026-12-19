@@ -184,6 +184,9 @@ assert.deepEqual(componentFiles, [
   "spacer.d.ts",
   "spacer.js",
   "spacer.js.map",
+  "spinner.d.ts",
+  "spinner.js",
+  "spinner.js.map",
   "stack.d.ts",
   "stack.js",
   "stack.js.map",
@@ -236,8 +239,10 @@ const stylesheet = readFileSync(cssUrl, "utf8")
   .replace(/\/\*[\s\S]*?\*\//gu, "")
   .trim();
 assert.doesNotMatch(stylesheet, /@(?:import|apply|theme|variant)\b/u);
+const spinnerKeyframes = /@keyframes rittick-spinner-rotate\s*\{\s*to\s*\{[^{}]+\}\s*\}/u;
+assert.match(stylesheet, spinnerKeyframes);
 const selectors = new Set(
-  [...stylesheet.matchAll(/([^{}]+)\{/gu)]
+  [...stylesheet.replace(spinnerKeyframes, "").matchAll(/([^{}]+)\{/gu)]
     .map(([, selector]) => selector.trim().replace(/["']/gu, ""))
     .filter((selector) => !selector.startsWith("@"))
     .flatMap((selector) => selector.split(",")),
@@ -325,6 +330,9 @@ assert.deepEqual(
     "[data-rittick-alert=danger]",
     "[data-rittick-alert=success]",
     "[data-rittick-alert=warning]",
+    "[data-rittick-spinner]",
+    "[data-rittick-spinner=lg]",
+    "[data-rittick-spinner=sm]",
     "[data-rittick-tag-input]",
     "[data-rittick-tag-input]>[data-rittick-input]",
     "[data-rittick-tag-list]",
@@ -461,6 +469,7 @@ assert.deepEqual(Object.keys(publicModule).sort(), [
   "Separator",
   "Slider",
   "Spacer",
+  "Spinner",
   "Stack",
   "Switch",
   "TagInput",
@@ -545,6 +554,7 @@ for (const component of [
   "stack",
   "switch",
   "alert",
+  "spinner",
   "tag-input",
   "text",
   "textarea",
