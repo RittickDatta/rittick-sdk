@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
+import { VisualStyleShowcase } from "../.storybook/visual-style-showcase.js";
 import { Button, Field, Input, TagInput, Text, VStack } from "./index.js";
 
 const projectSchema = z.object({
@@ -12,6 +13,7 @@ const projectSchema = z.object({
 
 function ProjectForm() {
   const [project, setProject] = useState<z.output<typeof projectSchema>>();
+  const [resetCount, setResetCount] = useState(0);
   const { control, formState, handleSubmit, register, reset } = useForm({
     resolver: zodResolver(projectSchema),
     defaultValues: { name: "", tags: [] },
@@ -24,6 +26,7 @@ function ProjectForm() {
       onReset={(event) => {
         event.preventDefault();
         reset();
+        setResetCount((count) => count + 1);
         setProject(undefined);
       }}
     >
@@ -43,6 +46,7 @@ function ProjectForm() {
             >
               {(props) => (
                 <TagInput
+                  key={resetCount}
                   {...props}
                   name={field.name}
                   ref={field.ref}
@@ -73,3 +77,11 @@ const meta = {
 
 export default meta;
 export const ReactHookFormAndZod: StoryObj<typeof meta> = {};
+
+export const Light: StoryObj<typeof meta> = {
+  render: () => <VisualStyleShowcase colorMode="light" renderExample={() => <ProjectForm />} />,
+};
+
+export const Dark: StoryObj<typeof meta> = {
+  render: () => <VisualStyleShowcase colorMode="dark" renderExample={() => <ProjectForm />} />,
+};

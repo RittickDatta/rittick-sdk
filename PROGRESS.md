@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **46**
+- Completed: **47**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **148**
-- Overall completion: **23.59%**
+- Planned: **147**
+- Overall completion: **24.10%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-043 — Implement OTPInput and TagInput**
-- Current active story: **UI-044 — Implement form integration examples with React Hook Form and Zod**
-- Next eligible after UI-044 completion: **UI-045 — Complete form tests, visual-style validation and release readiness**
+- Last completed story: **UI-044 — Implement form integration examples with React Hook Form and Zod**
+- Current active story: **UI-045 — Complete form tests, visual-style validation and release readiness**
+- Next eligible after UI-045 completion: **UI-046 — Implement Alert**
 
 ## Story summary
 
@@ -69,7 +69,8 @@
 | UI-041  | Implement Slider and RangeSlider                                               | Completed |
 | UI-042  | Implement SegmentedControl and RatingInput                                     | Completed |
 | UI-043  | Implement OTPInput and TagInput                                                | Completed |
-| UI-044  | Implement form integration examples with React Hook Form and Zod               | Verified  |
+| UI-044  | Implement form integration examples with React Hook Form and Zod               | Completed |
+| UI-045  | Complete form tests, visual-style validation and release readiness             | Verified  |
 
 ---
 
@@ -865,10 +866,19 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-044 — Implement form integration examples with React Hook Form and Zod
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.**
 
 - Added a Storybook project form demonstrating `register`, `Controller`, and schema validation.
 - All 144 unit and server-rendering tests and all 78 Chromium tests passed. The package and packed React consumer checks passed.
+- [PR #49](https://github.com/RittickDatta/rittick-sdk/pull/49) merged at `33d47bfe812dc5a44d4044b074d39033f12f9092`, with the same tree as implementation `11f652dbf0f345f01b8f103187ab7be288f15a8c`.
+
+## UI-045 — Complete form tests, visual-style validation and release readiness
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Form validation, focus, submission, and reset passed across six styles in
+  both modes in Chromium, Firefox, and WebKit. The Windows Chromium
+  screenshots and the packed React consumer checks passed.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -911,6 +921,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-045 — Complete form tests, visual-style validation and release readiness**, after UI-044 is merged and verified.
+**UI-046 — Implement Alert**, after UI-045 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

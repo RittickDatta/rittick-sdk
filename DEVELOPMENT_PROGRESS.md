@@ -2878,7 +2878,10 @@ Rerun `npm run test:coverage`, `npm run test:visual`, and
 
 ## UI-044 — Implement form integration examples with React Hook Form and Zod
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** [PR #49](https://github.com/RittickDatta/rittick-sdk/pull/49)
+merged on 2026-12-19 at `33d47bfe812dc5a44d4044b074d39033f12f9092`.
+Its tree matches implementation `11f652dbf0f345f01b8f103187ab7be288f15a8c`.
+Local main was fast-forwarded. The completed count is 47.
 
 Branch `44/rittick-sdk/ui/implement-react-hook-form-and-zod-examples` starts at
 `4fca79d6860532a8817e94171c56326eeb15fdb6`, the verified UI-043 merge.
@@ -2900,3 +2903,42 @@ SHA-256 as UI-043, `567dae7d95c4c2556eb4be872fa5518e493217dcb0660714be70381582dd
 Node 22, Firefox, WebKit, and broader release checks were outside this run.
 
 Rerun these checks after review fixes on the same branch and pull request.
+
+## UI-045 — Complete form tests, visual-style validation and release readiness
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+Branch `45/rittick-sdk/ui/complete-form-validation-and-release-readiness`
+starts at `33d47bfe812dc5a44d4044b074d39033f12f9092`, the verified UI-044 merge.
+Completion becomes effective on verified merge of the story PR.
+
+The Storybook gallery exercises error associations, focus on the invalid
+control, keyboard submission, normalized values, reset of committed tags and
+uncommitted text, and reflow at 320 CSS pixels. Windows Chromium compares two
+reviewed validation screenshots and verifies visible focus in forced colors
+with reduced motion. No dependencies or public package files changed.
+
+On Node 24.16.0 and npm 12.2.0, lint, formatting, workspace validation,
+typecheck, the library build, and the Storybook build passed.
+`npm run test:coverage` passed all 144 unit and SSR tests with 98.58% line
+and 92.89% branch coverage. `npm run test:visual` passed all 83 Chromium
+tests, including 78 regressions.
+`npm run test:visual -- scripts/visual/form-integration.spec.mjs --grep "form behavior" --browser=all`
+passed all six cases across Chromium, Firefox, and WebKit.
+
+`npm run check:package` and `npm run check:consumer` passed.
+The clean React fixture typechecked in Bundler and NodeNext modes and passed
+in Chromium 160.0.8195.19. The 165-file tarball SHA-256 was
+`567dae7d95c4c2556eb4be872fa5518e493217dcb0660714be70381582dda577`,
+which matches UI-044. `npm audit --omit=dev --audit-level=moderate`
+reported zero vulnerabilities.
+
+On Node 22.13.0, `npm run test:coverage` passed the same 144 tests and
+coverage thresholds. `npm run check:consumer` passed against a tarball
+with the same SHA-256 in Chromium 160.0.8195.19.
+
+See the [form release checks](docs/ui/form-integration.md) for rerun commands.
+The full Firefox and WebKit regression suites, automated axe scan, manual
+assistive-technology review, and packed SSR hydration were outside this
+milestone's run. Publication requires the full release gates in ADR-009 and
+ADR-010. Apply review fixes to the same branch and pull request.
