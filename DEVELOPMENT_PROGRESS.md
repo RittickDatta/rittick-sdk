@@ -3243,6 +3243,10 @@ and feedback integration specs passed all 42 cases, 14 each in Chromium,
 Firefox, and WebKit. The first sandboxed Playwright attempt lacked browser
 access. The successful runs used the installed host browser cache.
 
+The first hosted package job failed on a fresh checkout because the
+candidate directory's parent was missing. The pack script now creates
+parents while still requiring a fresh candidate directory.
+
 The same 53,232-byte tarball passed the clean React 19 consumer on both Node
 versions, with TypeScript 5.8.3 and 5.9.3 in NodeNext and Bundler modes.
 The tests checked CSS, React singleton resolution, selective bundling, SSR

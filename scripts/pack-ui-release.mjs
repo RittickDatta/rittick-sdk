@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
@@ -12,6 +12,7 @@ const npmCli = process.env.npm_execpath;
 assert.ok(npmCli, "Invoke with npm run pack:ui-release");
 assert.ok(process.argv[2], "Pass a new directory for the release candidate");
 const destination = resolve(process.argv[2]);
+mkdirSync(dirname(destination), { recursive: true });
 mkdirSync(destination);
 
 const result = JSON.parse(
