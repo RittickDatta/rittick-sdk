@@ -120,3 +120,12 @@ export { Alert } from "./components/alert.js";
 export type { AlertProps, AlertTone } from "./components/alert.js";
 export { Spinner } from "./components/spinner.js";
 export type { SpinnerProps, SpinnerSize } from "./components/spinner.js";
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "./components/dialog.js";
+export type { DialogContentProps, DialogProps } from "./components/dialog.js";

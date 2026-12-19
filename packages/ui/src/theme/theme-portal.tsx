@@ -6,8 +6,8 @@ import { useThemeScope } from "./theme-scope.js";
 
 interface ThemePortalProps {
   readonly children: ReactNode;
-  readonly container?: Element | DocumentFragment | null;
-  readonly visualStyle?: VisualStyle;
+  readonly container?: Element | DocumentFragment | null | undefined;
+  readonly visualStyle?: VisualStyle | undefined;
 }
 
 function subscribe() {

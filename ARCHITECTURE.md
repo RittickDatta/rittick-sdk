@@ -828,6 +828,14 @@ Alert presents inline feedback using the themed surface recipe and a semantic
 accent for each tone. It accepts a component visual-style override and native
 div props, including optional live-region roles. See [Alert](docs/ui/alert.md).
 
+### Dialog — UI-048
+
+Dialog composes the pinned Radix Dialog primitive with the existing ThemePortal
+and themed surface CSS. Radix manages modal semantics, focus containment and
+restoration, dismissal, and scroll locking. ThemePortal preserves nested
+theme scope in the document body or a custom container and mounts the panel
+after hydration. See [Dialog](docs/ui/dialog.md).
+
 ## Toolchain baseline
 
 ### UI test tooling
