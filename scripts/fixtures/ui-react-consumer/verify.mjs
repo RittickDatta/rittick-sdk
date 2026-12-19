@@ -469,6 +469,19 @@ try {
         ["rating", "4"],
       ],
     );
+    const entries = page.getByRole("form", { name: "Entry examples" });
+    await entries.getByRole("textbox", { name: "Example code" }).fill("012-345");
+    const tags = entries.getByRole("textbox", { name: "Example tags" });
+    await tags.fill("UI");
+    await tags.press("Enter");
+    assert.deepEqual(
+      await entries.evaluate((element) => [...new globalThis.FormData(element).entries()]),
+      [
+        ["code", "012345"],
+        ["tag", "Docs"],
+        ["tag", "UI"],
+      ],
+    );
     assert.deepEqual(errors, []);
 
     console.log(`Packed React consumer passed in Chromium ${browser.version()}`);

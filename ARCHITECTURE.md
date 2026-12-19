@@ -800,6 +800,12 @@ labeled visual targets. Keyboard selection, validation, and submission
 follow native radios. RatingInput exposes a five-point numeric scale.
 See [SegmentedControl and RatingInput](docs/ui/segmented-control-and-rating-input.md).
 
+### OTPInput and TagInput — UI-043
+
+OTPInput is a single numeric-text input that normalizes code entry.
+TagInput keeps the edit draft separate from committed, repeated form values.
+Both compose the themed Input. See [OTPInput and TagInput](docs/ui/otp-input-and-tag-input.md).
+
 ## Toolchain baseline
 
 ### UI test tooling

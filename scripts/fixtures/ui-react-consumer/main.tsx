@@ -33,6 +33,8 @@ import {
   Link,
   MultiSelect,
   NumberInput,
+  OTPInput,
+  TagInput,
   PasswordInput,
   RadioGroup,
   RadioGroupItem,
@@ -333,6 +335,13 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
           defaultValue="list"
         />
         <RatingInput legend="Experience" name="rating" defaultValue={3} />
+      </form>
+      <form aria-label="Entry examples">
+        <Label>
+          Example code <OTPInput name="code" />
+        </Label>
+        <Label htmlFor="example-tags">Example tags</Label>
+        <TagInput id="example-tags" name="tag" defaultTags={["Docs"]} />
       </form>
     </main>
   );
