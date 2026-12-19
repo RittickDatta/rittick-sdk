@@ -3,21 +3,21 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **47**
+- Completed: **48**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **147**
-- Overall completion: **24.10%**
+- Planned: **146**
+- Overall completion: **24.62%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-044 — Implement form integration examples with React Hook Form and Zod**
-- Current active story: **UI-045 — Complete form tests, visual-style validation and release readiness**
-- Next eligible after UI-045 completion: **UI-046 — Implement Alert**
+- Last completed story: **UI-045 — Complete form tests, visual-style validation and release readiness**
+- Current active story: **UI-046 — Implement Alert**
+- Next eligible after UI-046 completion: **UI-047 — Implement Spinner**
 
 ## Story summary
 
@@ -70,7 +70,8 @@
 | UI-042  | Implement SegmentedControl and RatingInput                                     | Completed |
 | UI-043  | Implement OTPInput and TagInput                                                | Completed |
 | UI-044  | Implement form integration examples with React Hook Form and Zod               | Completed |
-| UI-045  | Complete form tests, visual-style validation and release readiness             | Verified  |
+| UI-045  | Complete form tests, visual-style validation and release readiness             | Completed |
+| UI-046  | Implement Alert                                                                | Verified  |
 
 ---
 
@@ -874,11 +875,21 @@ The owner merged [PR #13](https://github.com/RittickDatta/rittick-sdk/pull/13) i
 
 ## UI-045 — Complete form tests, visual-style validation and release readiness
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** [PR #50](https://github.com/RittickDatta/rittick-sdk/pull/50) merged on 2026-12-19 at `8f610ca3cc080c53ef4f2c0c64571d011b0fb26e`. Its tree matches implementation `4e9d731d1ed748fd2fec061f81940f8f0677bf28`.
 
 - Form validation, focus, submission, and reset passed across six styles in
   both modes in Chromium, Firefox, and WebKit. The Windows Chromium
   screenshots and the packed React consumer checks passed.
+- Completion becomes effective on verified merge of the story PR.
+
+## UI-046 — Implement Alert
+
+**Status: Verified, awaiting owner merge and confirmation.**
+
+- Added themed inline alerts with four tones and opt-in live-region roles.
+- Passed 147 unit and server-rendering tests on Node 22 and 24, 85 Chromium
+  tests, and six targeted cross-browser cases. The packed React consumer passed
+  on both Node versions.
 - Completion becomes effective on verified merge of the story PR.
 
 ## Implementation boundaries
@@ -921,6 +932,6 @@ Not yet implemented:
 
 ## Next story
 
-**UI-046 — Implement Alert**, after UI-045 is merged and verified.
+**UI-047 — Implement Spinner**, after UI-046 is merged and verified.
 
 See `DEVELOPMENT_PROGRESS.md` for detailed recovery instructions.

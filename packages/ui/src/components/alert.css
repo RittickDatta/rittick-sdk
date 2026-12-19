@@ -1,0 +1,25 @@
+[data-rittick-alert] {
+  --rittick-alert-accent: var(--rittick-focus, Highlight);
+  border-inline-start: 0.25rem solid var(--rittick-alert-accent);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--rittick-font-family, system-ui, sans-serif);
+}
+
+[data-rittick-alert="success"] {
+  --rittick-alert-accent: var(--rittick-success, CanvasText);
+}
+
+[data-rittick-alert="warning"] {
+  --rittick-alert-accent: var(--rittick-warning, CanvasText);
+}
+
+[data-rittick-alert="danger"] {
+  --rittick-alert-accent: var(--rittick-danger, CanvasText);
+}
+
+@media (forced-colors: active) {
+  [data-rittick-alert] {
+    border-inline-start-color: CanvasText;
+  }
+}
