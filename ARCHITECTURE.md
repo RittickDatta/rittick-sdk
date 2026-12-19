@@ -961,3 +961,13 @@ The [Storybook examples](docs/ui/feedback-and-overlay.md) compose Alert, Spinner
 Dialog, Tabs, and Toast using public UI APIs. A single ThemeProvider supplies the
 theme to both the dialog portal and the toaster. The example owns the
 simulated save state and keeps the toaster mounted when the dialog closes.
+
+### Component and visual verification — UI-052
+
+The feedback and overlay example uses the Storybook palette for its selected
+color mode. The Playwright suite exercises the composed Alert, Spinner,
+Dialog, Tabs, and Toast at 320px in all six styles and both color modes.
+It checks keyboard focus, pending and retry states, reduced motion, portal
+theme inheritance, and scoped axe rules. Windows Chromium snapshots track
+the error state for each combination. The existing component suites cover
+isolated behaviors, forced colors, and React 19 hydration.
