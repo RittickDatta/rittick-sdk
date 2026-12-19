@@ -5,17 +5,17 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **50**
+- Completed: **51**
 - Verified (awaiting completion): **1**
 - In progress: **0**
 - Blocked: **0**
-- Planned: **145**
-- Overall completion: **25.64%**
+- Planned: **144**
+- Overall completion: **26.15%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-047`
-- Current active story: `UI-048` (verified, awaiting merge)
-- Next eligible after UI-048 completion: `UI-049`
-- Latest verified story merge: `a07df342fc1c80f7b3b4c7aa0614f082664b0518`
+- Last completed story: `UI-048`
+- Current active story: `UI-049` (verified, awaiting merge)
+- Next eligible after UI-049 completion: `UI-050`
+- Latest verified story merge: `8dbb14ea6e6ab0d9edcbe289c0f417683268c222`
 
 ---
 
@@ -3013,7 +3013,7 @@ verification. Completion becomes effective on verified merge.
 
 ## UI-048 — Implement Dialog
 
-**Status: Verified, awaiting owner merge and confirmation.**
+**Status: Completed.** [PR #53](https://github.com/RittickDatta/rittick-sdk/pull/53) merged on 2026-12-19 at `8dbb14ea6e6ab0d9edcbe289c0f417683268c222`. Its tree matches implementation `e53beb43bd98fab98f680b1b5ae67410d794e595`. Local main was fast-forwarded.
 
 Branch `48/rittick-sdk/ui/implement-dialog` starts at
 `a07df342fc1c80f7b3b4c7aa0614f082664b0518`, the verified UI-047 merge.
@@ -3050,4 +3050,38 @@ fixes on the same branch and pull request. Use
 `npm run test:visual -- scripts/visual/dialog.spec.mjs --browser=all` for the
 Dialog matrix. Full Firefox and WebKit regressions, manual screen-reader
 review, and packed SSR hydration were outside this story's verification.
+Completion becomes effective on verified merge of the story PR.
+
+## UI-049 — Implement Tabs
+
+**Status: Verified, awaiting owner merge and confirmation.** Branch `49/rittick-sdk/ui/implement-tabs` starts at `8dbb14ea6e6ab0d9edcbe289c0f417683268c222`. Added `@radix-ui/react-tabs@1.2.6`.
+
+Tabs adds controlled and uncontrolled selection, labeled tablists, disabled tabs,
+horizontal and vertical orientation, automatic and manual activation, and a
+theme override. See [Tabs usage](docs/ui/tabs.md).
+
+On Node 24.16.0 and npm 12.2.0, lint, workspace validation, typecheck,
+library build, Storybook build, and package validation passed.
+Coverage passed 155 tests, including 153 regressions, with 98.64% line and
+93.05% branch coverage. The same coverage suite passed with Node 22.13.0.
+The packed React consumer passed on Node 24 and 22 in Chromium 160.0.8195.19
+and checked the compiled styles and panel activation. The runtime dependency
+audit reported zero vulnerabilities at the moderate threshold. The 177-file
+tarball SHA-256 was `f575f7ac40b4bdff85604d28099e019d998c5d359e63aea050928199bce9c289`.
+The build emitted Vite module-directive warnings for Radix.
+
+Six targeted Playwright cases passed across Chromium, Firefox, and WebKit.
+They cover six visual styles, light and dark modes, keyboard selection,
+disabled-tab skipping and scoped axe checks. Two Windows Chromium snapshots
+capture the six-style comparisons. The final Chromium suite passed all 92
+cases, including 90 regressions. An earlier run overlapped a Storybook rebuild
+and was invalid for Tabs snapshot comparison. One existing gallery focus/hover
+case also failed in that run and passed on the final run.
+
+The browser run used built Storybook assets and a temporary Playwright config
+with a separate port to avoid an existing Vite preview lock. Rerun
+`npm run test:coverage`, `npm run build`, `npm run check:package`,
+`npm run check:consumer` and `npm run test:visual` after review fixes.
+Full Firefox and WebKit regression suites, manual assistive-technology review,
+and packed SSR hydration were outside the story verification.
 Completion becomes effective on verified merge of the story PR.

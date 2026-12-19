@@ -459,6 +459,16 @@ try {
         ["to", "8"],
       ],
     );
+    const preferenceTabs = page.getByRole("tablist", { name: "Preferences" });
+    assert.equal(
+      await preferenceTabs.evaluate((element) => globalThis.getComputedStyle(element).display),
+      "flex",
+    );
+    await preferenceTabs.getByRole("tab", { name: "Account" }).click();
+    const accountPanel = page.getByRole("tabpanel", { name: "Account" });
+    await accountPanel.waitFor();
+    assert.equal(await accountPanel.textContent(), "Account options");
+
     const detailsTrigger = page.getByRole("button", { name: "Open preference details" });
     await detailsTrigger.click();
     const details = page.getByRole("dialog", { name: "Preference details" });

@@ -129,3 +129,10 @@ export {
   DialogTrigger,
 } from "./components/dialog.js";
 export type { DialogContentProps, DialogProps } from "./components/dialog.js";
+export { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/tabs.js";
+export type {
+  TabsProps,
+  TabsContentProps,
+  TabsListProps,
+  TabsTriggerProps,
+} from "./components/tabs.js";

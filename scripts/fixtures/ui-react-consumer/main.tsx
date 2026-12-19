@@ -6,6 +6,10 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Spinner,
   Blockquote,
   Box,
@@ -346,6 +350,14 @@ function ThemeExample({ onToggle }: { onToggle: () => void }) {
           <DialogClose>Close preference details</DialogClose>
         </DialogContent>
       </Dialog>
+      <Tabs defaultValue="display">
+        <TabsList aria-label="Preferences">
+          <TabsTrigger value="display">Display</TabsTrigger>
+          <TabsTrigger value="account">Account</TabsTrigger>
+        </TabsList>
+        <TabsContent value="display">Display options</TabsContent>
+        <TabsContent value="account">Account options</TabsContent>
+      </Tabs>
       <form aria-label="Display feedback">
         <SegmentedControl
           legend="Layout"

@@ -836,6 +836,13 @@ restoration, dismissal, and scroll locking. ThemePortal preserves nested
 theme scope in the document body or a custom container and mounts the panel
 after hydration. See [Dialog](docs/ui/dialog.md).
 
+### Tabs — UI-049
+
+Tabs uses the pinned Radix Tabs primitive for panel semantics, selection,
+orientation and roving keyboard focus. The public components inherit the
+current theme scope and ship their styles in the existing CSS export.
+See [Tabs](docs/ui/tabs.md).
+
 ## Toolchain baseline
 
 ### UI test tooling
