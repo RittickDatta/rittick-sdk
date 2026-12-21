@@ -19,7 +19,23 @@ Maintain three independent, layered token categories:
 2. **Semantic tokens** for foreground, background, surfaces, borders, focus, muted, success, warning and danger meanings.
 3. **Visual-style tokens and recipes** for elevation, shadows, borders, radii, blur, texture and motion.
 
-Expose stable, `rittick`-namespaced CSS custom properties and typed theme configuration. Internal Tailwind utility classes and implementation DOM details are not stable public APIs. Switching visual style must not silently change the application's brand or semantic status meanings.
+Expose stable, `rittick`-namespaced CSS custom properties and typed theme configuration. Internal Tailwind utility classes and implementation DOM details are not stable public APIs. Switching visual style must preserve explicit consumer branding and semantic status meanings.
+
+#### Accepted amendment for UI-053A — Style-specific default palettes
+
+The owner approved distinct default palettes so a single visual-style change
+can reproduce the [reference aesthetics](../stories/UI-053A.md). Resolve each
+color independently. The nearest explicit consumer override wins, including
+an inherited override when a nested scope changes only the style. For omitted
+values use the active style's defaults for the resolved mode, then the shared
+defaults. A partial override fixes only the supplied values. Previously resolved
+defaults must never acquire the precedence of explicit overrides.
+
+Apply this rule to provider, component and portal scopes, including SSR and
+hydration. Preserve typography, color-mode selection, status meanings and
+accessible contrast. Document the visible change for consumers relying on
+defaults. Verify no overrides, partial and full overrides, nested styles and
+runtime switching in both modes. This amendment is accepted for future work.
 
 ### 2. Visual styles and precedence
 
@@ -86,4 +102,5 @@ The package maintains a stable public token contract and a single compiled CSS d
 
 ## Implementation status
 
-Architecture accepted; no implementation has started. This ADR does not change the 195-story roadmap.
+The existing theme implementation is documented in [ARCHITECTURE.md](../../ARCHITECTURE.md).
+The UI-053A amendment is planned. The original 195-story count remains unchanged.

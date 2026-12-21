@@ -14,7 +14,7 @@
 - Accepted ADRs: ADR-001 through ADR-011.
 - Last completed story: `UI-052`
 - Current active story: `UI-053` (in progress)
-- Next eligible after UI-053 completion: `AUTH-001`
+- Next eligible after UI-053 completion: `UI-053A` (supplementary, planned).
 - Latest verified story merge: `608e2e9ef6902194e7947445de40514b2b7864b1`
 
 ---
@@ -3268,3 +3268,15 @@ maintainer confirmation of npm scope and license, the protected deployment
 setup, and release verification on the merged revision. The public registry
 lookup returned 404 for `@rittick/ui` before this work. An npm scope
 maintainer may need to bootstrap the first version from the verified artifact.
+
+## UI-053A — Approved planning checkpoint
+
+The owner approved the [supplementary story](docs/stories/UI-053A.md),
+style-specific default palettes with consumer overrides taking precedence,
+and the six-panel reference as the visual benchmark. ADR-008 records palette
+precedence and ADR-011 records the sequencing and counting decision.
+Original progress totals are unchanged. No implementation or release was authorized.
+
+Resume only on an explicit story request. Verify UI-053 merge and release
+evidence, reconcile outstanding progress records and use a fresh story branch.
+AUTH-001 depends on verified completion of UI-053A.

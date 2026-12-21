@@ -431,6 +431,15 @@ values and applies its selected style locally, so styles can coexist without
 changing inherited brand or semantic values. The recipes reuse the focus, motion,
 and target-size foundations, and remove decorative effects in forced colors.
 
+### Planned visual refinement — UI-053A
+
+The [approved supplementary story](docs/stories/UI-053A.md) will extend the
+shared recipes across existing components. ADR-008 allows each style to supply
+default palette values for unspecified colors. Explicit local and inherited
+brand and semantic overrides retain precedence. Status meanings, mode selection
+and the existing public API remain stable. The current implementation still
+uses shared brand defaults. Page scenery belongs to the application or showcase.
+
 ### Light and dark themes — UI-009
 
 `packages/ui/src/theme/color-modes.ts` maps the resolved modes `light` and `dark` to complete

@@ -58,6 +58,17 @@ On failed tests, incomplete implementation, environment restrictions, or interru
 
 The master roadmap starts at **195 original stories**. Only original stories in **completed** state count toward the completed total. Planned, in-progress, verified, and blocked stories do not count. Subtasks never count as separate master stories. Track package and stage breakdowns without double-counting. Change the denominator only through an approved roadmap revision.
 
+**Accepted sequencing amendment for [UI-053A](../stories/UI-053A.md).**
+The owner approved one supplementary story after verified UI-053 completion
+and release and before AUTH-001. Track it separately throughout its lifecycle.
+It contributes to neither original stage counts nor the completion numerator
+or denominator. All original IDs and scopes remain unchanged.
+
+An explicit implementation request for UI-053A, including its bare ID, follows
+the existing one-story, one-PR workflow. Planning approval alone does not start
+implementation. AUTH-001 requires verified merge and completion of UI-053A
+and separate authorization.
+
 ### 9. ADR governance
 
 Accepted ADRs are authoritative. If implementation conflicts with one, stop the conflicting change and propose an explicit amendment or superseding ADR for approval. Record the rationale, compatibility and migration implications, and affected stories. Do not silently override decisions through code or documentation.

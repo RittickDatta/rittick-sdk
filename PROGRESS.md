@@ -17,7 +17,7 @@
 - Accepted ADRs: ADR-001 through ADR-011.
 - Last completed story: **UI-052 — Complete component, accessibility, theme and visual-style testing**
 - Current active story: **UI-053 — Publish authentication-ready @rittick/ui release**
-- Next eligible after UI-053 completion: **AUTH-001 — Initialize authentication repository, workspace and package architecture**
+- Next eligible after UI-053 completion: **UI-053A** (supplementary).
 
 ## Story summary
 
@@ -1008,4 +1008,9 @@ Not yet implemented:
 
 ## Next story
 
-**AUTH-001 — Initialize authentication repository, workspace and package architecture**, after UI-053 completes.
+### UI-053A — Comprehensive visual-style refinement across existing UI components
+
+**Planned · supplementary · excluded from original story totals.** The owner
+approved the [scope and acceptance criteria](docs/stories/UI-053A.md).
+Verify the UI-053 merge and release and await explicit implementation authorization.
+AUTH-001 follows verified completion of UI-053A.
