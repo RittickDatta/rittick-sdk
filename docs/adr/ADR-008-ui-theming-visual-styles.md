@@ -35,7 +35,7 @@ Apply this rule to provider, component and portal scopes, including SSR and
 hydration. Preserve typography, color-mode selection, status meanings and
 accessible contrast. Document the visible change for consumers relying on
 defaults. Verify no overrides, partial and full overrides, nested styles and
-runtime switching in both modes. This amendment is accepted for future work.
+runtime switching in both modes. UI-053A applies this amendment.
 
 ### 2. Visual styles and precedence
 
@@ -103,4 +103,4 @@ The package maintains a stable public token contract and a single compiled CSS d
 ## Implementation status
 
 The existing theme implementation is documented in [ARCHITECTURE.md](../../ARCHITECTURE.md).
-The UI-053A amendment is planned. The original 195-story count remains unchanged.
+The UI-053A implementation awaits human review and merge. The original 195-story count remains unchanged.

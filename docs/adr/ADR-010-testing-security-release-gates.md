@@ -57,6 +57,17 @@ Use synthetic users, organizations and identifiers; test-only encryption keys, s
 
 Use tiered execution: fast required PR checks, fuller main-branch suites, and a complete mandatory release-candidate suite. A release candidate must have passing results tied to its exact source commit and packed artifact. The release suite covers Node 22 and 24; React 19 SPA and SSR; Express 5; framework-neutral ESM core; official PostgreSQL and MongoDB adapters; TypeScript NodeNext and bundler resolution; browser matrix; CSS inclusion and isolation; tree-shaking; dependency boundaries; and package exports/types. Install actual `npm pack` tarballs in clean consumer fixtures, not workspace-linked packages. Typecheck, lint, tests, packaging, security and compatibility gates all pass before publishing.
 
+### Accepted UI-053 retrospective review deferral
+
+The owner will perform the outstanding UI-053 manual keyboard and assistive
+technology review after UI-109. Retain the original artifact and record actual
+review dates, environment, scenarios, findings and remediation under the UI
+release runbook. The missing historical report remains unverified. This
+scheduling decision permits UI-053A development under ADR-011. It changes no
+release gates, automated or keyboard checks, human visual acceptance requirements
+or protections against critical accessibility regressions. Future release
+candidates still require their own evidence before publication.
+
 ### 8. Flaky tests and exceptions
 
 A retry does not erase the initial failure; preserve evidence and investigate. Security and concurrency correctness tests cannot be quarantined or bypassed for release. Confirmed non-security infrastructure flakiness or limited visual issues may receive narrowly scoped exceptions only with a recorded issue, named approver/owner, rationale, expiry and replacement assurance where necessary. Exceptions cannot mask security, critical accessibility or published-package compatibility failures. Emergency security patches may use expedited scheduling but must pass all relevant security and packed-consumer gates.

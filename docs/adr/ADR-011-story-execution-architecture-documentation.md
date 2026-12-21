@@ -69,6 +69,13 @@ the existing one-story, one-PR workflow. Planning approval alone does not start
 implementation. AUTH-001 requires verified merge and completion of UI-053A
 and separate authorization.
 
+**Owner-approved amendment for UI-053A implementation.** The verified merge,
+publication, matching archive hashes and clean consumer checks allow UI-053A
+work to proceed while the owner defers UI-053's missing retrospective manual
+review until after UI-109. Track that evidence gap separately under ADR-010.
+Do not infer a historical pass. This changes sequencing only, with no consumer
+migration, change to release gates or change to the AUTH-001 prerequisite.
+
 ### 9. ADR governance
 
 Accepted ADRs are authoritative. If implementation conflicts with one, stop the conflicting change and propose an explicit amendment or superseding ADR for approval. Record the rationale, compatibility and migration implications, and affected stories. Do not silently override decisions through code or documentation.
