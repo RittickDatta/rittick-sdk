@@ -83,6 +83,15 @@ Source: approved build-order reference `rittick_story_ids_195_build_order(2).pdf
 | UI-052   | Complete component, accessibility, theme and visual-style testing              |
 | UI-053   | Publish authentication-ready @rittick/ui release                               |
 
+## Supplementary story before Stage 2
+
+**[UI-053A — Comprehensive visual-style refinement across existing UI components](docs/stories/UI-053A.md)**
+
+The owner approved this addition between UI-053 and AUTH-001. Verify UI-053's
+merge and release before starting UI-053A. Verify the merged UI-053A story
+before starting AUTH-001. Each implementation requires separate authorization.
+Track UI-053A separately from the 195 original stories and all stage totals.
+
 ## Stage 2 — Authentication core
 
 | Story ID          | Task                                                                                    |
