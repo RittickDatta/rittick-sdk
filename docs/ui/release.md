@@ -8,6 +8,35 @@ UI changes. Run `npm exec -- changeset` to record a change and
 `npm exec -- changeset version` in the reviewed version change.
 The initial version and its changelog are included directly in UI-053.
 
+## Published release evidence for 0.1.2
+
+The maintainer published [@rittick/ui 0.1.2](https://www.npmjs.com/package/@rittick/ui/v/0.1.2)
+on 2026-12-21 at 09:43:31 UTC after [UI-053A](https://github.com/RittickDatta/rittick-sdk/pull/63).
+The public registry reported `latest` as `0.1.2` at verification.
+See the [release notes](../../packages/ui/CHANGELOG.md#012) for migration guidance.
+
+| Evidence                                                                  | Verified value                                                                                    |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Source used for reproduction                                              | `d26696a01b330d735cf8e6e932384a48eff32df2` with the UI workspace version set to `0.1.2`           |
+| [Registry archive](https://registry.npmjs.org/@rittick/ui/-/ui-0.1.2.tgz) | 182 files, 57,396 bytes compressed                                                                |
+| npm integrity                                                             | `sha512-cWgJ/cJc5fzuiQjk66J4Mez1VBQjIC5mLuarGxLcx1GpiHWTdX/5MHyurKLOJX9FucgaY3IhbchbgUD3VfvsFA==` |
+| SHA-256                                                                   | `26e69c1a15e24ad3d77a849090bccb1a9a962a9114430a5feed4a0ea0c939f8e`                                |
+
+The registry did not supply a `gitHead`. Before the documentation edits, a
+fresh build and pack with Node 24.16.0 and npm 10.9.2 reproduced the downloaded
+archive byte for byte. The SHA-512 matched npm. The clean consumer check
+(`npm run check:consumer -- --tarball=<archive>`) passed on Node 22.13.0 and
+24.16.0, including TypeScript, SPA and SSR builds and hydration in Chromium
+160.0.8195.19.
+
+After reconciliation, a second pack contained the same 182 paths. All 179
+files under `dist/` and the manifest matched the registry byte for byte.
+Only the README and changelog changed. The published archive retains the
+earlier versions of both documents. Keep 0.1.2 immutable. This retrospective
+verification establishes package contents and consumer behavior only. No
+publishing workflow URL or prepublication manual accessibility report was
+verified. The release gates below still apply to future versions.
+
 ## Candidate verification
 
 From a clean checkout use npm 10.9.2 and run `npm ci`, `npm run build`,
