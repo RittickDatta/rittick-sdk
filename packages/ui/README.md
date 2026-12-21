@@ -111,6 +111,29 @@ npm ci
 npm run storybook
 ```
 
+### Visual defaults and migration
+
+Change the provider's `visualStyle` to switch materials and the default primary and accent colors.
+An explicit color wins at the nearest provider, including when a child changes
+only the style or mode. Set both colors to retain the previous shared defaults
+across every style and mode.
+
+```tsx
+<ThemeProvider visualStyle="glassmorphism" brand={{ primary: "#4f46e5", accent: "#7c3aed" }}>
+  <Card>
+    <CardTitle>Welcome</CardTitle>
+    <CardFooter>
+      <Button>Get started</Button>
+    </CardFooter>
+  </Card>
+</ThemeProvider>
+```
+
+Import the components from `@rittick/ui` and load `@rittick/ui/styles.css` once.
+The application supplies the backdrop for translucent surfaces. Check contrast
+on your own backgrounds and with custom colors. In Storybook, **Examples → Visual refinement**
+shows the same composition in both modes, a sign-in example and mixed styles.
+
 Open **Development → Atomic Primitives** to compare the six visual styles. Use **Primary** and **Accent** to preview brand colors and the **Palette** tab to adjust light and dark colors independently.
 
 For contributor checks, run `npm run check:workspace` and `npm test`. Run `npm run check:consumer` to test the packed UI library in a clean React app. Use `npm run check:consumer -- --install-browser` if Playwright Chromium needs to be installed.

@@ -28,7 +28,7 @@
   min-block-size: 2rem;
   padding-inline: 0.55rem;
   border: 1px solid var(--rittick-border, ButtonBorder);
-  border-radius: 0.375rem;
+  border-radius: min(var(--rittick-style-radius, 0.375rem), 0.75rem);
   background: var(--rittick-surface, Canvas);
   color: var(--rittick-foreground, CanvasText);
   overflow-wrap: anywhere;

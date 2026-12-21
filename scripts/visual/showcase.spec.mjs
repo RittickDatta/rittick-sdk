@@ -9,10 +9,37 @@ const styles = [
   "Neubrutalism",
 ];
 
+const palettes = {
+  light: [
+    ["#4f46e5", "#7c3aed"],
+    ["#475e7a", "#8297b2"],
+    ["#805121", "#d6a253"],
+    ["#6231a6", "#ad237b"],
+    ["#006478", "#ac197e"],
+    ["#a41159", "#ffdc26"],
+  ],
+  dark: [
+    ["#ada4ff", "#c4a1ff"],
+    ["#aec7e5", "#7994b4"],
+    ["#f4c880", "#ce9442"],
+    ["#d5baff", "#ff91d8"],
+    ["#28eafa", "#ff83e3"],
+    ["#ff9ace", "#ffe347"],
+  ],
+};
+function rgb(hex) {
+  return (
+    "rgb(" +
+    hex
+      .slice(1)
+      .match(/../gu)
+      .map((pair) => Number.parseInt(pair, 16))
+      .join(", ") +
+    ")"
+  );
+}
 const brands = {
   default: {
-    primary: "rgb(79, 70, 229)",
-    accent: "rgb(124, 58, 237)",
     font: /system-ui/u,
     mono: /ui-monospace/u,
   },
@@ -38,15 +65,15 @@ for (const mode of ["light", "dark"]) {
       const gallery = await openShowcase(page, story);
       const panels = gallery.getByRole("article");
       await expect(gallery.getByRole("heading", { level: 2 })).toHaveText(styles);
-      for (const panel of await panels.all()) {
+      for (const [index, panel] of (await panels.all()).entries()) {
         const brandColors = panel.getByRole("group", { name: "Brand colors" });
         await expect(brandColors.locator('[data-brand-swatch="primary"]')).toHaveCSS(
           "background-color",
-          brands[brand].primary,
+          brand === "default" ? rgb(palettes[mode][index][0]) : brands.custom.primary,
         );
         await expect(brandColors.locator('[data-brand-swatch="accent"]')).toHaveCSS(
           "background-color",
-          brands[brand].accent,
+          brand === "default" ? rgb(palettes[mode][index][1]) : brands.custom.accent,
         );
         await expect(panel.getByRole("button", { name: "Save", exact: true })).toHaveCSS(
           "font-family",
