@@ -1,6 +1,6 @@
 # Rittick SDK
 
-[**@rittick/ui 0.1.0**](https://www.npmjs.com/package/@rittick/ui/v/0.1.0) is the first public release of Rittick UI, a React 19 component library for building themed interfaces, forms, and feedback flows. It ships as ESM with TypeScript declarations and a compiled stylesheet.
+[**@rittick/ui 0.1.2**](https://www.npmjs.com/package/@rittick/ui/v/0.1.2) is a React 19 component library for building themed interfaces, forms, and feedback flows. It ships as ESM with TypeScript declarations and a compiled stylesheet.
 
 ## What’s included
 
@@ -100,7 +100,7 @@ export default function App() {
 - [Atomic primitives](docs/ui/atomic-primitives.md) for typography, layout, and basic controls.
 - [Form integration](docs/ui/form-integration.md) for React Hook Form and Zod examples.
 - [Feedback and overlays](docs/ui/feedback-and-overlay.md) for dialog, tabs, loading, and toast flows.
-- [Release notes](packages/ui/CHANGELOG.md) for what shipped in 0.1.0.
+- [Release notes](packages/ui/CHANGELOG.md) for the visual changes and upgrade guidance in 0.1.2.
 
 ## Run Storybook locally
 
