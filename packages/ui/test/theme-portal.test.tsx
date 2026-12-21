@@ -74,11 +74,13 @@ it("uses the body by default and updates portaled scope without remounting its c
   expect(scope).toHaveAttribute("data-rittick-color-mode", "light");
   expect(screen.getByText("glassmorphism")).toBeInTheDocument();
 
+  expect(scope?.style.getPropertyValue("--rittick-primary")).toBe("#805121");
   button.focus();
   rerender(<Example dark />);
   expect(screen.getByRole("button", { name: "Focusable" })).toBe(button);
   expect(button).toHaveFocus();
   expect(scope).toHaveAttribute("data-rittick-color-mode", "dark");
+  expect(scope?.style.getPropertyValue("--rittick-primary")).toBe("#f4c880");
   expect(scope?.style.getPropertyValue("--rittick-background")).toBe("#0f172a");
   unmount();
   expect(scope).not.toBeInTheDocument();
@@ -143,5 +145,36 @@ it("hydrates the server shell before mounting a themed portal", async () => {
     expect(onRecoverableError).not.toHaveBeenCalled();
   } finally {
     act(() => root.unmount());
+  }
+});
+
+it("keeps explicit colors across nested styles and replaces only missing defaults", () => {
+  function Example({ style }: { style: VisualStyle }) {
+    return (
+      <ThemeProvider
+        brand={{ primary: "#4f46e5", fontFamily: "Example" }}
+        semantic={{ danger: "#871231" }}
+      >
+        <ThemeProvider visualStyle={style}>
+          <Sample name="Local" />
+          <Sample name="Override" visualStyle="cyberpunk" />
+          <ThemeProvider brand={{ accent: "#fedcba" }}>
+            <Sample name="Full" visualStyle="neubrutalism" />
+          </ThemeProvider>
+        </ThemeProvider>
+      </ThemeProvider>
+    );
+  }
+  const { rerender } = render(<Example style="glassmorphism" />);
+  const local = screen.getByText("Local");
+  expect(local.style.getPropertyValue("--rittick-accent")).toBe("#ad237b");
+  rerender(<Example style="skeuomorphism" />);
+  expect(local.style.getPropertyValue("--rittick-accent")).toBe("#d6a253");
+  expect(screen.getByText("Override").style.getPropertyValue("--rittick-accent")).toBe("#ac197e");
+  expect(screen.getByText("Full").style.getPropertyValue("--rittick-accent")).toBe("#fedcba");
+  for (const button of screen.getAllByRole("button")) {
+    expect(button.style.getPropertyValue("--rittick-primary")).toBe("#4f46e5");
+    expect(button.style.getPropertyValue("--rittick-font-family")).toBe("Example");
+    expect(button.style.getPropertyValue("--rittick-danger")).toBe("#871231");
   }
 });

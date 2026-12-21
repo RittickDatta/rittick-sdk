@@ -122,7 +122,7 @@ try {
         const css = globalThis.getComputedStyle(element);
         return [css.display, css.gap, css.backdropFilter];
       }),
-      ["grid", "16px", "blur(8px)"],
+      ["grid", "16px", "blur(12px)"],
     );
     const contributors = page.getByRole("group", { name: "Contributors" });
     const portrait = contributors.getByRole("img", { name: "Ada Lovelace" });

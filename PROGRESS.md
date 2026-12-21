@@ -16,8 +16,11 @@
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
 - Last completed story: **UI-052 — Complete component, accessibility, theme and visual-style testing**
-- Current active story: **UI-053 — Publish authentication-ready @rittick/ui release**
-- Next eligible after UI-053 completion: **UI-053A** (supplementary).
+- Active supplementary story: **UI-053A — Comprehensive visual-style refinement**.
+- UI-053 has shipped. Its manual release record remains outstanding under the
+  approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
+  verification and exclude UI-053A throughout its lifecycle.
+- AUTH-001 requires verified completion of UI-053A and separate authorization.
 
 ## Story summary
 
@@ -966,10 +969,13 @@ See [Feedback and overlay integration](docs/ui/feedback-and-overlay.md).
 
 ## UI-053 — Publish authentication-ready @rittick/ui release
 
-**Status: In progress.** The `0.1.0` candidate adds independent UI versioning,
-packed SPA and SSR checks, and a reviewed release workflow. Manual accessibility
-evidence and maintainer approval are required before publishing. Completion
-takes effect once the story PR is merged and the published npm artifact is verified.
+**In progress — release verified, historical manual review outstanding.**
+[PR #58](https://github.com/RittickDatta/rittick-sdk/pull/58) merged at
+`4fd278287a972bf4caed7ef2fd006250fa0268fb`. The published 0.1.0 and 0.1.1
+archive hashes matched the candidates and both passed clean registry installation
+and export checks. The owner will review the missing historical accessibility
+evidence after UI-109. The sequencing amendment permits UI-053A without
+certifying an unobserved manual result.
 
 ## Implementation boundaries
 
@@ -1006,11 +1012,12 @@ Not yet implemented:
 - Authentication package.
 - Authentication package release workflows.
 
-## Next story
+## UI-053A — Comprehensive visual-style refinement across existing UI components
 
-### UI-053A — Comprehensive visual-style refinement across existing UI components
-
-**Planned · supplementary · excluded from original story totals.** The owner
+**In progress · supplementary · excluded from original story totals.** The owner
 approved the [scope and acceptance criteria](docs/stories/UI-053A.md).
-Verify the UI-053 merge and release and await explicit implementation authorization.
-AUTH-001 follows verified completion of UI-053A.
+The owner authorized implementation on `53a/rittick-sdk/ui/refine-visual-styles` from `e06cb2268297d949e37c935d4127fa24958fddad` under the ADR-011 sequencing amendment.
+Implementation `0ce3a3104178247f7a57b12f4d9b9fd506c19a8e` awaits human
+visual acceptance. See [verification and recovery](DEVELOPMENT_PROGRESS.md#ui-053a--implementation-checkpoint).
+Completion requires satisfying the remaining acceptance criteria, human review,
+merge and verification of the merged PR. AUTH-001 follows verified completion.

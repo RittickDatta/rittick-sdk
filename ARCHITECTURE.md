@@ -431,14 +431,26 @@ values and applies its selected style locally, so styles can coexist without
 changing inherited brand or semantic values. The recipes reuse the focus, motion,
 and target-size foundations, and remove decorative effects in forced colors.
 
-### Planned visual refinement — UI-053A
+### Visual refinement — UI-053A (implemented on the story branch)
 
-The [approved supplementary story](docs/stories/UI-053A.md) will extend the
-shared recipes across existing components. ADR-008 allows each style to supply
-default palette values for unspecified colors. Explicit local and inherited
-brand and semantic overrides retain precedence. Status meanings, mode selection
-and the existing public API remain stable. The current implementation still
-uses shared brand defaults. Page scenery belongs to the application or showcase.
+ThemeProvider retains explicit brand overrides separately from resolved colors.
+Each provider chooses the primary and accent defaults for the active style and
+resolved mode before applying inherited and local overrides. Component and portal
+scopes repeat that lookup when their own style differs. An explicitly supplied
+value remains explicit even if it equals a default. Semantic colors, typography,
+system mode, SSR and portal mounting retain their existing contracts.
+
+The compiled stylesheet defines private recipe variables on scoped elements so
+composite controls can inherit the same materials as surfaces, fields and buttons.
+Cards adjust depth independently. Glass surfaces use a 12px backdrop blur when
+supported, with opaque fallback and 8px control blur. Cyberpunk paints diagonal
+corners inside the border to keep outlines, popups and focus rings visible.
+Neubrutalism uses a visual offset on press without changing layout. Forced colors
+remove decorative effects. The application owns the backdrop. No public exports,
+dependencies or consumer configuration changed.
+
+See the [component audit and visual comparison](docs/stories/UI-053A.md).
+The approved UI-053 retrospective review deferral affects sequencing only.
 
 ### Light and dark themes — UI-009
 

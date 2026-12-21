@@ -23,7 +23,7 @@
   min-block-size: 24px;
   padding-inline: 0.125rem;
   border: 1px solid var(--rittick-border, ButtonBorder);
-  border-radius: 999px;
+  border-radius: var(--rittick-style-radius, 999px);
   background: var(--rittick-surface, Canvas);
   color: var(--rittick-muted, CanvasText);
 }
@@ -39,7 +39,7 @@
   justify-content: end;
   border-color: var(--rittick-primary, Highlight);
   background: var(--rittick-primary, Highlight);
-  color: white;
+  color: var(--rittick-ink, white);
 }
 
 [data-rittick-switch-input]:focus-visible + [data-rittick-switch-track] {

@@ -1,54 +1,128 @@
-[data-rittick-appearance][data-rittick-visual-style] {
-  --rittick-style-radius: 1.25rem;
+[data-rittick-visual-style] {
+  --rittick-ink: #fff;
+  --rittick-shade: #130530;
+  --rittick-light: #ffffffef;
+  --rittick-style-radius: 1.35rem;
   --rittick-style-border-width: 1px;
-  --rittick-style-border: var(--rittick-border, ButtonBorder);
-  --rittick-style-shadow: 0 4px 12px rgb(0 0 0 / 20%), inset 0 1px 5px rgb(255 255 255 / 25%);
-  --rittick-style-fill: color-mix(
-    in srgb,
-    var(--rittick-primary, Highlight) 9%,
-    var(--rittick-surface, Canvas)
-  );
-  --rittick-style-texture: none;
+  --rittick-style-border: var(--rittick-border);
+  --rittick-style-shadow:
+    0 6px 12px color-mix(in srgb, var(--rittick-accent) 24%, transparent), inset 0 2px 4px #fff6,
+    inset 0 -3px 5px #24006318;
+  --rittick-style-fill: color-mix(in srgb, var(--rittick-accent) 16%, var(--rittick-surface));
+  --rittick-style-texture: linear-gradient(145deg, #ffffff18, transparent 55%, #5522aa0c);
   --rittick-style-blur: 0px;
   --rittick-style-duration: 150ms;
+  --rittick-metal-weight: 48%;
 }
-
-[data-rittick-appearance][data-rittick-visual-style="neumorphism"] {
+[data-rittick-color-mode="dark"][data-rittick-visual-style] {
+  --rittick-ink: #101020;
+  --rittick-metal-weight: 22%;
+  --rittick-shade: #fff;
+  --rittick-light: #ffffff15;
+}
+[data-rittick-visual-style="claymorphism"][data-rittick-card] {
+  --rittick-style-radius: 2rem;
+  --rittick-style-border: color-mix(in srgb, var(--rittick-accent) 30%, var(--rittick-surface));
+}
+[data-rittick-visual-style="claymorphism"][data-rittick-appearance="control"][data-rittick-variant="solid"]:enabled:not(
+    [aria-pressed="true"]
+  ) {
+  --rittick-style-fill: color-mix(in srgb, var(--rittick-primary) 66%, var(--rittick-shade));
+  --rittick-style-border: var(--rittick-accent);
+  color: var(--rittick-ink);
+}
+[data-rittick-visual-style="neumorphism"] {
   --rittick-style-radius: 1rem;
-  --rittick-style-shadow: 4px 4px 8px rgb(0 0 0 / 25%), -4px -4px 8px rgb(255 255 255 / 20%);
-  --rittick-style-fill: var(--rittick-background, Canvas);
+  --rittick-style-texture: none;
+  --rittick-style-shadow: 5px 6px 11px #09183438, -5px -5px 10px var(--rittick-light);
+  --rittick-style-fill: color-mix(in srgb, var(--rittick-accent) 15%, var(--rittick-background));
   --rittick-style-duration: 180ms;
 }
-
-[data-rittick-appearance][data-rittick-visual-style="skeuomorphism"] {
-  --rittick-style-radius: 0.5rem;
-  --rittick-style-shadow: 0 2px 3px rgb(0 0 0 / 25%), inset 0 1px 0 rgb(255 255 255 / 45%);
-  --rittick-style-texture: linear-gradient(180deg, rgb(255 255 255 / 12%), rgb(0 0 0 / 10%));
+[data-rittick-visual-style="neumorphism"][data-rittick-card] {
+  --rittick-style-border: transparent;
+  --rittick-style-radius: 1.4rem;
 }
-
-[data-rittick-appearance][data-rittick-visual-style="glassmorphism"] {
-  --rittick-style-radius: 0.75rem;
-  --rittick-style-shadow: 0 3px 10px rgb(0 0 0 / 18%);
-  --rittick-style-fill: color-mix(in srgb, var(--rittick-surface, Canvas) 94%, transparent);
-  --rittick-style-blur: 8px;
+[data-rittick-visual-style="neumorphism"][data-rittick-appearance="field"] {
+  --rittick-style-shadow: inset 3px 3px 6px #0002, inset -3px -3px 6px #fff3;
+}
+[data-rittick-visual-style="skeuomorphism"] {
+  --rittick-style-radius: 0.55rem;
+  --rittick-style-border: color-mix(in srgb, var(--rittick-primary) 68%, var(--rittick-foreground));
+  --rittick-style-fill: color-mix(in srgb, var(--rittick-accent) 14%, var(--rittick-surface));
+  --rittick-style-texture: linear-gradient(#ffffff26, transparent 45%, #150b001c);
+  --rittick-style-shadow: 0 2px 3px #20100044, inset 0 1px 1px #fff9, inset 0 -2px 2px #210c0033;
+}
+[data-rittick-visual-style="skeuomorphism"][data-rittick-card] {
+  --rittick-style-shadow:
+    0 0 0 3px color-mix(in srgb, var(--rittick-primary) 50%, var(--rittick-surface)),
+    inset 0 0 0 5px #0001, inset 0 0 0 7px #ffffff66, 0 5px 8px #0004;
+}
+[data-rittick-visual-style="skeuomorphism"][data-rittick-appearance="control"] {
+  --rittick-style-fill: color-mix(
+    in srgb,
+    var(--rittick-accent) var(--rittick-metal-weight),
+    var(--rittick-surface)
+  );
+  --rittick-style-texture: linear-gradient(#ffffff21, transparent 36%, #30160026);
+}
+[data-rittick-visual-style="glassmorphism"] {
+  --rittick-style-radius: 0.9rem;
+  --rittick-style-fill: color-mix(in srgb, var(--rittick-primary) 9%, var(--rittick-surface));
+  --rittick-style-shadow: 0 4px 14px #19082d26, inset 0 1px #ffffff88;
+  --rittick-style-texture: linear-gradient(
+    120deg,
+    #ffffff14,
+    transparent 45%,
+    color-mix(in srgb, var(--rittick-accent) 8%, transparent)
+  );
   --rittick-style-duration: 200ms;
+  --rittick-style-blur: 8px;
 }
-
-[data-rittick-appearance][data-rittick-visual-style="cyberpunk"] {
+@supports (backdrop-filter: blur(1px)) {
+  [data-rittick-visual-style="glassmorphism"][data-rittick-appearance="surface"] {
+    --rittick-style-fill: color-mix(in srgb, var(--rittick-surface) 80%, transparent);
+    --rittick-style-blur: 12px;
+  }
+  [data-rittick-visual-style="glassmorphism"][data-rittick-card] {
+    --rittick-style-border: #ffffffa6;
+    --rittick-style-radius: 1.35rem;
+  }
+}
+[data-rittick-visual-style="cyberpunk"] {
   --rittick-style-radius: 0;
   --rittick-style-border-width: 2px;
-  --rittick-style-border: var(--rittick-accent, Highlight);
-  --rittick-style-shadow: 0 0 8px var(--rittick-accent, Highlight);
-  --rittick-style-fill: var(--rittick-surface, Canvas);
+  --rittick-style-border: var(--rittick-primary);
+  --rittick-style-fill: color-mix(in srgb, var(--rittick-primary) 7%, var(--rittick-surface));
+  --rittick-style-shadow: 0 0 8px color-mix(in srgb, var(--rittick-primary) 35%, transparent);
+  --rittick-style-texture:
+    linear-gradient(225deg, var(--rittick-primary) 0 8px, transparent 8px),
+    linear-gradient(45deg, var(--rittick-accent) 0 6px, transparent 6px);
   --rittick-style-duration: 100ms;
 }
-
-[data-rittick-appearance][data-rittick-visual-style="neubrutalism"] {
-  --rittick-style-radius: 0.125rem;
+[data-rittick-visual-style="cyberpunk"][data-rittick-card] {
+  --rittick-style-shadow: inset 0 2px var(--rittick-accent), inset 0 -2px var(--rittick-primary);
+  --rittick-style-texture:
+    linear-gradient(225deg, var(--rittick-primary) 0 14px, transparent 14px),
+    linear-gradient(45deg, var(--rittick-accent) 0 10px, transparent 10px);
+}
+[data-rittick-visual-style="neubrutalism"] {
+  --rittick-style-radius: 0;
   --rittick-style-border-width: 2px;
-  --rittick-style-border: var(--rittick-foreground, CanvasText);
-  --rittick-style-shadow: 3px 3px 0 var(--rittick-foreground, CanvasText);
+  --rittick-style-border: var(--rittick-foreground);
+  --rittick-style-shadow: 4px 4px 0 var(--rittick-foreground);
+  --rittick-style-fill: color-mix(in srgb, var(--rittick-accent) 15%, var(--rittick-surface));
+  --rittick-style-texture: none;
   --rittick-style-duration: 80ms;
+}
+[data-rittick-visual-style="neubrutalism"][data-rittick-color-mode="light"] {
+  --rittick-style-fill: color-mix(in srgb, var(--rittick-accent) 80%, var(--rittick-surface));
+}
+[data-rittick-visual-style="neubrutalism"][data-rittick-appearance="control"] {
+  --rittick-style-fill: color-mix(in srgb, var(--rittick-primary) 24%, var(--rittick-surface));
+}
+[data-rittick-visual-style="neubrutalism"][data-rittick-card] {
+  --rittick-style-border-width: 3px;
+  --rittick-style-shadow: 6px 6px 0 var(--rittick-foreground);
 }
 
 [data-rittick-appearance] {
@@ -73,6 +147,9 @@
   padding: 1rem;
 }
 
+[data-rittick-appearance="field"] {
+  background-color: var(--rittick-surface);
+}
 [data-rittick-appearance="control"],
 [data-rittick-appearance="field"] {
   --rittick-motion-duration: var(--rittick-style-duration, 150ms);
@@ -88,7 +165,9 @@
 
 [data-rittick-appearance="control"]:enabled:not([aria-busy="true"]):active {
   @media (forced-colors: none) {
-    box-shadow: inset 0 0 0 1px currentColor;
+    box-shadow:
+      inset 2px 3px 5px #0004,
+      inset 0 0 0 1px currentColor;
   }
 }
 
@@ -109,5 +188,18 @@
 
   @media (forced-colors: active) {
     border-color: CanvasText;
+  }
+}
+
+@media (forced-colors: none) {
+  [data-rittick-choice-face],
+  [data-rittick-switch-track],
+  [data-rittick-combobox-popup],
+  [data-rittick-tabs-trigger][data-state="active"] {
+    box-shadow: var(--rittick-style-shadow, none);
+  }
+
+  [data-rittick-visual-style="neubrutalism"][data-rittick-button]:enabled:active {
+    translate: 2px 2px;
   }
 }

@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
-import { useTheme, useVisualStyle } from "./theme-provider.js";
+import { useScopeBrand, useTheme, useVisualStyle } from "./theme-provider.js";
 import type { VisualStyle } from "./theme-provider.js";
 
 export function useThemeScope(visualStyle?: VisualStyle) {
-  const { brand, semantic, resolvedColorMode, reducedMotion } = useTheme();
+  const brand = useScopeBrand(visualStyle);
+  const { semantic, resolvedColorMode, reducedMotion } = useTheme();
   const style: CSSProperties & Record<`--rittick-${string}`, string> = {
     colorScheme: resolvedColorMode,
     "--rittick-primary": brand.primary,

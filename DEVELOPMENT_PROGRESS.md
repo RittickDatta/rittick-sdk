@@ -13,9 +13,9 @@
 - Overall completion: **28.21%**
 - Accepted ADRs: ADR-001 through ADR-011.
 - Last completed story: `UI-052`
-- Current active story: `UI-053` (in progress)
-- Next eligible after UI-053 completion: `UI-053A` (supplementary, planned).
-- Latest verified story merge: `608e2e9ef6902194e7947445de40514b2b7864b1`
+- Active supplementary story: UI-053A (in progress). AUTH-001 follows verified completion.
+- Latest original story merge: `4fd278287a972bf4caed7ef2fd006250fa0268fb` (UI-053).
+- UI-053 remains in the original in-progress count pending retrospective evidence.
 
 ---
 
@@ -3269,14 +3269,85 @@ setup, and release verification on the merged revision. The public registry
 lookup returned 404 for `@rittick/ui` before this work. An npm scope
 maintainer may need to bootstrap the first version from the verified artifact.
 
-## UI-053A — Approved planning checkpoint
+## UI-053A — Implementation checkpoint
 
 The owner approved the [supplementary story](docs/stories/UI-053A.md),
 style-specific default palettes with consumer overrides taking precedence,
 and the six-panel reference as the visual benchmark. ADR-008 records palette
 precedence and ADR-011 records the sequencing and counting decision.
-Original progress totals are unchanged. No implementation or release was authorized.
 
-Resume only on an explicit story request. Verify UI-053 merge and release
-evidence, reconcile outstanding progress records and use a fresh story branch.
-AUTH-001 depends on verified completion of UI-053A.
+### Reconciled evidence
+
+UI-053 [PR #58](https://github.com/RittickDatta/rittick-sdk/pull/58) merged
+at `4fd278287a972bf4caed7ef2fd006250fa0268fb`, with the same tree as
+`c582a5eba0d3b722f424576269ae5fa002cd888f`. The 0.1.0 npm integrity matched
+the SHA-512 above. The 0.1.1 patch merged at `a92a69f51daeac138f2c400cbebe49b23162098e`.
+Its registry integrity matched the local merged candidate
+`sha512-bCVpQd/JgxSMKOSoPueOEOxhfxoLBKdJam1bM/3KQSZNFDe37od2wJ+XDWTrI7qUXwM+ltTAtjVBvAm2sQx2AA==`.
+Clean registry installs with React 19 verified Button, ThemeProvider and stylesheet
+resolution for both versions. The original manual report remains unverified.
+The owner deferred that retrospective review until after UI-109. Retain the
+exact 0.1.0 artifact and follow the release runbook. ADR-010 and ADR-011
+permit this work without waiving future release gates or changing original counts.
+
+### Branch and delivery
+
+[PR #62](https://github.com/RittickDatta/rittick-sdk/pull/62) merged the plan.
+Fetched origin/main and synchronized main with a fast-forward-only merge.
+Base `e06cb2268297d949e37c935d4127fa24958fddad`.
+Branch `53a/rittick-sdk/ui/refine-visual-styles`.
+Implementation `0ce3a3104178247f7a57b12f4d9b9fd506c19a8e`.
+No dependency or public API changes. No package publication.
+
+The [story](docs/stories/UI-053A.md) includes the design comparison and component
+audit. The reference is a direction for human acceptance. The two new snapshots
+show public components in both modes, alongside 80 updated Windows baselines.
+
+### Automated verification
+
+- Passed on Node 24.16.0 with npm run lint, check:workspace, typecheck, build,
+  check:package, build-storybook and test:coverage. Vitest passed 161 tests
+  across 41 files with 97.63% statements, 93.16% branches, 97.84% functions
+  and 98.70% lines. The package selector inventory remains exact.
+- The first sandboxed Playwright preview hung during teardown. Rebuilt Storybook,
+  served the output with the Vite preview API on loopback in temporary Playwright
+  global setup, and retained repository test paths, expectations and snapshots.
+  A parallel snapshot run missed focus on the glass Project name field. The six
+  form tests passed serially. The final single-worker run of npm run test:visual
+  passed all 112 Chromium tests with snapshot updates off. No assertions or timeouts
+  were relaxed. The parallel focus failure remains a reproducibility risk.
+- npm run pack:ui-release -- test-results/053a-packed produced a local-only
+  archive with SHA-256 `082d05eebe40cbf3308103ff8f308cc660b96d7c2be75088c18b5a9bc70eaf0e`.
+  npm run check:consumer passed against those bytes on Node 24.16.0 and 22.13.0
+  with Chromium 160.0.8195.19. The consumer checks 12px surface blur and 8px
+  control blur separately. Vite emitted existing module-directive warnings.
+- Compared with the merged 0.1.1 candidate, JS grew from 50,911 to 52,404 bytes,
+  CSS from 21,945 to 28,890 (4,059 to 4,883 gzipped) and the tarball from
+  55,297 to 57,397. The selective Button bundle grew from 1,781 to 2,035 bytes
+  gzipped. The six palettes ship with theme resolution. The extra material rules,
+  color-mix fallback declarations and component states increase stylesheet size.
+  Only glass uses nonzero blur. Monitor nested translucent surfaces on slower GPUs.
+  Under concurrent checks SSR/hydration measured 59.3/31.7 ms on Node 24 and
+  55.0/23.0 ms on Node 22. These exceed the initial UI-053 readings. Repeat under
+  controlled load before release. No release performance approval is implied.
+- Reproduce visual checks with npm run test:visual on Windows and the representative
+  matrix with npm run test:visual -- scripts/visual/feedback-matrix.spec.mjs
+  scripts/visual/feedback-and-overlay.spec.mjs --browser=all. Playwright exercised
+  keyboard behavior, forced colors, reduced motion and scoped axe checks.
+  All 14 representative flows passed in each browser. Chromium and WebKit
+  passed together. Firefox could not initialize its Windows registry settings
+  in the sandbox. Its separate rerun outside the sandbox passed all 14.
+  No human keyboard, assistive technology or visual sign-off was performed by Codex.
+  Unsupported backdrop filtering was reviewed in CSS without a legacy browser.
+  Full Firefox and WebKit suites, release CI, publication and deployment were not run.
+
+### Recovery and handoff
+
+Keep UI-053A in progress pending human review. Compare both modes and record
+acceptance and outstanding manual checks on the PR. Apply corrections on the
+same branch and repeat the affected automation. If the change is rejected,
+retain main and the published package. If a merged regression requires rollback,
+revert the UI-053A implementation and its matching tests and baselines through
+review while preserving the approved decision and historical evidence.
+Completion requires verified acceptance and confirmation of the merged PR.
+Only then is AUTH-001 eligible for separate authorization.

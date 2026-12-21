@@ -28,7 +28,35 @@ export interface ThemeProviderProps {
   readonly reducedMotion?: boolean;
 }
 
+const palettes: Record<
+  VisualStyle,
+  Record<ResolvedColorMode, Pick<BrandTokens, "primary" | "accent">>
+> = {
+  claymorphism: { light: defaultBrandTokens, dark: { primary: "#ada4ff", accent: "#c4a1ff" } },
+  neumorphism: {
+    light: { primary: "#475e7a", accent: "#8297b2" },
+    dark: { primary: "#aec7e5", accent: "#7994b4" },
+  },
+  skeuomorphism: {
+    light: { primary: "#805121", accent: "#d6a253" },
+    dark: { primary: "#f4c880", accent: "#ce9442" },
+  },
+  glassmorphism: {
+    light: { primary: "#6231a6", accent: "#ad237b" },
+    dark: { primary: "#d5baff", accent: "#ff91d8" },
+  },
+  cyberpunk: {
+    light: { primary: "#006478", accent: "#ac197e" },
+    dark: { primary: "#28eafa", accent: "#ff83e3" },
+  },
+  neubrutalism: {
+    light: { primary: "#a41159", accent: "#ffdc26" },
+    dark: { primary: "#ff9ace", accent: "#ffe347" },
+  },
+};
+
 interface ThemeContextValue {
+  readonly brandOverrides: Partial<BrandTokens>;
   readonly theme: Theme;
   readonly semanticOverrides: Partial<SemanticTokens>;
 }
@@ -42,6 +70,7 @@ const ThemeContext = createContext<ThemeContextValue>({
     semantic: semanticTokensByMode.light,
     reducedMotion: undefined,
   },
+  brandOverrides: {},
   semanticOverrides: {},
 });
 
@@ -84,16 +113,23 @@ export function ThemeProvider({
   const resolvedColorMode = mode === "system" ? systemMode : mode;
 
   const value = useMemo<ThemeContextValue>(() => {
+    const activeStyle = visualStyle ?? parent.theme.visualStyle;
+    const brandOverrides = { ...parent.brandOverrides, ...brand };
     const semanticOverrides = { ...parent.semanticOverrides, ...semantic };
     return {
       theme: {
         colorMode: mode,
         resolvedColorMode,
-        visualStyle: visualStyle ?? parent.theme.visualStyle,
-        brand: { ...parent.theme.brand, ...brand },
+        visualStyle: activeStyle,
+        brand: {
+          ...defaultBrandTokens,
+          ...palettes[activeStyle][resolvedColorMode],
+          ...brandOverrides,
+        },
         semantic: { ...semanticTokensByMode[resolvedColorMode], ...semanticOverrides },
         reducedMotion: reducedMotion ?? parent.theme.reducedMotion,
       },
+      brandOverrides,
       semanticOverrides,
     };
   }, [brand, mode, parent, reducedMotion, resolvedColorMode, semantic, visualStyle]);
@@ -108,4 +144,14 @@ export function useTheme(): Theme {
 export function useVisualStyle(override?: VisualStyle): VisualStyle {
   const { visualStyle } = useTheme();
   return override ?? visualStyle;
+}
+
+export function useScopeBrand(override?: VisualStyle) {
+  const { theme, brandOverrides } = use(ThemeContext);
+  if (!override || override === theme.visualStyle) return theme.brand;
+  return {
+    ...defaultBrandTokens,
+    ...palettes[override][theme.resolvedColorMode],
+    ...brandOverrides,
+  };
 }
