@@ -83,6 +83,7 @@ try {
       import assert from "node:assert/strict";
       import { createRequire } from "node:module";
       ${imports}
+      assert.deepEqual(Object.keys(await import("@rittick/auth/core")), []);
       const require = createRequire(import.meta.url);
       for (const path of ${JSON.stringify(privatePaths)}) {
         await assert.rejects(import(path), { code: "ERR_PACKAGE_PATH_NOT_EXPORTED" });
@@ -99,6 +100,28 @@ try {
     join(scratch, "consumer.ts"),
     [
       imports,
+      `
+      import type { AccountIdentity, AccountStatus, AuthRealmId, UserId } from "@rittick/auth/core";
+
+      declare const realmId: AuthRealmId;
+      declare const userId: UserId;
+      const accounts: Record<AccountStatus, AccountIdentity> = {
+        pending: { realmId, userId, status: "pending" },
+        active: { realmId, userId, status: "active" },
+        restricted: { realmId, userId, status: "restricted" },
+        disabled: { realmId, userId, status: "disabled" },
+        deletion_pending: { realmId, userId, status: "deletion_pending" },
+        deleted: { realmId, userId, status: "deleted" },
+      };
+      // @ts-expect-error Realm IDs cannot stand in for user IDs.
+      const swapped: UserId = realmId;
+      // @ts-expect-error A plain string has no user ID brand.
+      const untyped: UserId = "unvalidated-id";
+      // @ts-expect-error Identifier verification is separate from account status.
+      const invalid: AccountStatus = "verified";
+      // @ts-expect-error Account identity is read-only.
+      accounts.active.realmId = realmId;
+      `,
       ...privatePaths.map((path) => `// @ts-expect-error Private path\nimport "${path}";`),
     ].join("\n"),
   );

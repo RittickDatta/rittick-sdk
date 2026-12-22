@@ -54,6 +54,15 @@ NodeNext and bundler resolution, browser-oriented builds and dependency isolatio
 Vitest runs auth in a separate Node project. Authentication behavior, optional
 peers and adapter subpaths are planned for their respective stories.
 
+### Authentication domain model — AUTH-003
+
+Core provides a type-only `AccountIdentity` with read-only realm, user and
+account status fields. Brand types distinguish the application realm from
+the stable opaque user ID. `AccountStatus` expresses the six ADR-002 lifecycle
+states independently of contact verification. Brands are compile-time types.
+Identity validation and account transitions belong to the workflows that own
+them. The full user, credential, session and token contracts follow in AUTH-004.
+
 ### Repository foundation — UI-001
 
 Status: Completed.
