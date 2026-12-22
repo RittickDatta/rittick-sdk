@@ -33,6 +33,19 @@ unchanged.
 
 ## Implemented architecture
 
+### Authentication workspace foundation — AUTH-001
+
+`packages/auth` is a private ESM npm workspace with an independent version
+and the same Node.js 22.x and 24.x baseline as the repository. Its source
+layout reserves separate core, backend and frontend modules under ADR-001.
+The workspace check verifies registration and the layer entry files.
+
+Core will remain framework-independent. Backend and frontend may depend on
+core and must remain independent of each other. The frontend may compose
+`@rittick/ui`, which remains independent of auth. AUTH-002 establishes the
+build and public subpath exports. Authentication behavior, optional peers and
+database adapters are planned for their respective stories.
+
 ### Repository foundation — UI-001
 
 Status: Completed.
