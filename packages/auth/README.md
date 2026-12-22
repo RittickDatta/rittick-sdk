@@ -8,7 +8,10 @@ This private npm workspace establishes the source boundaries for the independent
 
 The private package provides ESM entry points at `@rittick/auth/core`,
 `@rittick/auth/backend`, and `@rittick/auth/frontend`, each with TypeScript
-declarations. The entries are empty until feature stories add public APIs.
+declarations. Core exports the type-only `AccountIdentity`, `AccountStatus`,
+`AuthRealmId` and `UserId` models. The ID brands distinguish realm and user IDs
+at compile time. ID generation, validation and lifecycle enforcement belong
+to the workflows that use these types.
 Integration peers and database adapter subpaths arrive with their implementations.
 See [ADR-001](../../docs/adr/ADR-001-package-architecture.md).
 

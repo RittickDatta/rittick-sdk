@@ -5,16 +5,16 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **56**
+- Completed: **57**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **138**
-- Overall completion: **28.72%**
+- Planned: **137**
+- Overall completion: **29.23%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `AUTH-001`
+- Last completed story: `AUTH-002`
 - Completed supplementary story: UI-053A.
-- Latest original story merge: `66481f5510573806b8e83d0e03e714708f8388fc` (AUTH-001).
+- Latest original story merge: `07bf31f031b252f88fe8d295d269f79f36304b3d` (AUTH-002).
 - UI-053 remains in the original in-progress count pending retrospective evidence.
 
 ---
@@ -3385,10 +3385,12 @@ through a reviewed PR, including its workspace lockfile entries.
 
 ## AUTH-002 — Configure TypeScript, build, testing and subpath exports
 
-**Verified, awaiting merge.** Branch `55/rittick-sdk/auth/configure-typescript-build-testing-and-subpath-exports`
+**Completed.** Branch `55/rittick-sdk/auth/configure-typescript-build-testing-and-subpath-exports`
 starts from the AUTH-001 merge at `66481f5510573806b8e83d0e03e714708f8388fc`.
-Completion becomes effective upon successful owner merge and verification of
-the AUTH-002 pull request.
+Implementation `4d32d931c005eca78efa6368e7549813caa72f1b` merged in
+[PR #66](https://github.com/RittickDatta/rittick-sdk/pull/66) at
+`07bf31f031b252f88fe8d295d269f79f36304b3d`. The merge is on both local main
+and origin/main.
 
 - Strict TypeScript builds clean NodeNext ESM, declarations and source maps.
   The package exports only `/core`, `/backend` and `/frontend`. The lockfile
@@ -3421,3 +3423,37 @@ integration tests apply when those integrations exist. For a packaging
 regression, reproduce with `npm run check:auth-package` using the declared
 npm baseline and a standard temp directory. Revert the AUTH-002 build and
 export changes through a reviewed PR if needed.
+
+## AUTH-003 — Define authentication domain types and entities
+
+**Verified, awaiting merge.** Branch
+`56/rittick-sdk/auth/define-authentication-domain-types-and-entities` starts
+from the verified AUTH-002 merge `07bf31f031b252f88fe8d295d269f79f36304b3d`.
+Completion becomes effective upon successful merge and verification of the
+story PR.
+
+- `@rittick/auth/core` declares a read-only account identity and the six
+  ADR-002 account states. Realm and user IDs have distinct compile-time
+  brands. The type model adds no runtime API or dependencies. User, credential,
+  session and token contracts follow in AUTH-004.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed on
+  Node 24.16.0 with npm 12.2.0.
+- The installed auth tarball accepted all six states and rejected mismatched
+  IDs, unbranded user IDs, an invalid account status and writes to the
+  read-only identity in TypeScript NodeNext and Bundler modes. Native ESM and
+  browser bundle isolation passed. `npm run check:auth-package` also passed
+  on Node 22.13.0 with npm 10.9.2.
+- `npm run test:coverage` on Node 24.16.0 and
+  `node node_modules/vitest/vitest.mjs run --coverage` on Node 22.13.0
+  passed 162 tests across 42 files. UI line and branch coverage held at
+  98.70% and 93.16%. Auth domain declarations contain no executable branches.
+- `npm run check:consumer` passed packed UI TypeScript, SPA and SSR hydration
+  in Chromium 160.0.8195.19. The sandboxed offline install failed dependency
+  resolution. The rerun used the regular Windows npm cache and produced
+  existing bundler warnings about module directives.
+
+The full UI visual suite and release CI were not run. Auth security workflow
+and real-adapter tests apply when those features exist. Reproduce declaration
+failures with `npm run check:auth-package` and recover from a merged regression
+by reverting the domain declarations and their consumer assertions through review.
