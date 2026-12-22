@@ -96,6 +96,17 @@ authentication denials that depend on account state share the
 outside these contracts. Endpoint response shaping, timing and transport
 status mapping belong to backend workflows.
 
+### Authentication persistence contracts — AUTH-007
+
+Core exports storage-neutral persistence and transaction interfaces under
+ADR-004. Reads are scoped to an authentication realm. The transaction callback
+uses realm-bound repositories and explicit atomic commands for identifier
+verification, challenge consumption, sessions, role assignment and outbox
+staging. A stable operation ID supports reconciliation of uncertain commits.
+The contract requires durable commit before success, rollback on failed work,
+and compatibility checks before accepting traffic. Concrete adapters enforce
+these guarantees and supply database-specific concurrency and failure evidence.
+
 ### Repository foundation — UI-001
 
 Status: Completed.

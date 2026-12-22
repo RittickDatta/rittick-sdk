@@ -15,7 +15,7 @@ const workspace = fileURLToPath(new URL("../", import.meta.url));
 const scratch = mkdtempSync(join(tmpdir(), "rittick-auth-"));
 const entries = ["core", "backend", "frontend"];
 const modulesByEntry = {
-  core: ["index", "config"],
+  core: ["index", "config", "persistence"],
   backend: ["index", "environment"],
   frontend: ["index"],
 };
@@ -218,6 +218,50 @@ try {
       const withCause: AuthError = { code: "internal_error", cause: new Error("synthetic") };
       // @ts-expect-error Operation-specific results reject other failure codes.
       const unexpected: AuthResult<User, "authentication_failed"> = { ok: false, error: { code: "forbidden" } };
+
+      import type {
+        AuthPersistenceAdapter, ChallengeAttempt, PersistenceResult, TransactionContext,
+      } from "@rittick/auth/core";
+      declare const adapter: AuthPersistenceAdapter;
+      const context: TransactionContext = { realmId, operationId: "auth-operation" };
+      const found: Promise<PersistenceResult<User | null>> = adapter.repositoriesFor(realmId).findUser(userId);
+      const compatible: Promise<PersistenceResult<void>> = adapter.checkCompatibility("v1");
+      const challenge: ChallengeAttempt = {
+        tokenId, userId, subjectOperationId: "pending-registration",
+        purpose: "registration", presentedDigest: tokenDigest,
+        identifier: { kind: "email", normalizedValue: "user@example.test" }, now: 1,
+      };
+      const claimed: Promise<PersistenceResult<"verified" | "rejected">> =
+        adapter.transaction(context, ({ commands }) =>
+          commands.verifyAndClaimIdentity({ ...challenge, kind: "registration", registrationMode: "both" }),
+        );
+      const rotated: Promise<PersistenceResult<void>> = adapter.transaction(context, ({ commands }) =>
+        commands.rotateSession({ userId, sessionId, expectedTokenHash: tokenDigest, replacement: {
+          ...metadata, sessionId: newSessionId, tokenHash: replacementDigest, authorizationVersion: 0,
+        }, now: 0 }),
+      );
+      declare const newSessionId: SessionId;
+      declare const replacementDigest: TokenDigest;
+      const uncertain: PersistenceResult<void> = { ok: false, error: { code: "commit_uncertain" } };
+      // @ts-expect-error Repositories require a branded realm.
+      adapter.repositoriesFor(userId);
+      // @ts-expect-error Transactions require a stable operation identifier.
+      adapter.transaction({ realmId }, ({ commands }) => commands.consumeChallenge(challenge));
+      // @ts-expect-error OTP plaintext cannot stand in for the digest.
+      const rawAttempt: ChallengeAttempt = { ...challenge, presentedDigest: rawToken };
+      // @ts-expect-error Persistence failures cannot be returned as successful outcomes.
+      const invalidCommit: PersistenceResult<void> = { ok: true, value: undefined, error: { code: "commit_uncertain" } };
+      adapter.transaction(context, async ({ commands, repositories }) => {
+        // @ts-expect-error A transaction repository has no caller-provided realm argument.
+        await repositories.findUser(realmId, userId);
+        // @ts-expect-error Revocation requires the expected token hash.
+        await commands.revokeSession({ userId, sessionId, now: 0 });
+        // @ts-expect-error Tenant role assignments require the organization ID.
+        await commands.authorizeAndAssignRole({ actorId: userId, subjectId: userId, roleId: "owner", scope: { kind: "organization" } });
+        return commands.enqueueDelivery({
+          deduplicationId: "delivery", channel: "email", encryptedPayload: "synthetic", expiresAt: 1,
+        });
+      });
       `,
       ...privatePaths.map((path) => `// @ts-expect-error Private path\nimport "${path}";`),
     ].join("\n"),
@@ -265,9 +309,9 @@ try {
         .sort(),
       [
         `${entry}.mjs`,
-        ...modulesByEntry[entry].map(
-          (name) => `node_modules/@rittick/auth/dist/${entry}/${name}.js`,
-        ),
+        ...modulesByEntry[entry]
+          .filter((name) => name !== "persistence")
+          .map((name) => `node_modules/@rittick/auth/dist/${entry}/${name}.js`),
       ].sort(),
     );
   }
