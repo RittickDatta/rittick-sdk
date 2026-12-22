@@ -88,3 +88,26 @@ export interface SingleUseToken<Purpose extends string> {
   readonly consumedAt: number | null;
   readonly invalidatedAt: number | null;
 }
+
+/** Operation failure categories shared by framework-independent auth workflows. */
+export type AuthErrorCode =
+  | "invalid_input"
+  | "authentication_failed"
+  | "forbidden"
+  | "rate_limited"
+  | "unavailable"
+  | "internal_error";
+
+/**
+ * Machine-readable failure. Use the same authentication_failed code for
+ * account-dependent denials on public authentication flows.
+ * Keep diagnostics and raw causes outside this contract.
+ */
+export interface AuthError<Code extends AuthErrorCode = AuthErrorCode> {
+  readonly code: Code;
+}
+
+/** Expected operation outcome. Narrow by checking ok before reading the payload. */
+export type AuthResult<Value, Code extends AuthErrorCode = AuthErrorCode> =
+  | { readonly ok: true; readonly value: Value; readonly error?: never }
+  | { readonly ok: false; readonly error: AuthError<Code>; readonly value?: never };

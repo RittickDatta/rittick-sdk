@@ -47,3 +47,14 @@ HTTPS configuration supplies a Secure, HttpOnly `__Host-rittick.sid` cookie
 with path `/`. Localhost development supplies the non-prefixed `rittick.sid`
 cookie. See the supported deployment topologies in
 [ADR-003](../../docs/adr/ADR-003-session-security.md).
+
+## Operation results
+
+`@rittick/auth/core` exports `AuthResult<Value, Code>` for expected
+authentication outcomes. Check `result.ok` to read the successful
+`result.value` or the failure's `result.error.code`. The second type parameter
+can restrict an operation to the `AuthErrorCode` values it can return.
+Use `authentication_failed` for public account-dependent denials. At an
+endpoint, select the response fields and wording explicitly so diagnostics,
+identifiers and secret values stay out of responses. The startup configuration
+parsers continue to throw on invalid configuration.

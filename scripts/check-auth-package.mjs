@@ -93,6 +93,7 @@ try {
       const { parseAuthConfig } = await import("@rittick/auth/core");
       const { parseAuthEnvironment } = await import("@rittick/auth/backend");
       assert.equal(parseAuthConfig({ registrationMode: "both" }).rememberMeTimeoutMs, null);
+      assert.deepEqual(Object.keys(await import("@rittick/auth/core")), ["parseAuthConfig"]);
       assert.equal(parseAuthEnvironment({
         AUTH_REGISTRATION_MODE: "both",
         AUTH_TRUSTED_ORIGINS: "https://example.test",
@@ -183,6 +184,40 @@ try {
       const wrongPurpose: SingleUseToken<"mfa-reset"> = token;
       // @ts-expect-error The user record is read-only.
       user.updatedAt = 1000;
+
+      import type { AuthError, AuthErrorCode, AuthResult } from "@rittick/auth/core";
+      declare function authenticate(): AuthResult<User, "authentication_failed" | "rate_limited">;
+      const outcome = authenticate();
+      if (outcome.ok) {
+        const authenticated: User = outcome.value;
+        // @ts-expect-error Success has no error payload.
+        outcome.error.code;
+      } else {
+        const code: "authentication_failed" | "rate_limited" = outcome.error.code;
+        // @ts-expect-error Failure has no successful value.
+        outcome.value.userId;
+      }
+      const codes: Record<AuthErrorCode, true> = {
+        invalid_input: true,
+        authentication_failed: true,
+        forbidden: true,
+        rate_limited: true,
+        unavailable: true,
+        internal_error: true,
+      };
+      const done: AuthResult<void> = { ok: true, value: undefined };
+      // @ts-expect-error Success cannot carry an error.
+      const mixedSuccess: AuthResult<User> = { ok: true, value: user, error: { code: "internal_error" } };
+      // @ts-expect-error Failure cannot carry a successful value.
+      const mixedFailure: AuthResult<User> = { ok: false, value: user, error: { code: "internal_error" } };
+      // @ts-expect-error Expected failure results require a code.
+      const missingCode: AuthResult<User> = { ok: false, error: {} };
+      // @ts-expect-error Account existence is not a shared failure code.
+      const accountMissing: AuthError = { code: "account_not_found" };
+      // @ts-expect-error Diagnostics are outside the shared error shape.
+      const withCause: AuthError = { code: "internal_error", cause: new Error("synthetic") };
+      // @ts-expect-error Operation-specific results reject other failure codes.
+      const unexpected: AuthResult<User, "authentication_failed"> = { ok: false, error: { code: "forbidden" } };
       `,
       ...privatePaths.map((path) => `// @ts-expect-error Private path\nimport "${path}";`),
     ].join("\n"),

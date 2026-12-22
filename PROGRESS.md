@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **59**
+- Completed: **60**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **135**
-- Overall completion: **30.26%**
+- Planned: **134**
+- Overall completion: **30.77%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-004 — Define user, credential, session and token contracts**
+- Last completed story: **AUTH-005 — Define configuration schemas and environment validation**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-005 is verified and awaiting merge.
+- AUTH-006 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1049,7 +1049,15 @@ merged at `62eda2d9600fe7b65df87725c1210446cf74dc51`.
 
 ## AUTH-005 — Define configuration schemas and environment validation
 
-**Verified, awaiting merge.** Core validates registration and session policy.
+**Completed.** Core validates registration and session policy.
 Backend validates environment settings, origins and cookie configuration.
-Packed auth checks and 198 tests passed on Node 22 and 24. Completion becomes
-effective upon successful merge and verification of the story PR.
+Packed auth checks and 198 tests passed on Node 22 and 24.
+[PR #69](https://github.com/RittickDatta/rittick-sdk/pull/69) merged at
+`3b199b811ae45ed6b0c472160cc5ab01c5052d5b`.
+
+## AUTH-006 — Define standardized authentication errors and result types
+
+**Verified, awaiting merge.** Core exposes shared error codes and a typed
+operation result. Packed declaration checks and 198 regression tests passed
+on Node 22 and 24. Completion becomes effective upon successful merge and
+verification of the story PR.
