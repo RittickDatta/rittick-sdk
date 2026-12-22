@@ -3625,11 +3625,13 @@ interfaces, exports and packed assertions through a reviewed PR.
 
 ## AUTH-008 — Define password hashing and verification interfaces
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `61/rittick-sdk/auth/define-password-hashing-and-verification-interfaces`
 starts from the verified AUTH-007 merge `e309b4648bd81d1d893e55fbc100c461272275b4`.
-Completion becomes effective upon successful merge and verification of the
-story PR. The PR identifies the implementation commit.
+Implementation `02bcf83231b51e8c8ce9b87d76b32c438ac3236c` merged in
+[PR #72](https://github.com/RittickDatta/rittick-sdk/pull/72) at
+`b80ad68199a825e2da01a6fa43d02025c3fbaf67`. The fetched merge tree matched the
+verified implementation and local main was fast-forwarded.
 
 - `PasswordHasher` is a type-only core export for asynchronous password
   hashing and verification. It reuses `PasswordHash` and `AuthResult`.
@@ -3655,3 +3657,37 @@ belongs to AUTH-019. The full visual and release suites are outside this
 contract story. Reproduce declaration failures with `npm run check:auth-package`.
 For a merged regression, revert the contract and its packed checks through a
 reviewed PR.
+
+## AUTH-009 — Define token generation, hashing and expiration utilities
+
+**Verified, awaiting merge.** Branch
+`62/rittick-sdk/auth/define-token-generation-hashing-and-expiration-utilities`
+starts from the verified AUTH-008 merge `b80ad68199a825e2da01a6fa43d02025c3fbaf67`.
+The PR identifies the implementation commit. Completion becomes effective
+upon successful merge and verification of the story PR.
+
+- Core generates opaque tokens from 32 Web Crypto random bytes and hashes
+  their canonical lowercase hexadecimal text with SHA-256 for storage and
+  lookup. Expiration helpers take explicit Unix millisecond timestamps,
+  reject invalid deadline inputs, and treat the exact deadline as expired.
+  This follows ADR-001, ADR-003, and ADR-009. ADR-006 governs OTPs separately.
+- Twenty-one new tests cover the random byte request, SHA-256 interoperability,
+  malformed inputs, provider failures, exact expiry, invalid clocks, and
+  overflow. Packed auth checks passed on Node 22.13.0 and 24.16.0 and covered
+  native ESM, NodeNext and Bundler declarations, and browser bundle isolation.
+- On Node 24.16.0, `npm run lint`, `npm run format:check`,
+  `npm run check:workspace`, `npm run typecheck`, `npm run build`,
+  `npm run check:package`, and `npm run test:coverage` passed. The coverage
+  run passed all 219 tests across 44 files and the ADR-010 thresholds.
+- On Node 22.13.0, `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`
+  passed the same tests and thresholds when run separately from the Node 24
+  coverage run.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 using the offline npm cache. The bundler
+  emitted existing module-directive warnings.
+
+Session lifecycle, OTP handling and atomic token consumption belong to their
+workflow stories. The full visual and release suites were outside this
+utility story. Reproduce with `npm test -- --project auth` and
+`npm run check:auth-package`. For a merged regression, revert the utility
+module, exports and corresponding tests through a reviewed PR.

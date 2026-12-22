@@ -115,6 +115,16 @@ providers. Hashing produces the branded `PasswordHash` used by
 provider errors with `AuthResult`. Under ADR-001, the core contract imports
 no platform or hashing implementation. AUTH-019 provides Argon2id.
 
+### Opaque token utilities — AUTH-009
+
+Core uses the platform Web Crypto API to generate 32-byte opaque bearer
+tokens under ADR-003 and derive SHA-256 digests for storage and lookup.
+Both values have distinct types and a canonical lowercase hexadecimal
+encoding. The digest covers the UTF-8 token text. Expiration uses an
+explicit clock and an exclusive deadline. ADR-006 governs keyed digests for
+low-entropy OTPs separately. Session state, revocation and atomic token
+consumption belong to their respective workflows.
+
 ### Repository foundation — UI-001
 
 Status: Completed.

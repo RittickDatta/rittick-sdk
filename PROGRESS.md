@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **62**
+- Completed: **63**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **132**
-- Overall completion: **31.79%**
+- Planned: **131**
+- Overall completion: **32.31%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-007 — Define persistence and transaction adapter interfaces**
+- Last completed story: **AUTH-008 — Define password hashing and verification interfaces**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-008 is verified and awaiting merge.
+- AUTH-009 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1071,6 +1071,13 @@ merged at `e309b4648bd81d1d893e55fbc100c461272275b4`.
 
 ## AUTH-008 — Define password hashing and verification interfaces
 
-**Verified, awaiting merge.** Core exports the type-only `PasswordHasher`
-contract. Packed declaration checks passed on Node 22 and 24. Completion
-becomes effective upon successful merge and verification of the story PR.
+**Completed.** Core exports the type-only `PasswordHasher` contract. Packed
+declaration checks passed on Node 22 and 24. [PR #72](https://github.com/RittickDatta/rittick-sdk/pull/72)
+merged at `b80ad68199a825e2da01a6fa43d02025c3fbaf67`.
+
+## AUTH-009 — Define token generation, hashing and expiration utilities
+
+**Verified, awaiting merge.** Core generates and hashes opaque bearer tokens
+and evaluates expiration against explicit timestamps. Packed checks and 219
+tests passed on Node 22 and 24. Completion becomes effective upon successful
+merge and verification of the story PR.
