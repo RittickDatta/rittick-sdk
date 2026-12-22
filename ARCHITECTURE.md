@@ -86,6 +86,16 @@ configuration with field-level messages that omit supplied values. Backend
 dependency injection, request-time enforcement and provider configuration
 belong to their respective implementation stories.
 
+### Authentication errors and results — AUTH-006
+
+Core exports type-only `AuthErrorCode`, `AuthError` and `AuthResult` contracts.
+The `ok` discriminant identifies the successful value or the machine-readable
+failure. Each workflow can narrow the set of failure codes it returns. Public
+authentication denials that depend on account state share the
+`authentication_failed` code under ADR-002 and ADR-006. Diagnostics stay
+outside these contracts. Endpoint response shaping, timing and transport
+status mapping belong to backend workflows.
+
 ### Repository foundation — UI-001
 
 Status: Completed.

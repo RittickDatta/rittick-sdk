@@ -3502,11 +3502,14 @@ and corresponding consumer assertions through a reviewed PR.
 
 ## AUTH-005 — Define configuration schemas and environment validation
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `58/rittick-sdk/auth/define-configuration-schemas-and-environment-validation`
 starts from AUTH-004 merge `62eda2d9600fe7b65df87725c1210446cf74dc51`.
-Completion becomes effective upon successful merge and verification of the
-story PR.
+Implementation `6aefe6abeb5751ddae829073d4ba3482346ba540` merged in
+[PR #69](https://github.com/RittickDatta/rittick-sdk/pull/69) at
+`3b199b811ae45ed6b0c472160cc5ab01c5052d5b`. GitHub reports the PR merged into
+main. The merged tree matched the verified implementation and local main
+was fast-forwarded to the merge.
 
 - `parseAuthConfig` validates the four ADR-002 registration modes and ADR-003
   session deadlines. Applications select their registration mode explicitly.
@@ -3539,3 +3542,41 @@ configuration failure with `npm test -- --project auth` and check the packed
 entry points with `npm run check:auth-package`. For a merged regression, revert
 the parsers, exports, acceptance checks and coverage configuration through a
 reviewed PR.
+
+## AUTH-006 — Define standardized authentication errors and result types
+
+**Verified, awaiting merge.** Branch
+`59/rittick-sdk/auth/define-standardized-authentication-errors-and-result-types`
+starts from the verified AUTH-005 merge `3b199b811ae45ed6b0c472160cc5ab01c5052d5b`.
+Completion becomes effective upon successful merge and verification of the
+story PR.
+
+- The existing core subpath exports `AuthErrorCode`, `AuthError` and
+  `AuthResult`. Consumers narrow success and failure by `ok` and can
+  restrict the failure codes of each operation. The generic
+  `authentication_failed` code supports the public response policies
+  in ADR-002 and ADR-006. Raw diagnostic causes stay outside the contract.
+- Packed declaration checks passed in TypeScript NodeNext and Bundler modes.
+  They exercise result narrowing, success without a payload, operation-specific
+  codes, and rejection of mixed result payloads, missing codes, account-specific
+  failure codes and diagnostic fields. Prior identity, record and startup
+  configuration assertions passed. Native ESM and browser bundle checks
+  confirmed the type-only additions preserve the existing runtime exports
+  and package isolation. No dependencies were added.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed on
+  Node 24.16.0 with npm 12.2.0. `npm run check:auth-package` also passed on
+  Node 22.13.0 with npm 10.9.2.
+- `npm run test:coverage` on Node 24.16.0 and
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`
+  on Node 22.13.0 passed all 198 tests across 43 files and the existing ADR-010
+  coverage thresholds.
+- `npm run check:consumer` passed packed UI TypeScript, SPA and SSR hydration
+  in Chromium 160.0.8195.19 using the offline npm cache. The bundler emitted
+  existing module-directive warnings.
+
+Endpoint serialization, timing and HTTP status policy belong to backend
+workflow stories. Runtime auth enforcement, adapter integration, the full UI
+visual suite and release CI were outside this story's validation scope.
+Reproduce declaration failures with `npm run check:auth-package`. For a merged
+regression, revert the declarations and packed assertions through a reviewed PR.
