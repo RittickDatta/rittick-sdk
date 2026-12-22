@@ -6,4 +6,12 @@ This private npm workspace establishes the source boundaries for the independent
 - `src/backend` will integrate with Express 5 and application-owned persistence. It may depend on core.
 - `src/frontend` will integrate with React 19 and compose `@rittick/ui`. It may depend on core and must stay independent of backend code.
 
-The source modules are placeholders. AUTH-002 establishes TypeScript, builds, tests and explicit public subpath exports. Optional database adapter subpaths and integration peers will be introduced with the relevant implementations. See [ADR-001](../../docs/adr/ADR-001-package-architecture.md).
+The private package provides ESM entry points at `@rittick/auth/core`,
+`@rittick/auth/backend`, and `@rittick/auth/frontend`, each with TypeScript
+declarations. The entries are empty until feature stories add public APIs.
+Integration peers and database adapter subpaths arrive with their implementations.
+See [ADR-001](../../docs/adr/ADR-001-package-architecture.md).
+
+Run `npm run build --workspace=@rittick/auth` to build the package,
+`npm test -- --project auth` to run its Node tests, and
+`npm run check:auth-package` to verify a clean installation of the local tarball.

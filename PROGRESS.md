@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **55**
+- Completed: **56**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **139**
-- Overall completion: **28.21%**
+- Planned: **138**
+- Overall completion: **28.72%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **UI-052 — Complete component, accessibility, theme and visual-style testing**
+- Last completed story: **AUTH-001 — Initialize authentication repository, workspace and package architecture**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-001 is verified and awaiting merge.
+- AUTH-002 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1023,6 +1023,11 @@ The owner did not report individual manual keyboard or assistive technology resu
 
 ## AUTH-001 — Initialize authentication repository, workspace and package architecture
 
-**Verified, awaiting merge.** Adds the private `@rittick/auth` workspace and establishes the
-core, backend and frontend source boundaries within the existing repository.
-Completion becomes effective upon verified merge of the story PR.
+**Completed.** Added the private `@rittick/auth` workspace and established the
+core, backend and frontend source boundaries. [PR #65](https://github.com/RittickDatta/rittick-sdk/pull/65)
+merged at `66481f5510573806b8e83d0e03e714708f8388fc`.
+
+## AUTH-002 — Configure TypeScript, build, testing and subpath exports
+
+**Verified, awaiting merge.** Adds the strict TypeScript build, Node tests and three explicit
+ESM subpaths. Completion becomes effective upon verified merge of the story PR.
