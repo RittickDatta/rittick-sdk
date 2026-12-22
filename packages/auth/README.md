@@ -24,3 +24,26 @@ See [ADR-001](../../docs/adr/ADR-001-package-architecture.md).
 Run `npm run build --workspace=@rittick/auth` to build the package,
 `npm test -- --project auth` to run its Node tests, and
 `npm run check:auth-package` to verify a clean installation of the local tarball.
+
+## Configuration
+
+Call `parseAuthConfig` from `@rittick/auth/core` to validate policy values
+supplied in code. On the server, call `parseAuthEnvironment(process.env)` from
+`@rittick/auth/backend` before starting the application. The parser reads the
+supplied object and throws on invalid configuration. It does not load files or
+mutate the environment.
+
+| Variable                      | Accepted values                                                                                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AUTH_REGISTRATION_MODE`      | Required. `email-only`, `phone-only`, `either`, or `both`.                                                                                                 |
+| `AUTH_TRUSTED_ORIGINS`        | Required. Comma-separated exact URL origins in canonical form, such as `https://app.example.test`. Use HTTPS origins in the supported deployment topology. |
+| `AUTH_TRANSPORT`              | Defaults to `https`. Explicit `localhost-http` requires `NODE_ENV=development` and HTTP origins with hostname `localhost`.                                 |
+| `AUTH_COOKIE_SAME_SITE`       | `Lax` (default) or `Strict`.                                                                                                                               |
+| `AUTH_IDLE_TIMEOUT_MS`        | Positive decimal milliseconds, default 12 hours.                                                                                                           |
+| `AUTH_ABSOLUTE_TIMEOUT_MS`    | Positive decimal milliseconds, default 7 days. Must be at least the idle timeout.                                                                          |
+| `AUTH_REMEMBER_ME_TIMEOUT_MS` | Omit to disable remember-me. To enable it, specify positive decimal milliseconds between the absolute timeout and 30 days, inclusive.                      |
+
+HTTPS configuration supplies a Secure, HttpOnly `__Host-rittick.sid` cookie
+with path `/`. Localhost development supplies the non-prefixed `rittick.sid`
+cookie. See the supported deployment topologies in
+[ADR-003](../../docs/adr/ADR-003-session-security.md).

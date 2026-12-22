@@ -14,6 +14,11 @@ const require = createRequire(import.meta.url);
 const workspace = fileURLToPath(new URL("../", import.meta.url));
 const scratch = mkdtempSync(join(tmpdir(), "rittick-auth-"));
 const entries = ["core", "backend", "frontend"];
+const modulesByEntry = {
+  core: ["index", "config"],
+  backend: ["index", "environment"],
+  frontend: ["index"],
+};
 const privatePaths = [
   "@rittick/auth",
   "@rittick/auth/dist/core/index.js",
@@ -40,7 +45,9 @@ try {
       "README.md",
       "package.json",
       ...entries.flatMap((entry) =>
-        ["d.ts", "js", "js.map"].map((ext) => `dist/${entry}/index.${ext}`),
+        modulesByEntry[entry].flatMap((name) =>
+          ["d.ts", "js", "js.map"].map((ext) => `dist/${entry}/${name}.${ext}`),
+        ),
       ),
     ].sort(),
   );
@@ -83,7 +90,15 @@ try {
       import assert from "node:assert/strict";
       import { createRequire } from "node:module";
       ${imports}
-      assert.deepEqual(Object.keys(await import("@rittick/auth/core")), []);
+      const { parseAuthConfig } = await import("@rittick/auth/core");
+      const { parseAuthEnvironment } = await import("@rittick/auth/backend");
+      assert.equal(parseAuthConfig({ registrationMode: "both" }).rememberMeTimeoutMs, null);
+      assert.equal(parseAuthEnvironment({
+        AUTH_REGISTRATION_MODE: "both",
+        AUTH_TRUSTED_ORIGINS: "https://example.test",
+      }).cookie.name, "__Host-rittick.sid");
+      assert.throws(() => parseAuthEnvironment({ AUTH_REGISTRATION_MODE: "both" }), /AUTH_TRUSTED_ORIGINS/);
+      assert.deepEqual(Object.keys(await import("@rittick/auth/frontend")), []);
       const require = createRequire(import.meta.url);
       for (const path of ${JSON.stringify(privatePaths)}) {
         await assert.rejects(import(path), { code: "ERR_PACKAGE_PATH_NOT_EXPORTED" });
@@ -102,6 +117,15 @@ try {
       imports,
       `
       import type { AccountIdentity, AccountStatus, AuthRealmId, UserId } from "@rittick/auth/core";
+      import { parseAuthConfig, type AuthConfig } from "@rittick/auth/core";
+      import { parseAuthEnvironment, type AuthEnvironmentConfig } from "@rittick/auth/backend";
+
+      const policy: AuthConfig = parseAuthConfig({ registrationMode: "both" });
+      const environment: AuthEnvironmentConfig = parseAuthEnvironment({
+        AUTH_REGISTRATION_MODE: policy.registrationMode,
+        AUTH_TRUSTED_ORIGINS: "https://example.test",
+      });
+      const cookiePath: "/" = environment.cookie.path;
 
       declare const realmId: AuthRealmId;
       declare const userId: UserId;
@@ -204,7 +228,12 @@ try {
         .filter((id) => id !== "\0rolldown/runtime.js")
         .map((id) => relative(scratch, id).replaceAll("\\", "/"))
         .sort(),
-      [`${entry}.mjs`, `node_modules/@rittick/auth/dist/${entry}/index.js`],
+      [
+        `${entry}.mjs`,
+        ...modulesByEntry[entry].map(
+          (name) => `node_modules/@rittick/auth/dist/${entry}/${name}.js`,
+        ),
+      ].sort(),
     );
   }
   console.log(`Packed auth ESM, TypeScript and browser bundle checks passed on ${process.version}`);

@@ -1,3 +1,6 @@
+export { parseAuthConfig } from "./config.js";
+export type { AuthConfig, RegistrationMode } from "./config.js";
+
 declare const authRealmId: unique symbol;
 declare const userId: unique symbol;
 declare const sessionId: unique symbol;

@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **58**
+- Completed: **59**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **136**
-- Overall completion: **29.74%**
+- Planned: **135**
+- Overall completion: **30.26%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-003 — Define authentication domain types and entities**
+- Last completed story: **AUTH-004 — Define user, credential, session and token contracts**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-004 is verified and awaiting merge.
+- AUTH-005 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1042,7 +1042,14 @@ lifecycle types. Packed auth checks and 162 tests passed on Node 22 and 24.
 
 ## AUTH-004 — Define user, credential, session and token contracts
 
-**Verified, awaiting merge.** The packed core subpath exposes read-only user,
+**Completed.** The packed core subpath exposes read-only user,
 password credential, session and token contracts. Packed checks and 162 tests
-passed on Node 22 and 24. Completion becomes effective upon successful merge
-and verification of the story PR.
+passed on Node 22 and 24. [PR #68](https://github.com/RittickDatta/rittick-sdk/pull/68)
+merged at `62eda2d9600fe7b65df87725c1210446cf74dc51`.
+
+## AUTH-005 — Define configuration schemas and environment validation
+
+**Verified, awaiting merge.** Core validates registration and session policy.
+Backend validates environment settings, origins and cookie configuration.
+Packed auth checks and 198 tests passed on Node 22 and 24. Completion becomes
+effective upon successful merge and verification of the story PR.
