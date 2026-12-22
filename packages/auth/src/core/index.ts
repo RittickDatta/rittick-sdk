@@ -1,5 +1,18 @@
 export { parseAuthConfig } from "./config.js";
 export type { AuthConfig, RegistrationMode } from "./config.js";
+export type {
+  AuthAtomicCommands,
+  AuthDeliveryIntent,
+  AuthPersistenceAdapter,
+  AuthRepositories,
+  AuthTransaction,
+  ChallengeAttempt,
+  IdentityVerification,
+  PersistenceErrorCode,
+  PersistenceResult,
+  RoleAssignment,
+  TransactionContext,
+} from "./persistence.js";
 
 declare const authRealmId: unique symbol;
 declare const userId: unique symbol;

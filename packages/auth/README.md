@@ -58,3 +58,15 @@ Use `authentication_failed` for public account-dependent denials. At an
 endpoint, select the response fields and wording explicitly so diagnostics,
 identifiers and secret values stay out of responses. The startup configuration
 parsers continue to throw on invalid configuration.
+
+## Persistence adapters
+
+`AuthPersistenceAdapter` from `@rittick/auth/core` defines the contract for
+application-owned storage. Check schema and deployment compatibility at startup.
+Use realm-scoped repositories for reads and transaction-bound commands for
+security-critical writes. A transaction receives a stable operation ID,
+reports success after durable commit, and returns a typed failure when the
+adapter cannot confirm the commit. Keep provider calls outside transaction
+callbacks and stage encrypted delivery intent through the outbox command.
+See [ADR-004](../../docs/adr/ADR-004-persistence-adapters.md) for the guarantees
+concrete adapters must demonstrate.

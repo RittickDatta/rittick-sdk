@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **60**
+- Completed: **61**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **134**
-- Overall completion: **30.77%**
+- Planned: **133**
+- Overall completion: **31.28%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-005 — Define configuration schemas and environment validation**
+- Last completed story: **AUTH-006 — Define standardized authentication errors and result types**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-006 is verified and awaiting merge.
+- AUTH-007 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1057,7 +1057,14 @@ Packed auth checks and 198 tests passed on Node 22 and 24.
 
 ## AUTH-006 — Define standardized authentication errors and result types
 
-**Verified, awaiting merge.** Core exposes shared error codes and a typed
+**Completed.** Core exposes shared error codes and a typed
 operation result. Packed declaration checks and 198 regression tests passed
-on Node 22 and 24. Completion becomes effective upon successful merge and
-verification of the story PR.
+on Node 22 and 24. [PR #70](https://github.com/RittickDatta/rittick-sdk/pull/70)
+merged at `524a9e75538b4389697a843e6c1bc70f2f356e49`.
+
+## AUTH-007 — Define persistence and transaction adapter interfaces
+
+**Verified, awaiting merge.** Core defines storage-neutral repository,
+transaction and atomic command contracts. Packed declaration checks and 198
+regression tests passed on Node 22 and 24. Completion becomes effective upon
+successful merge and verification of the story PR.
