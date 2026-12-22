@@ -61,7 +61,20 @@ account status fields. Brand types distinguish the application realm from
 the stable opaque user ID. `AccountStatus` expresses the six ADR-002 lifecycle
 states independently of contact verification. Brands are compile-time types.
 Identity validation and account transitions belong to the workflows that own
-them. The full user, credential, session and token contracts follow in AUTH-004.
+them.
+
+### Authentication record contracts — AUTH-004
+
+The existing core subpath exposes read-only `User`, `PasswordCredential`,
+`Session`, `SessionMetadata` and `SingleUseToken` declarations. User records
+reuse the account identity from AUTH-003. Credentials, sessions and tokens
+have separate realm-scoped records. Session fields cover idle and absolute
+expiration, revocation and authorization versioning under ADR-003. Device APIs
+must explicitly project metadata from the session record before serialization.
+Raw tokens, persisted token digests and password hashes have distinct
+compile-time brands. Timestamps use Unix epoch milliseconds. Issuance,
+validation, digest derivation, subject binding and persistence operations
+belong to their respective follow-on stories.
 
 ### Repository foundation — UI-001
 

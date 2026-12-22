@@ -3426,11 +3426,14 @@ export changes through a reviewed PR if needed.
 
 ## AUTH-003 — Define authentication domain types and entities
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `56/rittick-sdk/auth/define-authentication-domain-types-and-entities` starts
 from the verified AUTH-002 merge `07bf31f031b252f88fe8d295d269f79f36304b3d`.
-Completion becomes effective upon successful merge and verification of the
-story PR.
+Implementation `d6fe88fdacbb6edb3b5f8b8594c59cdbf867ff1a` merged in
+[PR #67](https://github.com/RittickDatta/rittick-sdk/pull/67) at
+`158d75f657b5e357cc868e0b4a597e3ec53319eb`. GitHub reports the PR as merged.
+Local main and origin/main matched that merge, whose tree matched the verified
+implementation.
 
 - `@rittick/auth/core` declares a read-only account identity and the six
   ADR-002 account states. Realm and user IDs have distinct compile-time
@@ -3457,3 +3460,39 @@ The full UI visual suite and release CI were not run. Auth security workflow
 and real-adapter tests apply when those features exist. Reproduce declaration
 failures with `npm run check:auth-package` and recover from a merged regression
 by reverting the domain declarations and their consumer assertions through review.
+
+## AUTH-004 — Define user, credential, session and token contracts
+
+**Verified, awaiting merge.** Branch
+`57/rittick-sdk/auth/define-user-credential-session-and-token-contracts`
+starts from the verified AUTH-003 merge `158d75f657b5e357cc868e0b4a597e3ec53319eb`.
+Completion becomes effective upon successful merge and verification of the
+story PR.
+
+- Core declares user and password-credential records, session and device
+  metadata, and purpose-bound single-use token fields. These declarations
+  follow the package boundary in ADR-001, identity separation in ADR-002,
+  session record requirements in ADR-003 and token lifecycle in ADR-006.
+- The packed auth consumer resolves the declarations in TypeScript NodeNext
+  and Bundler modes. It checks raw token, digest and password hash separation,
+  branded ID and purpose separation, read-only user records and the session
+  metadata field boundary. AUTH-003 identity assertions, native ESM imports
+  and browser bundle isolation also passed. No dependency changes.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed on
+  Node 24.16.0 with npm 12.2.0. A separate `npm run check:auth-package` passed
+  on Node 22.13.0 with npm 10.9.2.
+- `npm run test:coverage` on Node 24.16.0 and
+  `node node_modules/vitest/vitest.mjs run --coverage` on Node 22.13.0 passed
+  all 162 tests across 42 files. Coverage was 98.70% lines and 93.16% branches
+  on both. Auth declarations emit no executable behavior.
+- `npm run check:consumer` passed packed UI TypeScript, SPA and SSR hydration
+  checks in Chromium 160.0.8195.19. The command used the existing offline
+  cache and emitted existing bundler warnings about module directives.
+
+TypeScript brands and metadata interfaces provide compile-time guarantees.
+Device responses must project metadata explicitly at runtime. Runtime auth
+security, adapter integration, full UI visual and release suites were outside
+this story's validation scope. Reproduce declaration failures with
+`npm run check:auth-package`. For a merged regression, revert the contracts
+and corresponding consumer assertions through a reviewed PR.

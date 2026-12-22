@@ -1,5 +1,10 @@
 declare const authRealmId: unique symbol;
 declare const userId: unique symbol;
+declare const sessionId: unique symbol;
+declare const tokenId: unique symbol;
+declare const rawToken: unique symbol;
+declare const tokenDigest: unique symbol;
+declare const passwordHash: unique symbol;
 
 /** The application's identity namespace, independent of RBAC organizations. */
 export type AuthRealmId = string & { readonly [authRealmId]: true };
@@ -16,4 +21,67 @@ export interface AccountIdentity {
   readonly realmId: AuthRealmId;
   readonly userId: UserId;
   readonly status: AccountStatus;
+}
+
+/** User record. Contact identifiers are stored separately under ADR-002. */
+export interface User extends AccountIdentity {
+  readonly createdAt: number;
+  readonly updatedAt: number;
+}
+
+/** Encoded password hash produced by the password hashing implementation. */
+export type PasswordHash = string & { readonly [passwordHash]: true };
+
+/** Realm-scoped password credential. Account identity and status live on the user. */
+export interface PasswordCredential {
+  readonly realmId: AuthRealmId;
+  readonly userId: UserId;
+  readonly passwordHash: PasswordHash;
+  readonly updatedAt: number;
+}
+
+/** Stable session identifier, independent of the bearer token. */
+export type SessionId = string & { readonly [sessionId]: true };
+
+/** Stable identifier for a single-use token record. */
+export type TokenId = string & { readonly [tokenId]: true };
+
+/** Secret presented during an authentication flow. Keep it out of persistence and logs. */
+export type RawToken = string & { readonly [rawToken]: true };
+
+/** Persistable token digest. The owning flow determines how it must be derived. */
+export type TokenDigest = string & { readonly [tokenDigest]: true };
+
+/** Safe device-management fields. All timestamps are Unix epoch milliseconds. */
+export interface SessionMetadata {
+  readonly sessionId: SessionId;
+  readonly createdAt: number;
+  readonly lastSeenAt: number;
+  readonly idleExpiresAt: number;
+  readonly absoluteExpiresAt: number;
+  readonly revokedAt: number | null;
+}
+
+/** Server-side session record under ADR-003. */
+export interface Session extends SessionMetadata {
+  readonly realmId: AuthRealmId;
+  readonly userId: UserId;
+  readonly tokenHash: TokenDigest;
+  readonly authorizationVersion: number;
+}
+
+/**
+ * Persistence fields shared by purpose-bound, single-use tokens.
+ * Flow-specific records supply their concrete purpose and subject bindings.
+ * All timestamps are Unix epoch milliseconds.
+ */
+export interface SingleUseToken<Purpose extends string> {
+  readonly tokenId: TokenId;
+  readonly realmId: AuthRealmId;
+  readonly purpose: Purpose;
+  readonly tokenDigest: TokenDigest;
+  readonly createdAt: number;
+  readonly expiresAt: number;
+  readonly consumedAt: number | null;
+  readonly invalidatedAt: number | null;
 }

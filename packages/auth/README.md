@@ -12,6 +12,12 @@ declarations. Core exports the type-only `AccountIdentity`, `AccountStatus`,
 `AuthRealmId` and `UserId` models. The ID brands distinguish realm and user IDs
 at compile time. ID generation, validation and lifecycle enforcement belong
 to the workflows that use these types.
+
+The core subpath also exports the `User`, `PasswordCredential`, `Session`,
+`SessionMetadata` and `SingleUseToken` record contracts. Timestamps use Unix
+epoch milliseconds. Raw tokens, token digests and password hashes have distinct
+compile-time types. Device responses require an explicit field projection to
+exclude sensitive session fields at runtime.
 Integration peers and database adapter subpaths arrive with their implementations.
 See [ADR-001](../../docs/adr/ADR-001-package-architecture.md).
 
