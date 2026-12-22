@@ -3660,11 +3660,13 @@ reviewed PR.
 
 ## AUTH-009 — Define token generation, hashing and expiration utilities
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `62/rittick-sdk/auth/define-token-generation-hashing-and-expiration-utilities`
 starts from the verified AUTH-008 merge `b80ad68199a825e2da01a6fa43d02025c3fbaf67`.
-The PR identifies the implementation commit. Completion becomes effective
-upon successful merge and verification of the story PR.
+Implementation `9afd0b29048406ea6cb9042c269af09a94eb53b1` merged in
+[PR #73](https://github.com/RittickDatta/rittick-sdk/pull/73) at
+`7a78c1be43176d5c443df69c38e4d240fc2dc748`. The fetched merge tree matched the
+verified implementation and local main was fast-forwarded.
 
 - Core generates opaque tokens from 32 Web Crypto random bytes and hashes
   their canonical lowercase hexadecimal text with SHA-256 for storage and
@@ -3691,3 +3693,37 @@ workflow stories. The full visual and release suites were outside this
 utility story. Reproduce with `npm test -- --project auth` and
 `npm run check:auth-package`. For a merged regression, revert the utility
 module, exports and corresponding tests through a reviewed PR.
+
+## AUTH-010 — Define email delivery and template adapter interfaces
+
+**Verified, awaiting merge.** Branch
+`63/rittick-sdk/auth/define-email-delivery-and-template-adapter-interfaces`
+starts from the verified AUTH-009 merge `7a78c1be43176d5c443df69c38e4d240fc2dc748`.
+The PR identifies the implementation commit. Completion becomes effective
+upon successful merge and verification of the story PR.
+
+- Core exports type-only adapters for rendering typed email templates and
+  submitting rendered messages. The delivery request includes one workflow
+  recipient, the realm and the outbox deduplication ID. The result models
+  acceptance, retryable failure, permanent failure and uncertain submission.
+  ADR-004 and ADR-006 govern post-commit delivery, retries and redaction.
+- Packed checks passed on Node 24.16.0 and 22.13.0. The ES2022 consumer
+  fixture verifies template ID and data matching, plain-text content, the
+  single recipient, required deduplication ID and delivery outcomes under
+  NodeNext and Bundler resolution. Existing ESM exports and browser bundle
+  isolation passed. No dependencies were added.
+- On Node 24.16.0, `npm run lint`, `npm run format:check`,
+  `npm run check:workspace`, `npm run typecheck`, `npm run build`,
+  `npm run check:package`, and `npm run test:coverage` passed.
+  On Node 22.13.0, `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`
+  also passed. Both coverage runs passed all 219 tests across 44 files and
+  the ADR-010 thresholds.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 using the offline npm cache. The
+  bundler emitted existing module-directive warnings.
+
+Live provider, retry, and outbox integration checks belong to their workflow
+stories. The full visual and release suites were outside this contract story.
+Reproduce declaration failures with `npm run check:auth-package`. For a merged
+regression, revert the email contracts, exports and corresponding packed
+checks through a reviewed PR.

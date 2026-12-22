@@ -15,7 +15,7 @@ const workspace = fileURLToPath(new URL("../", import.meta.url));
 const scratch = mkdtempSync(join(tmpdir(), "rittick-auth-"));
 const entries = ["core", "backend", "frontend"];
 const modulesByEntry = {
-  core: ["index", "config", "persistence", "tokens"],
+  core: ["index", "config", "email", "persistence", "tokens"],
   backend: ["index", "environment"],
   frontend: ["index"],
 };
@@ -259,6 +259,47 @@ try {
       const wrongFailure: Awaited<ReturnType<PasswordHasher["verify"]>> = { ok: false, error: { code: "authentication_failed" } };
 
       import type {
+        AuthEmailContent, AuthEmailDeliveryAdapter, AuthEmailDeliveryOutcome,
+        AuthEmailDeliveryRequest, AuthEmailTemplateAdapter, AuthEmailTemplateRequest,
+      } from "@rittick/auth/core";
+      interface Templates {
+        verification: { code: string };
+        securityNotice: { reason: string };
+      }
+      const renderer: AuthEmailTemplateAdapter<Templates> = {
+        async render(request) {
+          const text = request.templateId === "verification" ? request.data.code : request.data.reason;
+          return { ok: true, value: { subject: "Synthetic message", text } };
+        },
+      };
+      declare const sender: AuthEmailDeliveryAdapter;
+      const template: AuthEmailTemplateRequest<Templates> = {
+        templateId: "verification", data: { code: "synthetic" },
+      };
+      async function submitEmail(deduplicationId: string) {
+        const rendered = await renderer.render(template);
+        if (!rendered.ok) return;
+        const content: AuthEmailContent = rendered.value;
+        const request: AuthEmailDeliveryRequest = {
+          realmId, deduplicationId, to: "account@example.test", content,
+        };
+        const outcome: AuthEmailDeliveryOutcome = await sender.send(request);
+        // @ts-expect-error Submission requires a stable outbox deduplication ID.
+        await sender.send({ realmId, to: request.to, content });
+        // @ts-expect-error One delivery request has exactly one recipient field.
+        await sender.send({ ...request, to: [request.to] });
+        // @ts-expect-error Template data is checked against its selected ID.
+        await renderer.render({ templateId: "securityNotice", data: { code: "synthetic" } });
+        // @ts-expect-error Unknown template IDs are rejected.
+        await renderer.render({ templateId: "welcome", data: { code: "synthetic" } });
+      }
+      // @ts-expect-error Plain-text content is required even when HTML is available.
+      const htmlOnly: AuthEmailContent = { subject: "Synthetic message", html: "<p>Example</p>" };
+      const uncertainDelivery: AuthEmailDeliveryOutcome = "delivery_uncertain";
+      // @ts-expect-error Provider acceptance cannot promise delivery to the recipient.
+      const delivered: AuthEmailDeliveryOutcome = "delivered";
+
+      import type {
         AuthPersistenceAdapter, ChallengeAttempt, PersistenceResult, TransactionContext,
       } from "@rittick/auth/core";
       declare const adapter: AuthPersistenceAdapter;
@@ -309,6 +350,8 @@ try {
     runNode(
       [
         require.resolve("typescript/lib/tsc.js"),
+        "--target",
+        "ES2022",
         "--module",
         module,
         "--moduleResolution",
@@ -349,7 +392,7 @@ try {
       [
         `${entry}.mjs`,
         ...modulesByEntry[entry]
-          .filter((name) => name !== "persistence")
+          .filter((name) => name !== "email" && name !== "persistence")
           .map((name) => `node_modules/@rittick/auth/dist/${entry}/${name}.js`),
       ].sort(),
     );

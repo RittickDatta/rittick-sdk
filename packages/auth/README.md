@@ -94,3 +94,19 @@ OTP storage requires a keyed digest under [ADR-006](../../docs/adr/ADR-006-otp-r
 millisecond deadline and rejects invalid or overflowing inputs.
 `isTokenExpired(expiresAt, now)` treats the exact deadline and invalid
 timestamps as expired. Supply server time when enforcing an auth policy.
+
+## Email adapters
+
+Implement `AuthEmailTemplateAdapter<Templates>` with a map from template IDs
+to their data types. Return an email subject and plain text, with optional HTML.
+Escape interpolated values for their output context and keep template inputs
+and rendered secrets out of operational records.
+
+An outbox worker calls `AuthEmailDeliveryAdapter.send` after commit and after
+checking the intent's expiry and the state of any associated challenge. Supply
+one recipient, the realm, and the original deduplication ID on each attempt.
+Use that identity
+for provider idempotency when supported. `accepted` means the provider
+acknowledged the request. Use `delivery_uncertain` when it may have accepted
+without acknowledging. The worker owns retry policy and expiry. Keep delivery
+outcomes and provider diagnostics internal.

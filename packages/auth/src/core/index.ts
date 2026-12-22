@@ -1,5 +1,13 @@
 export { parseAuthConfig } from "./config.js";
 export type { AuthConfig, RegistrationMode } from "./config.js";
+export type {
+  AuthEmailContent,
+  AuthEmailDeliveryAdapter,
+  AuthEmailDeliveryOutcome,
+  AuthEmailDeliveryRequest,
+  AuthEmailTemplateAdapter,
+  AuthEmailTemplateRequest,
+} from "./email.js";
 export {
   calculateTokenExpiry,
   generateOpaqueToken,

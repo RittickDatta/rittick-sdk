@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **63**
+- Completed: **64**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **131**
-- Overall completion: **32.31%**
+- Planned: **130**
+- Overall completion: **32.82%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-008 — Define password hashing and verification interfaces**
+- Last completed story: **AUTH-009 — Define token generation, hashing and expiration utilities**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-009 is verified and awaiting merge.
+- AUTH-010 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1077,7 +1077,14 @@ merged at `b80ad68199a825e2da01a6fa43d02025c3fbaf67`.
 
 ## AUTH-009 — Define token generation, hashing and expiration utilities
 
-**Verified, awaiting merge.** Core generates and hashes opaque bearer tokens
-and evaluates expiration against explicit timestamps. Packed checks and 219
-tests passed on Node 22 and 24. Completion becomes effective upon successful
-merge and verification of the story PR.
+**Completed.** Core generates and hashes opaque bearer tokens and evaluates
+expiration against explicit timestamps. Packed checks and 219 tests passed
+on Node 22 and 24. [PR #73](https://github.com/RittickDatta/rittick-sdk/pull/73)
+merged at `7a78c1be43176d5c443df69c38e4d240fc2dc748`.
+
+## AUTH-010 — Define email delivery and template adapter interfaces
+
+**Verified, awaiting merge.** Core defines type-only email template and
+delivery adapters. Packed checks and all 219 regression tests passed on Node
+22 and 24. Completion becomes effective upon successful merge and verification
+of the story PR.

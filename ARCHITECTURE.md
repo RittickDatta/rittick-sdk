@@ -125,6 +125,16 @@ explicit clock and an exclusive deadline. ADR-006 governs keyed digests for
 low-entropy OTPs separately. Session state, revocation and atomic token
 consumption belong to their respective workflows.
 
+### Email adapter contracts — AUTH-010
+
+Core exports type-only contracts for rendering application-defined email
+templates and submitting rendered messages. Each template ID determines its
+input data shape. The delivery request carries a realm and the outbox's
+stable deduplication ID. Outcomes distinguish provider acceptance, retryable
+and permanent failure, and uncertain submission. Under ADR-004 and ADR-006,
+workers check the committed intent and any associated challenge before sending.
+Concrete transports and provider integration arrive in AUTH-032.
+
 ### Repository foundation — UI-001
 
 Status: Completed.
