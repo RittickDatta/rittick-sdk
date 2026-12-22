@@ -3586,11 +3586,13 @@ regression, revert the declarations and packed assertions through a reviewed PR.
 
 ## AUTH-007 — Define persistence and transaction adapter interfaces
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `60/rittick-sdk/auth/define-persistence-and-transaction-adapter-interfaces`
 starts from the verified AUTH-006 merge `524a9e75538b4389697a843e6c1bc70f2f356e49`.
-Completion becomes effective upon successful merge and verification of the
-story PR.
+Implementation `457fd20746aca2368223042fc30bb12a8458665c` merged in
+[PR #71](https://github.com/RittickDatta/rittick-sdk/pull/71) at
+`e309b4648bd81d1d893e55fbc100c461272275b4`. The tree fetched from GitHub
+matched the verified implementation and local main was fast-forwarded.
 
 - Core declares realm-scoped read repositories, transactional interfaces and
   explicit commands for identity ownership, challenge consumption, session
@@ -3620,3 +3622,36 @@ when concrete adapters are implemented. Full UI visual and release suites
 were outside this story's validation scope. Reproduce declaration failures
 with `npm run check:auth-package`. For a merged regression, revert the
 interfaces, exports and packed assertions through a reviewed PR.
+
+## AUTH-008 — Define password hashing and verification interfaces
+
+**Verified, awaiting merge.** Branch
+`61/rittick-sdk/auth/define-password-hashing-and-verification-interfaces`
+starts from the verified AUTH-007 merge `e309b4648bd81d1d893e55fbc100c461272275b4`.
+Completion becomes effective upon successful merge and verification of the
+story PR. The PR identifies the implementation commit.
+
+- `PasswordHasher` is a type-only core export for asynchronous password
+  hashing and verification. It reuses `PasswordHash` and `AuthResult`.
+  Verification distinguishes a match, a mismatch and an operational error.
+  The auth README documents how to handle credentials and provider failures.
+- Packed auth checks passed on Node 24.16.0 and 22.13.0 in NodeNext and
+  Bundler modes. They cover result narrowing, credential compatibility,
+  rejection of plaintext and token digests as stored hashes, and restricted
+  failure codes. The native ESM and browser checks passed with no added
+  runtime exports or dependencies, following ADR-001 and ADR-009.
+- On Node 24.16.0, `npm run lint`, `npm run format:check`,
+  `npm run check:workspace`, `npm run typecheck`, `npm run build`,
+  `npm run check:package` and `npm run test:coverage` passed. All 198 tests
+  across 43 files passed with the ADR-010 coverage thresholds.
+- On Node 22.13.0, `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`
+  passed the same 198 tests and coverage thresholds.
+- `npm run check:consumer` passed TypeScript, SPA and SSR hydration in Chromium
+  160.0.8195.19 using the offline npm cache. The bundler emitted existing
+  module-directive warnings.
+
+Provider behavior, including Argon2id verification and runtime security tests,
+belongs to AUTH-019. The full visual and release suites are outside this
+contract story. Reproduce declaration failures with `npm run check:auth-package`.
+For a merged regression, revert the contract and its packed checks through a
+reviewed PR.

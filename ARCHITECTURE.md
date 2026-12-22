@@ -107,6 +107,14 @@ The contract requires durable commit before success, rollback on failed work,
 and compatibility checks before accepting traffic. Concrete adapters enforce
 these guarantees and supply database-specific concurrency and failure evidence.
 
+### Password hashing contracts — AUTH-008
+
+Core exports a type-only `PasswordHasher` interface for server-side
+providers. Hashing produces the branded `PasswordHash` used by
+`PasswordCredential`. Verification distinguishes a match or mismatch from
+provider errors with `AuthResult`. Under ADR-001, the core contract imports
+no platform or hashing implementation. AUTH-019 provides Argon2id.
+
 ### Repository foundation — UI-001
 
 Status: Completed.

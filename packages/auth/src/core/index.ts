@@ -124,3 +124,20 @@ export interface AuthError<Code extends AuthErrorCode = AuthErrorCode> {
 export type AuthResult<Value, Code extends AuthErrorCode = AuthErrorCode> =
   | { readonly ok: true; readonly value: Value; readonly error?: never }
   | { readonly ok: false; readonly error: AuthError<Code>; readonly value?: never };
+
+/** Server-side password hashing and verification, implemented outside core. */
+export interface PasswordHasher {
+  /** Hash the supplied password without retaining or logging it. */
+  readonly hash: (
+    password: string,
+  ) => Promise<AuthResult<PasswordHash, "unavailable" | "internal_error">>;
+
+  /**
+   * Return true for a match or false for a mismatch in a successful result.
+   * Report a malformed or unsupported stored hash as internal_error.
+   */
+  readonly verify: (
+    password: string,
+    storedHash: PasswordHash,
+  ) => Promise<AuthResult<boolean, "unavailable" | "internal_error">>;
+}
