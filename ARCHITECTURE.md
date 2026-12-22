@@ -42,9 +42,17 @@ The workspace check verifies registration and the layer entry files.
 
 Core will remain framework-independent. Backend and frontend may depend on
 core and must remain independent of each other. The frontend may compose
-`@rittick/ui`, which remains independent of auth. AUTH-002 establishes the
-build and public subpath exports. Authentication behavior, optional peers and
-database adapters are planned for their respective stories.
+`@rittick/ui`, which remains independent of auth.
+
+### Authentication build and subpaths — AUTH-002
+
+The private auth package uses the shared strict TypeScript settings and
+emits NodeNext ESM, declarations and source maps to `dist`. Only
+`@rittick/auth/core`, `@rittick/auth/backend` and `@rittick/auth/frontend`
+are public. The packed-artifact checks exercise native ESM, TypeScript
+NodeNext and bundler resolution, browser-oriented builds and dependency isolation.
+Vitest runs auth in a separate Node project. Authentication behavior, optional
+peers and adapter subpaths are planned for their respective stories.
 
 ### Repository foundation — UI-001
 

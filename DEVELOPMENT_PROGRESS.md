@@ -5,16 +5,16 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **55**
+- Completed: **56**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **139**
-- Overall completion: **28.21%**
+- Planned: **138**
+- Overall completion: **28.72%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `UI-052`
-- Completed supplementary story: UI-053A. AUTH-001 is verified and awaiting merge.
-- Latest original story merge: `4fd278287a972bf4caed7ef2fd006250fa0268fb` (UI-053).
+- Last completed story: `AUTH-001`
+- Completed supplementary story: UI-053A.
+- Latest original story merge: `66481f5510573806b8e83d0e03e714708f8388fc` (AUTH-001).
 - UI-053 remains in the original in-progress count pending retrospective evidence.
 
 ---
@@ -3353,7 +3353,7 @@ review while preserving the approved decision and historical evidence.
 
 ## AUTH-001 — Initialize authentication repository, workspace and package architecture
 
-**Verified, awaiting merge.** The owner authorized this story after reviewing UI-053A.
+**Completed.** The owner authorized this story after reviewing UI-053A.
 The clean local main matched freshly fetched origin/main at
 `ab3d745a18bb7d4f4521a25257cfcbff7fce8feb`.
 
@@ -3361,7 +3361,10 @@ The clean local main matched freshly fetched origin/main at
 - The private ESM manifest and lockfile register the auth workspace without new dependencies.
 - The core, backend and frontend source modules establish the ADR-001 boundaries.
 - AUTH-002 owns TypeScript configuration, build setup, tests and public subpath exports.
-- Completion becomes effective upon verified merge of the story PR.
+- Implementation `615a1a3273e79115b24bbf47fadb3ddc9b145447` and verification
+  follow-up `ead3ab4a2626fdada860771bf11099fa7ee65581` merged in
+  [PR #65](https://github.com/RittickDatta/rittick-sdk/pull/65) at
+  `66481f5510573806b8e83d0e03e714708f8388fc`.
 
 ### Verification
 
@@ -3379,3 +3382,42 @@ completed with module-directive warnings from the bundler.
 Auth build, export, browser and consumer tests begin when those capabilities
 exist. Recover from a workspace-scaffold regression by reverting the story
 through a reviewed PR, including its workspace lockfile entries.
+
+## AUTH-002 — Configure TypeScript, build, testing and subpath exports
+
+**Verified, awaiting merge.** Branch `55/rittick-sdk/auth/configure-typescript-build-testing-and-subpath-exports`
+starts from the AUTH-001 merge at `66481f5510573806b8e83d0e03e714708f8388fc`.
+Completion becomes effective upon successful owner merge and verification of
+the AUTH-002 pull request.
+
+- Strict TypeScript builds clean NodeNext ESM, declarations and source maps.
+  The package exports only `/core`, `/backend` and `/frontend`. The lockfile
+  and dependency lists were unchanged.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed
+  on Node 24.16.0 with npm 12.2.0.
+- `npm run test:coverage` on Node 24.16.0 and the equivalent Vitest command
+  on Node 22.13.0 passed all 162 tests across 42 files. The 161 UI tests
+  retained 98.70% line and 93.16% branch coverage. The auth entries only
+  declare module boundaries. Auth coverage thresholds apply when executable
+  auth behavior arrives.
+- `npm run check:auth-package` passed under Node 22.13.0 with npm 10.9.2.
+  Node 24.16.0 ran the same check through `npm run check:package`.
+  The check installs the actual tarball without integration packages,
+  verifies its file list and export map, tests native ESM and blocked imports,
+  resolves types in NodeNext and Bundler modes, and inspects browser bundles
+  for core and frontend. The npm 10 sandbox temp path contained a literal
+  hash that npm treated as a fragment. The rerun used the normal Windows
+  temp directory. Earlier runs exposed npm 12 pack output and Vite output
+  shape differences, both handled by the final check.
+- `npm run check:consumer` passed against a fresh UI tarball on Node 24.16.0,
+  including SPA and SSR hydration in Chromium 160.0.8195.19. The sandboxed
+  fixture install stalled. The offline rerun outside the sandbox completed
+  and emitted existing module-directive warnings.
+
+The full UI visual suite and release CI were not run for this build and
+packaging story. Auth browser interaction, Express, React and adapter
+integration tests apply when those integrations exist. For a packaging
+regression, reproduce with `npm run check:auth-package` using the declared
+npm baseline and a standard temp directory. Revert the AUTH-002 build and
+export changes through a reviewed PR if needed.
