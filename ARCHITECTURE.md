@@ -76,6 +76,16 @@ compile-time brands. Timestamps use Unix epoch milliseconds. Issuance,
 validation, digest derivation, subject binding and persistence operations
 belong to their respective follow-on stories.
 
+### Authentication configuration — AUTH-005
+
+Core validates registration mode and session duration policy under ADR-002 and
+ADR-003. Backend parses an explicitly supplied environment into the core policy,
+an exact origin allowlist and host-only cookie settings. HTTPS is the default.
+HTTP requires explicit localhost development mode. The parsers reject invalid
+configuration with field-level messages that omit supplied values. Backend
+dependency injection, request-time enforcement and provider configuration
+belong to their respective implementation stories.
+
 ### Repository foundation — UI-001
 
 Status: Completed.

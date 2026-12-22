@@ -3463,11 +3463,14 @@ by reverting the domain declarations and their consumer assertions through revie
 
 ## AUTH-004 — Define user, credential, session and token contracts
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `57/rittick-sdk/auth/define-user-credential-session-and-token-contracts`
 starts from the verified AUTH-003 merge `158d75f657b5e357cc868e0b4a597e3ec53319eb`.
-Completion becomes effective upon successful merge and verification of the
-story PR.
+Implementation `449193f6220a6f853a4ead20483d3e9b842cea4c` merged in
+[PR #68](https://github.com/RittickDatta/rittick-sdk/pull/68) at
+`62eda2d9600fe7b65df87725c1210446cf74dc51`. GitHub reports the PR merged into
+main. The merged tree matched the verified implementation, and local main
+was fast-forwarded to the merge.
 
 - Core declares user and password-credential records, session and device
   metadata, and purpose-bound single-use token fields. These declarations
@@ -3496,3 +3499,43 @@ security, adapter integration, full UI visual and release suites were outside
 this story's validation scope. Reproduce declaration failures with
 `npm run check:auth-package`. For a merged regression, revert the contracts
 and corresponding consumer assertions through a reviewed PR.
+
+## AUTH-005 — Define configuration schemas and environment validation
+
+**Verified, awaiting merge.** Branch
+`58/rittick-sdk/auth/define-configuration-schemas-and-environment-validation`
+starts from AUTH-004 merge `62eda2d9600fe7b65df87725c1210446cf74dc51`.
+Completion becomes effective upon successful merge and verification of the
+story PR.
+
+- `parseAuthConfig` validates the four ADR-002 registration modes and ADR-003
+  session deadlines. Applications select their registration mode explicitly.
+  Remember-me is disabled by default and capped at 30 days when enabled.
+- `parseAuthEnvironment` validates an explicit environment object, requires
+  canonical trusted origins, defaults to HTTPS cookie settings and limits the
+  HTTP exception to explicit localhost development. Validation errors omit
+  supplied values. The auth README documents supported inputs and defaults.
+- The existing packed subpaths expose both validators and their declarations.
+  Clean-install checks exercise valid and invalid startup configuration,
+  AUTH-003 and AUTH-004 declarations, NodeNext and Bundler type resolution,
+  native ESM, and browser dependency isolation. No dependency changes.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed on
+  Node 24.16.0 with npm 12.2.0. `npm run check:auth-package` also passed on
+  Node 22.13.0 with npm 10.9.2.
+- `npm run test:coverage` on Node 24.16.0 and
+  `node node_modules/vitest/vitest.mjs run --coverage` on Node 22.13.0 passed
+  all 198 tests across 43 files, including 36 new validation cases. The runs
+  passed the ADR-010 core threshold of 90% lines and branches and the separate
+  backend and UI thresholds of 80% lines and branches.
+- `npm run check:consumer` passed packed UI TypeScript, SPA and SSR hydration
+  in Chromium 160.0.8195.19 using the offline npm cache. The bundler emitted
+  existing module-directive warnings.
+
+The validators run at the application's call site. Express wiring, runtime
+auth enforcement, provider setup, adapter integration, the full UI visual
+suite and release CI were outside this story's validation scope. Reproduce a
+configuration failure with `npm test -- --project auth` and check the packed
+entry points with `npm run check:auth-package`. For a merged regression, revert
+the parsers, exports, acceptance checks and coverage configuration through a
+reviewed PR.
