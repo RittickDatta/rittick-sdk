@@ -80,3 +80,17 @@ the password as supplied. Persist only the successful `hash` result as
 operational error and fail closed. Keep passwords, stored hashes and provider
 diagnostics out of logs and public responses. AUTH-019 supplies the Argon2id
 implementation.
+
+## Opaque bearer tokens
+
+`generateOpaqueToken()` returns a bearer secret as 64 lowercase hexadecimal
+characters. Keep the secret out of persistence and logs. Use
+`hashOpaqueToken(token)` to derive the SHA-256 digest of its UTF-8 text for
+storage or lookup. The async function rejects malformed input and propagates
+Web Crypto failures. Reserve it for randomly generated opaque bearer tokens.
+OTP storage requires a keyed digest under [ADR-006](../../docs/adr/ADR-006-otp-registration-recovery.md).
+
+`calculateTokenExpiry(issuedAt, lifetimeMs)` returns an absolute Unix
+millisecond deadline and rejects invalid or overflowing inputs.
+`isTokenExpired(expiresAt, now)` treats the exact deadline and invalid
+timestamps as expired. Supply server time when enforcing an auth policy.

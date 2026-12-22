@@ -15,7 +15,7 @@ const workspace = fileURLToPath(new URL("../", import.meta.url));
 const scratch = mkdtempSync(join(tmpdir(), "rittick-auth-"));
 const entries = ["core", "backend", "frontend"];
 const modulesByEntry = {
-  core: ["index", "config", "persistence"],
+  core: ["index", "config", "persistence", "tokens"],
   backend: ["index", "environment"],
   frontend: ["index"],
 };
@@ -90,10 +90,17 @@ try {
       import assert from "node:assert/strict";
       import { createRequire } from "node:module";
       ${imports}
-      const { parseAuthConfig } = await import("@rittick/auth/core");
+      const { calculateTokenExpiry, generateOpaqueToken, hashOpaqueToken, isTokenExpired, parseAuthConfig } =
+        await import("@rittick/auth/core");
       const { parseAuthEnvironment } = await import("@rittick/auth/backend");
       assert.equal(parseAuthConfig({ registrationMode: "both" }).rememberMeTimeoutMs, null);
-      assert.deepEqual(Object.keys(await import("@rittick/auth/core")), ["parseAuthConfig"]);
+      assert.deepEqual(Object.keys(await import("@rittick/auth/core")), [
+        "calculateTokenExpiry", "generateOpaqueToken", "hashOpaqueToken", "isTokenExpired", "parseAuthConfig",
+      ]);
+      const token = generateOpaqueToken();
+      assert.match(token, /^[0-9a-f]{64}$/);
+      assert.match(await hashOpaqueToken(token), /^[0-9a-f]{64}$/);
+      assert.equal(isTokenExpired(calculateTokenExpiry(1, 2), 3), true);
       assert.equal(parseAuthEnvironment({
         AUTH_REGISTRATION_MODE: "both",
         AUTH_TRUSTED_ORIGINS: "https://example.test",
@@ -156,6 +163,11 @@ try {
       declare const tokenDigest: TokenDigest;
       declare const sessionId: SessionId;
       declare const tokenId: TokenId;
+      import { generateOpaqueToken, hashOpaqueToken } from "@rittick/auth/core";
+      const generated: RawToken = generateOpaqueToken();
+      const hashedToken: Promise<TokenDigest> = hashOpaqueToken(generated);
+      // @ts-expect-error Generated bearer tokens are not persistable digests.
+      const rawDigest: TokenDigest = generated;
 
       const user: User = { ...accounts.active, createdAt: 0, updatedAt: 0 };
       const credential: PasswordCredential = { realmId, userId, passwordHash, updatedAt: 0 };
