@@ -6,14 +6,14 @@
 - Default branch: `main`
 - Master roadmap: **195 original stories**
 - Completed: **55**
-- Verified (awaiting completion): **0**
+- Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **140**
+- Planned: **139**
 - Overall completion: **28.21%**
 - Accepted ADRs: ADR-001 through ADR-011.
 - Last completed story: `UI-052`
-- Active supplementary story: UI-053A (in progress). AUTH-001 follows verified completion.
+- Completed supplementary story: UI-053A. AUTH-001 is verified and awaiting merge.
 - Latest original story merge: `4fd278287a972bf4caed7ef2fd006250fa0268fb` (UI-053).
 - UI-053 remains in the original in-progress count pending retrospective evidence.
 
@@ -3343,11 +3343,39 @@ show public components in both modes, alongside 80 updated Windows baselines.
 
 ### Recovery and handoff
 
-Keep UI-053A in progress pending human review. Compare both modes and record
-acceptance and outstanding manual checks on the PR. Apply corrections on the
-same branch and repeat the affected automation. If the change is rejected,
-retain main and the published package. If a merged regression requires rollback,
+GitHub confirmed [PR #63](https://github.com/RittickDatta/rittick-sdk/pull/63)
+merged at `d26696a01b330d735cf8e6e932384a48eff32df2`. The owner confirmed
+review and explicitly cleared AUTH-001 to proceed. Individual manual keyboard
+and assistive technology results were not supplied. The earlier automation
+limitations remain part of the historical record. If a merged regression requires rollback,
 revert the UI-053A implementation and its matching tests and baselines through
 review while preserving the approved decision and historical evidence.
-Completion requires verified acceptance and confirmation of the merged PR.
-Only then is AUTH-001 eligible for separate authorization.
+
+## AUTH-001 — Initialize authentication repository, workspace and package architecture
+
+**Verified, awaiting merge.** The owner authorized this story after reviewing UI-053A.
+The clean local main matched freshly fetched origin/main at
+`ab3d745a18bb7d4f4521a25257cfcbff7fce8feb`.
+
+- Branch: `54/rittick-sdk/auth/initialize-workspace-and-package-architecture`.
+- The private ESM manifest and lockfile register the auth workspace without new dependencies.
+- The core, backend and frontend source modules establish the ADR-001 boundaries.
+- AUTH-002 owns TypeScript configuration, build setup, tests and public subpath exports.
+- Completion becomes effective upon verified merge of the story PR.
+
+### Verification
+
+Node 24.16.0 and npm 12.2.0. The offline workspace install created the auth link
+after the sandboxed attempt hit a Windows symlink permission error.
+`npm run check:workspace` passed. Lint, formatting, typecheck, UI build and
+package checks passed. `npm run test:coverage` passed all 161 UI tests across
+41 files with 97.63% statement coverage.
+
+`npm run check:consumer` passed packed UI TypeScript, SPA and SSR checks,
+including hydration in Chromium 160.0.8195.19. The sandboxed attempt stalled
+at fixture installation and was stopped. The rerun outside the sandbox
+completed with module-directive warnings from the bundler.
+
+Auth build, export, browser and consumer tests begin when those capabilities
+exist. Recover from a workspace-scaffold regression by reverting the story
+through a reviewed PR, including its workspace lockfile entries.

@@ -4,10 +4,10 @@
 
 - Original master roadmap: **195 stories**; no story ID revisions.
 - Completed: **55**
-- Verified (awaiting completion): **0**
+- Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **140**
+- Planned: **139**
 - Overall completion: **28.21%**
 
 ## Current project status
@@ -16,11 +16,11 @@
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
 - Last completed story: **UI-052 — Complete component, accessibility, theme and visual-style testing**
-- Active supplementary story: **UI-053A — Comprehensive visual-style refinement**.
+- Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-001 requires verified completion of UI-053A and separate authorization.
+- AUTH-001 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1014,10 +1014,15 @@ Not yet implemented:
 
 ## UI-053A — Comprehensive visual-style refinement across existing UI components
 
-**In progress · supplementary · excluded from original story totals.** The owner
+**Completed · supplementary · excluded from original story totals.** The owner
 approved the [scope and acceptance criteria](docs/stories/UI-053A.md).
 The owner authorized implementation on `53a/rittick-sdk/ui/refine-visual-styles` from `e06cb2268297d949e37c935d4127fa24958fddad` under the ADR-011 sequencing amendment.
-Implementation `0ce3a3104178247f7a57b12f4d9b9fd506c19a8e` awaits human
-visual acceptance. See [verification and recovery](DEVELOPMENT_PROGRESS.md#ui-053a--implementation-checkpoint).
-Completion requires satisfying the remaining acceptance criteria, human review,
-merge and verification of the merged PR. AUTH-001 follows verified completion.
+Implementation `0ce3a3104178247f7a57b12f4d9b9fd506c19a8e` merged in [PR #63](https://github.com/RittickDatta/rittick-sdk/pull/63)
+at `d26696a01b330d735cf8e6e932384a48eff32df2`. The owner confirmed review and cleared AUTH-001 to proceed. See [verification and recovery](DEVELOPMENT_PROGRESS.md#ui-053a--implementation-checkpoint).
+The owner did not report individual manual keyboard or assistive technology results.
+
+## AUTH-001 — Initialize authentication repository, workspace and package architecture
+
+**Verified, awaiting merge.** Adds the private `@rittick/auth` workspace and establishes the
+core, backend and frontend source boundaries within the existing repository.
+Completion becomes effective upon verified merge of the story PR.
