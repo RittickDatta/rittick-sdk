@@ -3371,6 +3371,11 @@ after the sandboxed attempt hit a Windows symlink permission error.
 package checks passed. `npm run test:coverage` passed all 161 UI tests across
 41 files with 97.63% statement coverage.
 
+`npm run check:consumer` passed packed UI TypeScript, SPA and SSR checks,
+including hydration in Chromium 160.0.8195.19. The sandboxed attempt stalled
+at fixture installation and was stopped. The rerun outside the sandbox
+completed with module-directive warnings from the bundler.
+
 Auth build, export, browser and consumer tests begin when those capabilities
 exist. Recover from a workspace-scaffold regression by reverting the story
 through a reviewed PR, including its workspace lockfile entries.
