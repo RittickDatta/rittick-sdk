@@ -219,6 +219,33 @@ try {
       // @ts-expect-error Operation-specific results reject other failure codes.
       const unexpected: AuthResult<User, "authentication_failed"> = { ok: false, error: { code: "forbidden" } };
 
+      import type { PasswordHasher } from "@rittick/auth/core";
+      declare const hasher: PasswordHasher;
+      async function checkPasswordContracts(password: string, stored: PasswordCredential) {
+        const hashed = await hasher.hash(password);
+        if (hashed.ok) {
+          const updated: PasswordCredential = { ...stored, passwordHash: hashed.value };
+          const verified = await hasher.verify(password, updated.passwordHash);
+          if (verified.ok) {
+            const matches: boolean = verified.value;
+          } else {
+            const failure: "unavailable" | "internal_error" = verified.error.code;
+          }
+        }
+        // @ts-expect-error Plaintext cannot stand in for a stored hash.
+        await hasher.verify(password, password);
+        // @ts-expect-error Token digests cannot stand in for a stored password hash.
+        await hasher.verify(password, tokenDigest);
+      }
+      const mismatch: Awaited<ReturnType<PasswordHasher["verify"]>> = { ok: true, value: false };
+      const providerFailure: Awaited<ReturnType<PasswordHasher["verify"]>> = {
+        ok: false, error: { code: "internal_error" },
+      };
+      // @ts-expect-error Hashing cannot return an unbranded plaintext value.
+      const plaintextResult: Awaited<ReturnType<PasswordHasher["hash"]>> = { ok: true, value: "synthetic" };
+      // @ts-expect-error A provider failure uses the shared operational error codes.
+      const wrongFailure: Awaited<ReturnType<PasswordHasher["verify"]>> = { ok: false, error: { code: "authentication_failed" } };
+
       import type {
         AuthPersistenceAdapter, ChallengeAttempt, PersistenceResult, TransactionContext,
       } from "@rittick/auth/core";

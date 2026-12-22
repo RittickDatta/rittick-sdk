@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **61**
+- Completed: **62**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **133**
-- Overall completion: **31.28%**
+- Planned: **132**
+- Overall completion: **31.79%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-006 — Define standardized authentication errors and result types**
+- Last completed story: **AUTH-007 — Define persistence and transaction adapter interfaces**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-007 is verified and awaiting merge.
+- AUTH-008 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1064,7 +1064,13 @@ merged at `524a9e75538b4389697a843e6c1bc70f2f356e49`.
 
 ## AUTH-007 — Define persistence and transaction adapter interfaces
 
-**Verified, awaiting merge.** Core defines storage-neutral repository,
+**Completed.** Core defines storage-neutral repository,
 transaction and atomic command contracts. Packed declaration checks and 198
-regression tests passed on Node 22 and 24. Completion becomes effective upon
-successful merge and verification of the story PR.
+regression tests passed on Node 22 and 24. [PR #71](https://github.com/RittickDatta/rittick-sdk/pull/71)
+merged at `e309b4648bd81d1d893e55fbc100c461272275b4`.
+
+## AUTH-008 — Define password hashing and verification interfaces
+
+**Verified, awaiting merge.** Core exports the type-only `PasswordHasher`
+contract. Packed declaration checks passed on Node 22 and 24. Completion
+becomes effective upon successful merge and verification of the story PR.

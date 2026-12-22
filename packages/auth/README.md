@@ -70,3 +70,13 @@ adapter cannot confirm the commit. Keep provider calls outside transaction
 callbacks and stage encrypted delivery intent through the outbox command.
 See [ADR-004](../../docs/adr/ADR-004-persistence-adapters.md) for the guarantees
 concrete adapters must demonstrate.
+
+## Password hashing
+
+Server-side providers implement the core `PasswordHasher` interface. Pass
+the password as supplied. Persist only the successful `hash` result as
+`PasswordCredential.passwordHash`. With `verify`, a successful result contains
+`true` for a match or `false` for a mismatch. Treat a failed result as an
+operational error and fail closed. Keep passwords, stored hashes and provider
+diagnostics out of logs and public responses. AUTH-019 supplies the Argon2id
+implementation.
