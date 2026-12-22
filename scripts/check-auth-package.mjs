@@ -121,6 +121,44 @@ try {
       const invalid: AccountStatus = "verified";
       // @ts-expect-error Account identity is read-only.
       accounts.active.realmId = realmId;
+
+      import type {
+        PasswordCredential, PasswordHash, RawToken, Session, SessionId,
+        SessionMetadata, SingleUseToken, TokenDigest, TokenId, User,
+      } from "@rittick/auth/core";
+      declare const passwordHash: PasswordHash;
+      declare const rawToken: RawToken;
+      declare const tokenDigest: TokenDigest;
+      declare const sessionId: SessionId;
+      declare const tokenId: TokenId;
+
+      const user: User = { ...accounts.active, createdAt: 0, updatedAt: 0 };
+      const credential: PasswordCredential = { realmId, userId, passwordHash, updatedAt: 0 };
+      const metadata: SessionMetadata = {
+        sessionId, createdAt: 0, lastSeenAt: 0, idleExpiresAt: 1000,
+        absoluteExpiresAt: 2000, revokedAt: null,
+      };
+      const session: Session = {
+        ...metadata, realmId, userId, tokenHash: tokenDigest, authorizationVersion: 0,
+      };
+      const token: SingleUseToken<"password-reset"> = {
+        tokenId, realmId, purpose: "password-reset", tokenDigest,
+        createdAt: 0, expiresAt: 1000, consumedAt: null, invalidatedAt: null,
+      };
+      // @ts-expect-error A raw token cannot be stored as a session hash.
+      const rawSession: Session = { ...session, tokenHash: rawToken };
+      // @ts-expect-error A raw token cannot be stored as a single-use token digest.
+      const rawChallenge: SingleUseToken<"password-reset"> = { ...token, tokenDigest: rawToken };
+      // @ts-expect-error Token digests cannot stand in for password hashes.
+      const wrongCredential: PasswordCredential = { ...credential, passwordHash: tokenDigest };
+      // @ts-expect-error Session metadata has no persisted token hash.
+      metadata.tokenHash;
+      // @ts-expect-error Session and single-use token IDs are distinct.
+      const wrongId: SessionId = token.tokenId;
+      // @ts-expect-error Token contracts retain their concrete purpose.
+      const wrongPurpose: SingleUseToken<"mfa-reset"> = token;
+      // @ts-expect-error The user record is read-only.
+      user.updatedAt = 1000;
       `,
       ...privatePaths.map((path) => `// @ts-expect-error Private path\nimport "${path}";`),
     ].join("\n"),

@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **57**
+- Completed: **58**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **137**
-- Overall completion: **29.23%**
+- Planned: **136**
+- Overall completion: **29.74%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-002 — Configure TypeScript, build, testing and subpath exports**
+- Last completed story: **AUTH-003 — Define authentication domain types and entities**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-003 is verified and awaiting merge.
+- AUTH-004 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1035,6 +1035,14 @@ merged at `07bf31f031b252f88fe8d295d269f79f36304b3d`.
 
 ## AUTH-003 — Define authentication domain types and entities
 
-**Verified, awaiting merge.** Core exports portable account identity and
+**Completed.** Core exports portable account identity and
 lifecycle types. Packed auth checks and 162 tests passed on Node 22 and 24.
-Completion becomes effective upon verified merge of the story PR.
+[PR #67](https://github.com/RittickDatta/rittick-sdk/pull/67) merged at
+`158d75f657b5e357cc868e0b4a597e3ec53319eb`.
+
+## AUTH-004 — Define user, credential, session and token contracts
+
+**Verified, awaiting merge.** The packed core subpath exposes read-only user,
+password credential, session and token contracts. Packed checks and 162 tests
+passed on Node 22 and 24. Completion becomes effective upon successful merge
+and verification of the story PR.
