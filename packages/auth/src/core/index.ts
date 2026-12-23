@@ -28,6 +28,14 @@ export type {
   RoleAssignment,
   TransactionContext,
 } from "./persistence.js";
+export {
+  emailInputSchema,
+  otpInputSchema,
+  passwordInputSchema,
+  phoneInputSchema,
+  registrationIdentifiersSchema,
+} from "./validation.js";
+export type { AuthSchema, RegistrationIdentifiersInput } from "./validation.js";
 
 declare const authRealmId: unique symbol;
 declare const userId: unique symbol;

@@ -48,6 +48,21 @@ with path `/`. Localhost development supplies the non-prefixed `rittick.sid`
 cookie. See the supported deployment topologies in
 [ADR-003](../../docs/adr/ADR-003-session-security.md).
 
+## Shared input schemas
+
+Import `emailInputSchema`, `phoneInputSchema`, `passwordInputSchema`,
+`otpInputSchema` and `registrationIdentifiersSchema` from `@rittick/auth/core`.
+Each schema's `parse` method accepts unknown input. Check `result.ok` to read
+the parsed value or handle the generic `invalid_input` error.
+
+Email and phone schemas trim surrounding whitespace and screen the basic
+shape before the identity workflow performs canonicalization and verification.
+The password schema accepts nonempty strings verbatim. The OTP schema accepts
+six ASCII digits as a string, including leading zeros. The registration
+schema takes a `RegistrationMode`, checks that the required email or phone
+fields are present, and returns only the validated identifier fields. Workflow
+code applies password policy, ownership checks and OTP verification.
+
 ## Operation results
 
 `@rittick/auth/core` exports `AuthResult<Value, Code>` for expected
