@@ -1,5 +1,6 @@
 export { parseAuthConfig } from "./config.js";
 export type { AuthConfig, RegistrationMode } from "./config.js";
+export { meetsRegistrationVerificationRequirement } from "./registration-policy.js";
 export type {
   AuthEmailContent,
   AuthEmailDeliveryAdapter,

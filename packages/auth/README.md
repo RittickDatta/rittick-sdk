@@ -33,6 +33,7 @@ timing, persistence, password hashing, email delivery, and audit events.
 | Purpose                  | Runtime exports                                                                                                  |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
 | Configuration            | `parseAuthConfig`                                                                                                |
+| Registration policy      | `meetsRegistrationVerificationRequirement`                                                                       |
 | Input schemas            | `emailInputSchema`, `phoneInputSchema`, `passwordInputSchema`, `otpInputSchema`, `registrationIdentifiersSchema` |
 | Session timing           | `calculateSessionDeadlines`, `calculateSessionRenewal`, `isSessionTimeValid`                                     |
 | Opaque tokens and expiry | `generateOpaqueToken`, `hashOpaqueToken`, `calculateTokenExpiry`, `isTokenExpired`                               |
@@ -62,6 +63,23 @@ HTTPS configuration supplies a Secure, HttpOnly `__Host-rittick.sid` cookie
 with path `/`. Localhost development supplies the non-prefixed `rittick.sid`
 cookie. See the supported deployment topologies in
 [ADR-003](../../docs/adr/ADR-003-session-security.md).
+
+## Registration policy
+
+Call `meetsRegistrationVerificationRequirement(mode, { email, phone })`
+with boolean verification flags derived from trusted state for the pending
+registration. A missing or unverified contact has a false flag.
+
+| Mode         | Required verification          |
+| ------------ | ------------------------------ |
+| `email-only` | Email                          |
+| `phone-only` | Phone                          |
+| `either`     | At least one of email or phone |
+| `both`       | Email and phone                |
+
+Before activation, the workflow checks that the pending registration is
+still valid and enforces identifier ownership and uniqueness atomically.
+An unverified secondary contact grants no login or recovery privileges.
 
 ## Session policy utilities
 

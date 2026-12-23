@@ -21,6 +21,7 @@ const modulesByEntry = {
     "email",
     "events",
     "persistence",
+    "registration-policy",
     "session-policy",
     "tokens",
     "validation",
@@ -102,16 +103,19 @@ try {
       `
       import assert from "node:assert/strict";
       const { calculateTokenExpiry, generateOpaqueToken, hashOpaqueToken, isTokenExpired, parseAuthConfig,
-        otpInputSchema, registrationIdentifiersSchema, calculateSessionDeadlines,
+        otpInputSchema, registrationIdentifiersSchema, meetsRegistrationVerificationRequirement, calculateSessionDeadlines,
         calculateSessionRenewal, isSessionTimeValid } =
         await import("@rittick/auth/core");
       assert.equal(parseAuthConfig({ registrationMode: "both" }).rememberMeTimeoutMs, null);
       assert.deepEqual(Object.keys(await import("@rittick/auth/core")), [
         "calculateSessionDeadlines", "calculateSessionRenewal", "calculateTokenExpiry",
         "emailInputSchema", "generateOpaqueToken", "hashOpaqueToken",
-        "isSessionTimeValid", "isTokenExpired", "otpInputSchema", "parseAuthConfig", "passwordInputSchema",
+        "isSessionTimeValid", "isTokenExpired", "meetsRegistrationVerificationRequirement",
+        "otpInputSchema", "parseAuthConfig", "passwordInputSchema",
         "phoneInputSchema", "registrationIdentifiersSchema",
       ]);
+      assert.equal(meetsRegistrationVerificationRequirement("either", { email: false, phone: true }), true);
+      assert.equal(meetsRegistrationVerificationRequirement("both", { email: false, phone: true }), false);
       assert.deepEqual(otpInputSchema.parse("001234"), { ok: true, value: "001234" });
       assert.deepEqual(registrationIdentifiersSchema("both").parse({ email: "a@example.test" }),
         { ok: false, error: { code: "invalid_input" } });
@@ -164,13 +168,18 @@ try {
       imports,
       `
       import type { AccountIdentity, AccountStatus, AuthRealmId, UserId } from "@rittick/auth/core";
-      import { parseAuthConfig, type AuthConfig } from "@rittick/auth/core";
+      import { meetsRegistrationVerificationRequirement, parseAuthConfig, type AuthConfig } from "@rittick/auth/core";
       import {
         otpInputSchema, registrationIdentifiersSchema, type AuthSchema, type RegistrationIdentifiersInput,
       } from "@rittick/auth/core";
       import { parseAuthEnvironment, type AuthEnvironmentConfig } from "@rittick/auth/backend";
 
       const policy: AuthConfig = parseAuthConfig({ registrationMode: "both" });
+      const meetsRequirement: boolean = meetsRegistrationVerificationRequirement(
+        policy.registrationMode, { email: true, phone: false },
+      );
+      // @ts-expect-error Contact presence is not verification state.
+      meetsRegistrationVerificationRequirement(policy.registrationMode, { email: "user@example.test", phone: false });
       import {
         calculateSessionDeadlines, calculateSessionRenewal, isSessionTimeValid,
         type SessionDeadlines, type SessionTiming,
