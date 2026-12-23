@@ -100,6 +100,108 @@ export interface AuthorizationRoleState {
   readonly roles: readonly RoleDefinition[];
 }
 
+/** Server-resolved facts for an ordinary administrative grant. */
+export interface RoleAssignmentContext {
+  readonly assignment: RoleAssignment;
+  readonly actor: AccountIdentity;
+  readonly subject: AccountIdentity;
+  readonly actorOrganizationIds: readonly string[];
+  readonly subjectOrganizationIds: readonly string[];
+  readonly role: RoleDefinition;
+}
+
+/**
+ * Authorize an ordinary role grant against explicitly approved role definitions.
+ * Read facts from the privileged mutation's transaction and preserve authority
+ * through commit. The decision itself performs no mutation.
+ */
+export async function evaluateRoleAssignment(
+  context: RoleAssignmentContext,
+  authorization: AuthorizationPolicy,
+  grantableRoles: readonly RoleDefinition[],
+): Promise<AuthorizationDecision> {
+  try {
+    const { actor, subject, assignment } = context;
+    const role = parseRoleDefinition(context.role);
+    if (
+      actor.status !== "active" ||
+      subject.status !== "active" ||
+      actor.realmId !== role.realmId ||
+      subject.realmId !== role.realmId ||
+      !isIdentifier(actor.userId) ||
+      !isIdentifier(subject.userId) ||
+      actor.userId !== assignment.actorId ||
+      subject.userId !== assignment.subjectId ||
+      actor.userId === subject.userId ||
+      assignment.roleId !== role.id ||
+      !isScope(assignment.scope) ||
+      !sameScope(assignment.scope, role.scope)
+    ) {
+      return "deny";
+    }
+
+    const actorOrganizations = context.actorOrganizationIds;
+    const subjectOrganizations = context.subjectOrganizationIds;
+    if (
+      !Array.isArray(actorOrganizations) ||
+      !actorOrganizations.every(isIdentifier) ||
+      !Array.isArray(subjectOrganizations) ||
+      !subjectOrganizations.every(isIdentifier) ||
+      (role.scope.kind === "organization" &&
+        (!actorOrganizations.includes(role.scope.organizationId) ||
+          !subjectOrganizations.includes(role.scope.organizationId)))
+    ) {
+      return "deny";
+    }
+
+    const permission =
+      role.scope.kind === "global" ? "roles:assign-global" : "roles:assign-organization";
+    const catalog = buildPermissionCatalog(authorization.permissions);
+    if (
+      !catalog ||
+      catalog.get(permission) !== role.scope.kind ||
+      role.permissions.some((id) => catalog.get(id) !== role.scope.kind) ||
+      !hasGrantableRole(role, grantableRoles)
+    ) {
+      return "deny";
+    }
+
+    const decision = await authorization.evaluate({
+      subject: actor,
+      permission,
+      scope: role.scope,
+      resource: { realmId: role.realmId, scope: role.scope },
+      organizationIds: actorOrganizations,
+    });
+    return decision === "allow" ? "allow" : "deny";
+  } catch {
+    return "deny";
+  }
+}
+
+function hasGrantableRole(
+  role: RoleDefinition,
+  grantableRoles: readonly RoleDefinition[],
+): boolean {
+  const approved = grantableRoles
+    .map(parseRoleDefinition)
+    .filter(
+      (candidate) =>
+        candidate.realmId === role.realmId &&
+        candidate.id === role.id &&
+        sameScope(candidate.scope, role.scope),
+    );
+  const [matchingRole] = approved;
+  if (approved.length !== 1 || !matchingRole) return false;
+
+  const permissions = new Set(role.permissions);
+  const approvedPermissions = new Set(matchingRole.permissions);
+  return (
+    permissions.size === approvedPermissions.size &&
+    [...permissions].every((permission) => approvedPermissions.has(permission))
+  );
+}
+
 /**
  * Load current role state for each evaluation. Supply current account, membership and
  * resource facts in the context. The caller owns any additional resource ownership checks.
@@ -112,19 +214,10 @@ export function createAuthorizationPolicy(
     permissions,
     async evaluate(context) {
       try {
-        const catalog = new Map<PermissionId, AuthorizationScope["kind"]>();
-        for (const permission of permissions) {
-          if (
-            !isPermissionId(permission.id) ||
-            !["global", "organization"].includes(permission.scope) ||
-            catalog.has(permission.id)
-          ) {
-            return "deny";
-          }
-          catalog.set(permission.id, permission.scope);
-        }
+        const catalog = buildPermissionCatalog(permissions);
 
         if (
+          !catalog ||
           context.subject.status !== "active" ||
           !isIdentifier(context.subject.userId) ||
           !isIdentifier(context.subject.realmId) ||
@@ -181,6 +274,23 @@ export function createAuthorizationPolicy(
       }
     },
   };
+}
+
+function buildPermissionCatalog(
+  permissions: readonly PermissionDefinition[],
+): Map<PermissionId, AuthorizationScope["kind"]> | null {
+  const catalog = new Map<PermissionId, AuthorizationScope["kind"]>();
+  for (const permission of permissions) {
+    if (
+      !isPermissionId(permission.id) ||
+      !["global", "organization"].includes(permission.scope) ||
+      catalog.has(permission.id)
+    ) {
+      return null;
+    }
+    catalog.set(permission.id, permission.scope);
+  }
+  return catalog;
 }
 
 function isIdentifier(value: unknown): boolean {

@@ -120,7 +120,10 @@ export interface AuthAtomicCommands {
   ): Promise<PersistenceResult<void>>;
   revokeAllSessions(userId: UserId, now: number): Promise<PersistenceResult<void>>;
 
-  /** Check current authority and scope and commit assignment, authorization version and audit together. */
+  /**
+   * Apply the trusted grant policy to current transaction facts and preserve actor
+   * authority through commit. Commit assignment, authorization version and audit together.
+   */
   authorizeAndAssignRole(input: RoleAssignment): Promise<PersistenceResult<void>>;
 
   /** Stage delivery without contacting a provider. A worker may deliver only after commit. */

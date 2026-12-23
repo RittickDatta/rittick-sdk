@@ -4228,11 +4228,13 @@ provider cannot supply current data.
 
 ## AUTH-RBAC-003 — Implement global and organization-scoped role models
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `77/rittick-sdk/auth/implement-global-and-organization-scoped-role-models`
 starts from verified AUTH-RBAC-002 merge
 `fde151ce86da14156dd32b4aabdbd5bcaedfa398`.
-Completion becomes effective upon successful merge and verification of the story PR.
+[PR #88](https://github.com/RittickDatta/rittick-sdk/pull/88) merged at
+`db776b97495c31c3dde5fbec2d48233b6ee6a24d`. Its tree matches implementation
+`48002377013e5263d8e11a67587fcb832143f081`.
 
 Core exports global and organization role scope and definition types and
 `parseRoleDefinition`. The parser validates realm and role IDs, required
@@ -4259,3 +4261,40 @@ Grant authorization and persistence are scheduled in later stories. Database
 concurrency, full visual and release suites were outside this model story.
 Reproduce model and package failures with `npm test -- --project auth` and
 `npm run check:auth-package`.
+
+## AUTH-RBAC-004 — Define trusted role assignment and privilege escalation prevention
+
+**Verified, awaiting merge.** Branch
+`78/rittick-sdk/auth/define-trusted-role-assignment-and-privilege-escalation-prevention`
+starts from verified AUTH-RBAC-003 merge
+`db776b97495c31c3dde5fbec2d48233b6ee6a24d`.
+Completion becomes effective upon successful merge and verification of the story PR.
+
+Core adds `evaluateRoleAssignment`. Ordinary grants require active accounts in
+the same realm, an exact target scope and role, current memberships for
+organization grants, explicit scoped management permission, and a single
+approved definition with the same effective permission set. The persistence
+contract requires current transaction facts and authority through commit.
+No dependencies were added.
+
+- `npm run test:coverage` passed all 417 tests across 55 files and configured
+  coverage gates on Node 24.16.0. The 28 new cases cover scoped authority,
+  explicit grantability, self-elevation, role edits, malformed facts, and
+  unavailable authorization.
+  Node 22.13.0 passed the same suite and thresholds with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed
+  on Node 24.16.0. The packed checks exercised the grant decision and NodeNext and
+  Bundler type compatibility. Packed auth also passed on Node 22.13.0 using the
+  Node 22 executable and `npm_execpath` set to npm's CLI.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 with existing Radix bundler warnings.
+
+An allow decision is valid only for the current trusted facts. Adapters must
+keep the authorization check, write, version and audit atomic. Provisioning,
+role edits, revocation, last-administrator protections and database concurrency
+are later work. Full visual and release suites were outside this core policy
+story. Reproduce with `npm test -- --project auth` and
+`npm run check:auth-package`. Deny grants when current authority or approved role
+definitions are unavailable.
