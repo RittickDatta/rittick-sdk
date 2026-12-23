@@ -209,6 +209,25 @@ millisecond deadline and rejects invalid or overflowing inputs.
 `isTokenExpired(expiresAt, now)` treats the exact deadline and invalid
 timestamps as expired. Supply server time when enforcing an auth policy.
 
+## Passwordless OTP login policy
+
+Call `resolvePasswordlessOtpLoginTarget` from `@rittick/auth/core` with a
+server-owned policy and the account's attached contact records. Pass
+`{ enabled: true }` to opt in. Use `null` for an absent account or a contact
+confirmed absent by the account lookup.
+
+An active account with an attached, verified email resolves to email.
+An attached unverified email blocks SMS even when the phone is verified.
+A verified phone resolves to SMS only when email absence is confirmed.
+The selected contact must belong to the account and realm. The result
+contains the channel and canonical destination, or `null` when no login
+target is eligible.
+
+Keep the result internal and return generic responses from public login
+endpoints. The workflow must recheck eligibility before accepting an OTP,
+apply abuse controls, and enforce the same required MFA as password login
+before creating a session. See [ADR-006](../../docs/adr/ADR-006-otp-registration-recovery.md).
+
 ## Recovery policies
 
 Supply a server-owned `RecoveryPolicy` to `evaluateRecoveryPolicy` from

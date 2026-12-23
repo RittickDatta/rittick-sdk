@@ -4039,11 +4039,14 @@ through the application workflow before replacing their digest format.
 
 ## AUTH-RECOVERY-003 — Implement configurable multi-step recovery policies
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `72/rittick-sdk/auth/implement-configurable-multi-step-recovery-policies`
 starts from verified AUTH-VERIFY-003 merge
 `4683b02be6afdc980304cfdecc9a3ae3c21ea207`.
-Completion becomes effective upon successful merge and verification of the story PR.
+[PR #83](https://github.com/RittickDatta/rittick-sdk/pull/83) merged at
+`27c334969987111872efbdad087c9028126473c9`. Its tree matches verified
+implementation `481d120d262750a7b91558bc916461080600bece`. The effective
+completed count is now 71 of 195.
 
 - Core exports a pure evaluator for server-configured ordered password-reset
   and lost-factor paths. Evidence is bound to the operation, attempt, path,
@@ -4076,3 +4079,44 @@ and the full visual and release suites were outside this story. To investigate
 a policy regression, reproduce with `npm test -- --project auth` and
 `npm run check:auth-package`. Preserve the original path version until
 active attempts expire or invalidate those attempts before changing policy.
+
+## AUTH-OTP-001 — Define passwordless OTP login policies and channel resolution
+
+**Verified, awaiting merge.** Branch
+`73/rittick-sdk/auth/define-passwordless-otp-login-policies-and-channel-resolution`
+starts from verified AUTH-RECOVERY-003 merge
+`27c334969987111872efbdad087c9028126473c9`.
+Completion becomes effective upon successful merge and verification of the story PR.
+
+- Core exports an opt-in passwordless OTP policy and a server-side channel
+  resolver. Active accounts with verified, owned email resolve to email.
+  Attached unverified email blocks SMS. SMS requires confirmed email absence
+  and a verified phone in the same account and realm. No dependencies were
+  added.
+- The 18 policy cases cover the contact matrix, disabled or missing opt-in,
+  missing and inactive accounts, wrong contact ownership and contact slots,
+  and incomplete account snapshots. `npm run test:coverage` passed all 334
+  tests in 52 files on Node 24.16.0, including the 24 recovery-policy cases
+  and 26 OTP primitive cases. Configured line and branch thresholds passed.
+- On Node 22.13.0,
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`
+  passed the same 334 tests and thresholds. The first run shared a parent
+  coverage directory with Node 24 and lost temporary files during cleanup.
+  Running after Node 24 completed resolved the collision.
+- On Node 24.16.0, `npm run lint`, `npm run format:check`,
+  `npm run check:workspace`, `npm run typecheck`, `npm run build` and
+  `npm run check:package` passed. Packed auth checks also passed on Node
+  22.13.0 using the Node 22 executable and `npm_execpath` set to npm's CLI.
+  Both packed checks validated the public export, NodeNext and Bundler
+  declarations, and resolver-only browser bundle isolation. npm 12.2.0
+  emitted its runtime support warning on Node 22.13.0.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 with existing bundler warnings.
+
+The consuming workflow owns challenge issuance and acceptance, public
+response behavior, rate limiting, required MFA and session creation.
+Workflow, database concurrency, full visual and release tests were outside
+this policy story. Reproduce resolver and package failures with
+`npm test -- --project auth` and `npm run check:auth-package`. If routing
+cannot be trusted, disable passwordless OTP in the consuming application's
+server policy until the resolver or account lookup is corrected.

@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **70**
+- Completed: **71**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **123**
-- Overall completion: **35.90%**
+- Planned: **122**
+- Overall completion: **36.41%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-VERIFY-003 — Implement secure OTP generation, hashing, expiration and validation**
+- Last completed story: **AUTH-RECOVERY-003 — Implement configurable multi-step recovery policies**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-RECOVERY-003 is verified and awaiting merge.
+- AUTH-OTP-001 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1152,7 +1152,15 @@ packed auth checks passed on Node 22 and 24 before merge.
 
 ## AUTH-RECOVERY-003 — Implement configurable multi-step recovery policies
 
-**Verified, awaiting merge.** Core evaluates ordered, operation-bound
-recovery paths. All 316 tests and packed auth checks passed on Node 22
-and 24. Completion becomes effective upon successful merge and verification
-of the story PR. AUTH-OTP-001 follows.
+**Completed.** [PR #83](https://github.com/RittickDatta/rittick-sdk/pull/83)
+merged at `27c334969987111872efbdad087c9028126473c9`. Its tree matches
+implementation `481d120d262750a7b91558bc916461080600bece`. All 316 tests and
+packed auth checks passed on Node 22 and 24 before merge.
+
+## AUTH-OTP-001 — Define passwordless OTP login policies and channel resolution
+
+**Verified, awaiting merge.** Core resolves passwordless OTP login
+channels only after explicit opt-in and enforces verified email priority.
+All 334 tests and packed auth checks passed on Node 22 and 24. Completion
+becomes effective upon successful merge and verification of the story PR.
+AUTH-CAPTCHA-001 follows.
