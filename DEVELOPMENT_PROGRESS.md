@@ -3883,10 +3883,12 @@ reviewed PR. AUTH-013 reconciliation brings the original count to 65 of 195.
 
 ## AUTH-015 — Finalize and validate @rittick/auth/core exports
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `68/rittick-sdk/auth/finalize-and-validate-core-exports` starts from verified
-AUTH-014 merge `72befa7376e9ec553ed94706e14fe43824896aec`. Completion becomes
-effective upon successful merge and verification of the story PR.
+AUTH-014 merge `72befa7376e9ec553ed94706e14fe43824896aec`.
+Fetched main contains [PR #79](https://github.com/RittickDatta/rittick-sdk/pull/79)
+at merge `d2e6c19ae11d1536a9f65671ec53541dc0cc3383`, with the same tree as
+implementation `1ca84553e9e4e8e6cb3cde3f5f89d28e4712b8b6`.
 
 - Documented the runtime export inventory and type contract categories in the
   auth README. The packed check exercises the exact core runtime export set in
@@ -3913,3 +3915,37 @@ core export story. Reproduce export checks with `npm run check:auth-package`
 on both Node lines. For a regression, reproduce against a clean packed
 consumer and correct the public entry point or its checks in a reviewed PR.
 AUTH-014 reconciliation brings the original count to 66 of 195.
+
+## AUTH-VERIFY-001 — Define registration policies
+
+**Verified, awaiting merge.** Branch `69/rittick-sdk/auth/define-registration-policies`
+starts from the verified AUTH-015 merge `d2e6c19ae11d1536a9f65671ec53541dc0cc3383`.
+AUTH-015 reconciliation brings the original count to 67 of 195.
+Completion becomes effective upon successful merge and verification of the story PR.
+
+- The framework-independent export evaluates verified email and phone flags
+  for the configured registration mode under ADR-002 and ADR-006. The caller
+  supplies trusted verification state for the pending registration. No
+  dependencies were added.
+- `npm test -- --project auth` passed all 84 tests, including the 16 mode
+  and contact combinations, the distinction between valid input and verified
+  contacts, and rejection of unknown modes. `npm run test:coverage` passed
+  all 245 tests in 48 files and met the configured coverage thresholds on
+  Node 24.16.0. The same result passed on Node 22.13.0 with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed
+  on Node 24.16.0. `npm run check:auth-package` passed on Node 22.13.0.
+  Packed checks cover ESM behavior, strict NodeNext and Bundler declaration
+  resolution and browser bundle isolation under ADR-001 and ADR-009.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 using the existing offline npm cache
+  after a sandbox cache permission failure. The bundler emitted existing
+  module-directive warnings.
+
+Pending-claim expiry, ownership commits and login or recovery enforcement
+belong to later workflow and database integration suites. Full visual and
+release suites were outside this core policy story. Reproduce with
+`npm test -- --project auth` and `npm run check:auth-package`. Correct a
+merged policy regression through a reviewed PR with the verification
+matrix and packed consumer checks.

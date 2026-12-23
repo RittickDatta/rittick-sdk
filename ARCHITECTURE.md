@@ -188,6 +188,17 @@ browser bundle contains only core modules, and a config-only import drops the
 unused session, token and schema modules. This verifies the package boundaries
 and packed distribution requirements in ADR-001, ADR-009 and ADR-010.
 
+### Registration verification policy — AUTH-VERIFY-001
+
+The portable core evaluates trusted verification state for the pending
+registration against the mode from `parseAuthConfig`. Email-only and
+phone-only require their respective verified contact. Either requires at
+least one verified contact, and both requires both. Input validation remains
+available separately. The workflows must enforce pending-claim expiry and
+commit identifier ownership atomically before activation. See
+[ADR-002](docs/adr/ADR-002-user-identity.md) and
+[ADR-006](docs/adr/ADR-006-otp-registration-recovery.md).
+
 ### Repository foundation — UI-001
 
 Status: Completed.

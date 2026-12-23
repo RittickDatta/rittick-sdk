@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **66**
+- Completed: **67**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **127**
-- Overall completion: **33.85%**
+- Planned: **126**
+- Overall completion: **34.36%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-014 — Test framework-independent core contracts and utilities**
+- Last completed story: **AUTH-015 — Finalize and validate @rittick/auth/core exports**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-015 is verified and awaiting merge.
+- AUTH-VERIFY-001 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1123,8 +1123,15 @@ tests and configured coverage thresholds passed on Node 22 and 24.
 
 ## AUTH-015 — Finalize and validate @rittick/auth/core exports
 
-**Verified, awaiting merge.** The packed core consumer validates the
+**Completed.** The packed core consumer validates the
 documented ESM and TypeScript surface, private imports, dependency isolation
 and config-only tree-shaking on Node 22 and 24. All 239 regression tests passed
-on both runtimes. Completion becomes effective upon successful merge and
-verification of the story PR. AUTH-016 follows.
+on both runtimes. [PR #79](https://github.com/RittickDatta/rittick-sdk/pull/79)
+merged at `d2e6c19ae11d1536a9f65671ec53541dc0cc3383`.
+
+## AUTH-VERIFY-001 — Define registration policies
+
+**Verified, awaiting merge.** The core verification policy passed all four
+modes across all combinations of verified contacts. All 245 tests and packed
+auth checks passed on Node 22 and 24. Completion becomes effective upon
+successful merge and verification of the story PR. AUTH-VERIFY-002 follows.
