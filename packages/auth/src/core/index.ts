@@ -1,10 +1,12 @@
 export { parseAuthConfig } from "./config.js";
 export type { AuthConfig, RegistrationMode } from "./config.js";
+export { createAuthorizationPolicy } from "./authorization-policy.js";
 export type {
   AuthorizationContext,
   AuthorizationDecision,
   AuthorizationPolicy,
   AuthorizationResource,
+  AuthorizationRoleState,
   AuthorizationScope,
   PermissionDefinition,
   PermissionId,

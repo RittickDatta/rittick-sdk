@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **73**
+- Completed: **74**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **120**
-- Overall completion: **37.44%**
+- Planned: **119**
+- Overall completion: **37.95%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-CAPTCHA-001 — Define CAPTCHA provider interface, configuration and enforcement policies**
+- Last completed story: **AUTH-RBAC-001 — Define role, permission and authorization policy contracts**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-RBAC-001 is verified and awaiting merge.
+- AUTH-RBAC-002 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1176,7 +1176,15 @@ and 24. [PR #85](https://github.com/RittickDatta/rittick-sdk/pull/85) merged at
 
 ## AUTH-RBAC-001 — Define role, permission and authorization policy contracts
 
-**Verified, awaiting merge.** Defines core RBAC contracts under ADR-005.
-All 346 tests and packed auth checks passed on Node 22 and 24. Completion
-becomes effective upon successful merge and verification of the story PR.
-AUTH-RBAC-002 follows.
+**Completed.** Defines core RBAC contracts under ADR-005. All 346 tests and
+packed auth checks passed on Node 22 and 24.
+[PR #86](https://github.com/RittickDatta/rittick-sdk/pull/86) merged at
+`1930940b912a313609179d5e1f702acd276bffed`. Its tree matches implementation
+`dad34f5269458526b99bb4580995a99e971744c5`.
+
+## AUTH-RBAC-002 — Implement role-to-permission mapping and policy evaluation
+
+**Verified, awaiting merge.** Implements core role-to-permission evaluation
+under ADR-005. All 378 tests and packed auth checks passed on Node 22 and 24.
+Completion becomes effective upon successful merge and verification of the
+story PR. AUTH-RBAC-003 follows.

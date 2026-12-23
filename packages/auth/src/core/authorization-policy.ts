@@ -1,4 +1,5 @@
 import type { AccountIdentity, AuthRealmId, UserId } from "./index.js";
+import type { RoleAssignment } from "./persistence.js";
 
 /** Application-defined resource:action identifier. Catalog membership must be checked at runtime. */
 export type PermissionId = `${string}:${string}`;
@@ -44,4 +45,114 @@ export interface AuthorizationPolicy {
    * Deny unknown or malformed inputs. A global role never implies tenant access.
    */
   readonly evaluate: (context: AuthorizationContext) => Promise<AuthorizationDecision>;
+}
+
+/** Current assignments and role definitions loaded together in the subject's realm. */
+export interface AuthorizationRoleState {
+  readonly realmId: AuthRealmId;
+  readonly assignments: readonly RoleAssignment[];
+  readonly roles: readonly RoleDefinition[];
+}
+
+/**
+ * Load current role state for each evaluation. Supply current account, membership and
+ * resource facts in the context. The caller owns any additional resource ownership checks.
+ */
+export function createAuthorizationPolicy(
+  permissions: readonly PermissionDefinition[],
+  loadRoleState: (subject: AccountIdentity) => Promise<AuthorizationRoleState | null>,
+): AuthorizationPolicy {
+  return {
+    permissions,
+    async evaluate(context) {
+      try {
+        const catalog = new Map<PermissionId, AuthorizationScope["kind"]>();
+        for (const permission of permissions) {
+          if (
+            !isPermissionId(permission.id) ||
+            !["global", "organization"].includes(permission.scope) ||
+            catalog.has(permission.id)
+          ) {
+            return "deny";
+          }
+          catalog.set(permission.id, permission.scope);
+        }
+
+        if (
+          context.subject.status !== "active" ||
+          !isIdentifier(context.subject.userId) ||
+          !isIdentifier(context.subject.realmId) ||
+          context.subject.realmId !== context.resource.realmId ||
+          (context.resource.ownerId !== undefined && !isIdentifier(context.resource.ownerId)) ||
+          !isScope(context.scope) ||
+          !isScope(context.resource.scope) ||
+          !sameScope(context.scope, context.resource.scope) ||
+          catalog.get(context.permission) !== context.scope.kind ||
+          !Array.isArray(context.organizationIds) ||
+          !context.organizationIds.every(isIdentifier) ||
+          (context.scope.kind === "organization" &&
+            !context.organizationIds.includes(context.scope.organizationId))
+        ) {
+          return "deny";
+        }
+
+        const subject = { ...context.subject };
+        const scope = { ...context.scope };
+        const requestedPermission = context.permission;
+        const state = await loadRoleState(subject);
+        if (
+          !state ||
+          state.realmId !== subject.realmId ||
+          !Array.isArray(state.assignments) ||
+          !Array.isArray(state.roles)
+        ) {
+          return "deny";
+        }
+
+        let granted = false;
+        for (const assignment of state.assignments) {
+          if (assignment.subjectId !== subject.userId) continue;
+          if (!isScope(assignment.scope) || !isIdentifier(assignment.roleId)) return "deny";
+          if (!sameScope(assignment.scope, scope)) continue;
+
+          const roles = state.roles.filter(
+            (role) =>
+              role.id === assignment.roleId &&
+              role.realmId === state.realmId &&
+              isScope(role.scope) &&
+              sameScope(role.scope, assignment.scope),
+          );
+          const [role] = roles;
+          if (roles.length !== 1 || !role || !Array.isArray(role.permissions)) return "deny";
+          for (const permission of role.permissions) {
+            if (catalog.get(permission) !== role.scope.kind) return "deny";
+            if (permission === requestedPermission) granted = true;
+          }
+        }
+        return granted ? "allow" : "deny";
+      } catch {
+        return "deny";
+      }
+    },
+  };
+}
+
+function isIdentifier(value: unknown): boolean {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function isPermissionId(value: unknown): boolean {
+  return typeof value === "string" && /^[^:\s]+:[^:\s]+$/u.test(value);
+}
+
+function isScope(scope: AuthorizationScope): boolean {
+  return scope?.kind === "organization"
+    ? isIdentifier(scope.organizationId)
+    : scope?.kind === "global" && !("organizationId" in scope);
+}
+
+function sameScope(left: AuthorizationScope, right: AuthorizationScope): boolean {
+  return left.kind === "organization"
+    ? right.kind === "organization" && left.organizationId === right.organizationId
+    : right.kind === "global";
 }
