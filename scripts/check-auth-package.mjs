@@ -15,7 +15,16 @@ const workspace = fileURLToPath(new URL("../", import.meta.url));
 const scratch = mkdtempSync(join(tmpdir(), "rittick-auth-"));
 const entries = ["core", "backend", "frontend"];
 const modulesByEntry = {
-  core: ["index", "config", "email", "events", "persistence", "tokens", "validation"],
+  core: [
+    "index",
+    "config",
+    "email",
+    "events",
+    "persistence",
+    "session-policy",
+    "tokens",
+    "validation",
+  ],
   backend: ["index", "environment"],
   frontend: ["index"],
 };
@@ -91,18 +100,28 @@ try {
       import { createRequire } from "node:module";
       ${imports}
       const { calculateTokenExpiry, generateOpaqueToken, hashOpaqueToken, isTokenExpired, parseAuthConfig,
-        otpInputSchema, registrationIdentifiersSchema } =
+        otpInputSchema, registrationIdentifiersSchema, calculateSessionDeadlines,
+        calculateSessionRenewal, isSessionTimeValid } =
         await import("@rittick/auth/core");
       const { parseAuthEnvironment } = await import("@rittick/auth/backend");
       assert.equal(parseAuthConfig({ registrationMode: "both" }).rememberMeTimeoutMs, null);
       assert.deepEqual(Object.keys(await import("@rittick/auth/core")), [
-        "calculateTokenExpiry", "emailInputSchema", "generateOpaqueToken", "hashOpaqueToken",
-        "isTokenExpired", "otpInputSchema", "parseAuthConfig", "passwordInputSchema",
+        "calculateSessionDeadlines", "calculateSessionRenewal", "calculateTokenExpiry",
+        "emailInputSchema", "generateOpaqueToken", "hashOpaqueToken",
+        "isSessionTimeValid", "isTokenExpired", "otpInputSchema", "parseAuthConfig", "passwordInputSchema",
         "phoneInputSchema", "registrationIdentifiersSchema",
       ]);
       assert.deepEqual(otpInputSchema.parse("001234"), { ok: true, value: "001234" });
       assert.deepEqual(registrationIdentifiersSchema("both").parse({ email: "a@example.test" }),
         { ok: false, error: { code: "invalid_input" } });
+      const sessionPolicy = parseAuthConfig({
+        registrationMode: "either", idleTimeoutMs: 10, absoluteTimeoutMs: 20,
+      });
+      const timing = { ...calculateSessionDeadlines(sessionPolicy, 100),
+        createdAt: 100, lastSeenAt: 100, revokedAt: null };
+      assert.equal(isSessionTimeValid(timing, 109), true);
+      assert.equal(isSessionTimeValid(timing, 110), false);
+      assert.equal(calculateSessionRenewal(timing, sessionPolicy, 109), 119);
       const token = generateOpaqueToken();
       assert.match(token, /^[0-9a-f]{64}$/);
       assert.match(await hashOpaqueToken(token), /^[0-9a-f]{64}$/);
@@ -138,6 +157,14 @@ try {
       import { parseAuthEnvironment, type AuthEnvironmentConfig } from "@rittick/auth/backend";
 
       const policy: AuthConfig = parseAuthConfig({ registrationMode: "both" });
+      import {
+        calculateSessionDeadlines, calculateSessionRenewal, isSessionTimeValid,
+        type SessionDeadlines, type SessionTiming,
+      } from "@rittick/auth/core";
+      const deadlines: SessionDeadlines = calculateSessionDeadlines(policy, 100);
+      const timing: SessionTiming = { ...deadlines, createdAt: 100, lastSeenAt: 100, revokedAt: null };
+      const timeValid: boolean = isSessionTimeValid(timing, 101);
+      const renewal: number | null = calculateSessionRenewal(timing, policy, 101);
       const identifiers: AuthSchema<RegistrationIdentifiersInput> =
         registrationIdentifiersSchema(policy.registrationMode);
       const parsed = identifiers.parse({ email: "user@example.test" });

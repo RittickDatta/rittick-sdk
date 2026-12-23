@@ -48,6 +48,20 @@ with path `/`. Localhost development supplies the non-prefixed `rittick.sid`
 cookie. See the supported deployment topologies in
 [ADR-003](../../docs/adr/ADR-003-session-security.md).
 
+## Session policy utilities
+
+Pass the result of `parseAuthConfig` and the current Unix millisecond time to
+`calculateSessionDeadlines`. An explicit remember-me request requires
+an enabled remember-me duration. `isSessionTimeValid` checks a session
+snapshot against the same clock and rejects revocation or expiration.
+It checks time and revocation only. Backend workflows still enforce identity
+and current authorization.
+
+`calculateSessionRenewal` returns a later idle deadline bounded by the
+existing absolute deadline, or `null` when the snapshot is ineligible or
+the idle deadline would stay the same or move earlier. Throttle renewal writes
+and recheck the currently stored session within the persistence operation.
+
 ## Shared input schemas
 
 Import `emailInputSchema`, `phoneInputSchema`, `passwordInputSchema`,
