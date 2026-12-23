@@ -178,6 +178,16 @@ renewal preserves the original absolute deadline and that revoked sessions
 cannot be renewed. Adapter transaction and concurrency guarantees require
 real database suites under ADR-004 and ADR-010.
 
+### Finalized authentication core exports — AUTH-015
+
+`@rittick/auth/core` is the public ESM and TypeScript entry point for portable
+auth contracts and utilities. A clean tarball install verifies the exact
+runtime export set, strict NodeNext and Bundler declaration resolution, and
+rejection of package-root, private-module and CommonJS imports. The full core
+browser bundle contains only core modules, and a config-only import drops the
+unused session, token and schema modules. This verifies the package boundaries
+and packed distribution requirements in ADR-001, ADR-009 and ADR-010.
+
 ### Repository foundation — UI-001
 
 Status: Completed.

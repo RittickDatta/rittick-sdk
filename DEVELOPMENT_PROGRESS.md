@@ -3849,11 +3849,12 @@ reviewed PR.
 
 ## AUTH-014 — Test framework-independent core contracts and utilities
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `67/rittick-sdk/auth/test-framework-independent-core-contracts-and-utilities`
 starts from verified AUTH-013 merge `e019bc1ebecdbe5f7026ca29f56398677e11efe7`.
-Completion becomes effective upon successful merge and verification of the
-story PR.
+GitHub confirmed [PR #78](https://github.com/RittickDatta/rittick-sdk/pull/78)
+merged at `72befa7376e9ec553ed94706e14fe43824896aec`. Its tree matches
+implementation `4a15b633224e56bc18bfd27749bcf87c3afd3b5b`.
 
 - Added three compile-time checks for transaction results and uncertain
   commits, required challenge and session mutation fields, and durable audit
@@ -3879,3 +3880,36 @@ for real adapter suites. Full visual and release suites were outside this
 core test story. Reproduce the new coverage with `npm run typecheck` and
 `npm test -- --project auth`. Correct regressions to these tests in a
 reviewed PR. AUTH-013 reconciliation brings the original count to 65 of 195.
+
+## AUTH-015 — Finalize and validate @rittick/auth/core exports
+
+**Verified, awaiting merge.** Branch
+`68/rittick-sdk/auth/finalize-and-validate-core-exports` starts from verified
+AUTH-014 merge `72befa7376e9ec553ed94706e14fe43824896aec`. Completion becomes
+effective upon successful merge and verification of the story PR.
+
+- Documented the runtime export inventory and type contract categories in the
+  auth README. The packed check exercises the exact core runtime export set in
+  its own Node process, imports persistence types in a TypeScript consumer,
+  checks additional private paths, and verifies that a config-only browser
+  bundle drops the unused core modules. The public names, runtime code,
+  package export map and dependencies are unchanged.
+- `npm test -- --project auth` passed 78 tests. `npm run test:coverage`
+  passed 239 tests across 47 files and met coverage thresholds on Node 24.16.0.
+  The same coverage suite passed on Node 22.13.0 with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed
+  on Node 24.16.0. `npm run check:auth-package` passed on Node 22.13.0
+  with that runtime first on PATH. The packed declaration checks used
+  TypeScript 5.9.3 with NodeNext and Bundler resolution.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 using the offline npm cache.
+  The bundler emitted existing module-directive warnings.
+
+ADR-001, ADR-009 and ADR-010 govern the checked distribution boundaries.
+Express, database adapter, full visual and release suites were outside this
+core export story. Reproduce export checks with `npm run check:auth-package`
+on both Node lines. For a regression, reproduce against a clean packed
+consumer and correct the public entry point or its checks in a reviewed PR.
+AUTH-014 reconciliation brings the original count to 66 of 195.

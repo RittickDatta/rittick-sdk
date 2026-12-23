@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **65**
+- Completed: **66**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **128**
-- Overall completion: **33.33%**
+- Planned: **127**
+- Overall completion: **33.85%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-013 — Implement authentication policy and security utilities**
+- Last completed story: **AUTH-014 — Test framework-independent core contracts and utilities**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-014 is verified and awaiting merge.
+- AUTH-015 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1114,9 +1114,17 @@ deadline. Packed auth checks and all 235 tests passed on Node 22 and 24.
 
 ## AUTH-014 — Test framework-independent core contracts and utilities
 
-**Verified, awaiting merge.** Strict TypeScript checks cover the transaction,
+**Completed.** Strict TypeScript checks cover the transaction,
 challenge, session renewal and audit contracts. A Node test covers renewal
 through absolute expiry and rejection after revocation. All 239 regression
 tests and configured coverage thresholds passed on Node 22 and 24.
-Completion becomes effective upon successful merge and verification of the
-story PR. AUTH-015 follows.
+[PR #78](https://github.com/RittickDatta/rittick-sdk/pull/78) merged at
+`72befa7376e9ec553ed94706e14fe43824896aec`.
+
+## AUTH-015 — Finalize and validate @rittick/auth/core exports
+
+**Verified, awaiting merge.** The packed core consumer validates the
+documented ESM and TypeScript surface, private imports, dependency isolation
+and config-only tree-shaking on Node 22 and 24. All 239 regression tests passed
+on both runtimes. Completion becomes effective upon successful merge and
+verification of the story PR. AUTH-016 follows.

@@ -25,6 +25,21 @@ Run `npm run build --workspace=@rittick/auth` to build the package,
 `npm test -- --project auth` to run its Node tests, and
 `npm run check:auth-package` to verify a clean installation of the local tarball.
 
+Import the framework-independent API from `@rittick/auth/core`. The table
+lists its runtime exports. Core also provides TypeScript declarations for
+configuration, identity and credential records, operation results, session
+timing, persistence, password hashing, email delivery, and audit events.
+
+| Purpose                  | Runtime exports                                                                                                  |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Configuration            | `parseAuthConfig`                                                                                                |
+| Input schemas            | `emailInputSchema`, `phoneInputSchema`, `passwordInputSchema`, `otpInputSchema`, `registrationIdentifiersSchema` |
+| Session timing           | `calculateSessionDeadlines`, `calculateSessionRenewal`, `isSessionTimeValid`                                     |
+| Opaque tokens and expiry | `generateOpaqueToken`, `hashOpaqueToken`, `calculateTokenExpiry`, `isTokenExpired`                               |
+
+Core can be installed without React, Express, or a database driver. Consumers
+use the public ESM subpath. Internal modules and the package root are private.
+
 ## Configuration
 
 Call `parseAuthConfig` from `@rittick/auth/core` to validate policy values
