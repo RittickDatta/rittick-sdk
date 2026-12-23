@@ -8,6 +8,7 @@ export type {
   AuthEmailTemplateAdapter,
   AuthEmailTemplateRequest,
 } from "./email.js";
+export type { AuthAuditEvent, AuthAuditWriter, AuthEvent, AuthEventHook } from "./events.js";
 export {
   calculateTokenExpiry,
   generateOpaqueToken,

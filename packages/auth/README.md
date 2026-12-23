@@ -71,6 +71,21 @@ callbacks and stage encrypted delivery intent through the outbox command.
 See [ADR-004](../../docs/adr/ADR-004-persistence-adapters.md) for the guarantees
 concrete adapters must demonstrate.
 
+## Authentication events and audit
+
+Import `AuthEvent` and `AuthEventHook` from `@rittick/auth/core` for
+post-outcome observations. Use the event's `type` to narrow its payload.
+Pass only the documented fields. Build each event explicitly so structural
+typing cannot accidentally carry extra values such as cookies, passwords,
+contact identifiers or provider diagnostics into a hook or audit record.
+
+Use `AuthAuditEvent` and `AuthAuditWriter` inside persistence implementations.
+Bind the writer to the active transaction, realm and operation. Propagate a
+failed append so the adapter rolls back the mutation and any associated
+authorization-version change. Publish observations of committed changes only
+after commit. These exports are TypeScript contracts for workflows and adapters
+to implement.
+
 ## Password hashing
 
 Server-side providers implement the core `PasswordHasher` interface. Pass
