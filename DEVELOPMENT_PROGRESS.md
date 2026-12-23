@@ -3811,11 +3811,12 @@ schemas, exports and corresponding tests through a reviewed PR.
 
 ## AUTH-013 — Implement authentication policy and security utilities
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `66/rittick-sdk/auth/implement-authentication-policy-and-security-utilities`
 starts from verified AUTH-012 merge `4b4f5d830ab95b93f12aafc8a29b8f0aca4e0f65`.
-The PR head identifies the implementation commit. Completion becomes effective
-upon successful merge and verification of the story PR.
+GitHub confirmed [PR #77](https://github.com/RittickDatta/rittick-sdk/pull/77)
+merged at `e019bc1ebecdbe5f7026ca29f56398677e11efe7`. Its tree matches
+implementation `404e051cb1ce51d547e3ed2e176c4d102958120f`.
 
 - Core computes session deadlines from parsed policy and explicit time, using
   the remember-me duration when explicitly requested and enabled. Timing
@@ -3845,3 +3846,36 @@ full visual or release suite was run for this pure utility story. Reproduce
 with `npm test -- --project auth` and `npm run check:auth-package`. For a
 merged regression, revert the policy module, exports and tests through a
 reviewed PR.
+
+## AUTH-014 — Test framework-independent core contracts and utilities
+
+**Verified, awaiting merge.** Branch
+`67/rittick-sdk/auth/test-framework-independent-core-contracts-and-utilities`
+starts from verified AUTH-013 merge `e019bc1ebecdbe5f7026ca29f56398677e11efe7`.
+Completion becomes effective upon successful merge and verification of the
+story PR.
+
+- Added three compile-time checks for transaction results and uncertain
+  commits, required challenge and session mutation fields, and durable audit
+  typing. A runtime test composes configuration parsing, session issuance,
+  renewal, absolute expiry and revocation with an explicit clock. There are
+  no production source or dependency changes.
+- `npm test -- --project auth` passed 78 tests. `npm run test:coverage`
+  passed 239 tests across 47 files and the configured coverage thresholds on
+  Node 24.16.0. The same suite passed on Node 22.13.0 with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build`, and `npm run check:package` passed
+  on Node 24.16.0. `npm run check:auth-package` passed with Node 22.13.0
+  first on PATH. Direct invocation of the package script lacked the
+  npm-provided environment, and the first npm retry resolved Node 24 for
+  the script.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 with the existing offline npm cache.
+  The bundler emitted existing module-directive warnings.
+
+ADR-004 and ADR-010 reserve database atomicity and concurrency verification
+for real adapter suites. Full visual and release suites were outside this
+core test story. Reproduce the new coverage with `npm run typecheck` and
+`npm test -- --project auth`. Correct regressions to these tests in a
+reviewed PR. AUTH-013 reconciliation brings the original count to 65 of 195.
