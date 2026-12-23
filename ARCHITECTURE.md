@@ -256,7 +256,16 @@ trusted authorization context and policy decisions. Persistence role assignments
 share the same scope type. The context carries the requested scope separately
 from the resource's trusted realm, scope and optional owner. The policy contract
 requires current authorization state and denial for unknown or malformed inputs.
-Policy evaluation is planned in AUTH-RBAC-002.
+
+### Core authorization evaluation — AUTH-RBAC-002
+
+`createAuthorizationPolicy` checks a permission catalog against current flat role
+assignments loaded for each decision. It requires an active subject, matching
+realm and resource scope, and current membership for organization requests.
+Unknown or ambiguous role mappings, malformed facts, missing state and loader
+failures deny access. A global role can grant explicitly cataloged global
+permissions for global resources. Backend resource ownership rules and enforcement
+remain scheduled under AUTH-RBAC-008 and AUTH-RBAC-009.
 
 ### CAPTCHA policy and provider contract — AUTH-CAPTCHA-001
 

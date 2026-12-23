@@ -4157,11 +4157,13 @@ cannot be trusted, fail closed for affected operations until corrected.
 
 ## AUTH-RBAC-001 — Define role, permission and authorization policy contracts
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `75/rittick-sdk/auth/define-role-permission-and-authorization-policy-contracts`
 starts from verified AUTH-CAPTCHA-001 merge
 `472f83e3a7473914e43f1040de8271105d513b5c`.
-Completion becomes effective upon successful merge and verification of the story PR.
+[PR #86](https://github.com/RittickDatta/rittick-sdk/pull/86) merged at
+`1930940b912a313609179d5e1f702acd276bffed`. Its tree matches implementation
+`dad34f5269458526b99bb4580995a99e971744c5`.
 
 Core exports role, permission, scope, trusted context and policy declarations
 under ADR-005. The existing persistence assignment uses the same scope type.
@@ -4186,3 +4188,38 @@ Reproduce declaration or package failures with `npm run check:auth-package`.
 Runtime enforcement, database concurrency, full visual and release checks were
 outside this contract story. Applications must continue to enforce existing
 server-side authorization until runtime policy support is available.
+
+## AUTH-RBAC-002 — Implement role-to-permission mapping and policy evaluation
+
+**Verified, awaiting merge.** Branch
+`76/rittick-sdk/auth/implement-role-to-permission-mapping-and-policy-evaluation`
+starts from verified AUTH-RBAC-001 merge
+`1930940b912a313609179d5e1f702acd276bffed`.
+Completion becomes effective upon successful merge and verification of the story PR.
+
+Core adds `createAuthorizationPolicy`, a deny-by-default evaluator that loads
+current role assignments and definitions for each decision under ADR-005.
+It grants explicit catalog permissions only for an active subject with
+matching realm and scope and current membership for organization resources.
+No dependencies were added.
+
+- `npm run test:coverage` passed all 378 tests across 54 files and configured
+  coverage gates on Node 24.16.0. The 32 new cases cover flat role mapping,
+  revocation, realm and scope isolation, malformed inputs, ambiguous mappings,
+  unavailable state and global permissions.
+  Node 22.13.0 passed the same suite and thresholds with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed on
+  Node 24.16.0. Packed auth also passed on Node 22.13.0 with `npm_execpath`
+  set to npm's CLI. The packed checks exercised a global policy decision,
+  NodeNext and Bundler declarations, and evaluator-only bundle isolation.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR hydration
+  in Chromium 160.0.8195.19 with existing Radix bundler warnings.
+
+Callers must supply current server-resolved account, membership and resource
+facts and enforce application-specific ownership checks. Database concurrency,
+backend enforcement, full visual and release suites were outside this story.
+Reproduce policy and package failures with `npm test -- --project auth` and
+`npm run check:auth-package`. Deny affected operations if the role-state
+provider cannot supply current data.

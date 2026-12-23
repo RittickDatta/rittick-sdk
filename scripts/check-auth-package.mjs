@@ -121,15 +121,29 @@ try {
       assert.equal(parseAuthConfig({ registrationMode: "both" }).rememberMeTimeoutMs, null);
       assert.deepEqual(Object.keys(await import("@rittick/auth/core")), [
         "calculateSessionDeadlines", "calculateSessionRenewal", "calculateTokenExpiry",
-        "emailInputSchema", "evaluateCaptchaPolicy", "evaluateRecoveryPolicy", "generateOpaqueToken", "hashOpaqueToken",
+        "createAuthorizationPolicy", "emailInputSchema", "evaluateCaptchaPolicy", "evaluateRecoveryPolicy", "generateOpaqueToken", "hashOpaqueToken",
         "isSessionTimeValid", "isTokenExpired", "issueOtpChallenge", "meetsRegistrationVerificationRequirement",
         "normalizeEmailIdentity", "normalizePhoneIdentity",
         "otpInputSchema", "parseAuthConfig", "parseCaptchaPolicy", "passwordInputSchema",
         "phoneInputSchema", "registrationIdentifiersSchema", "resolvePasswordlessOtpLoginTarget",
         "validateOtpChallenge",
       ]);
-      const { evaluateCaptchaPolicy, parseCaptchaPolicy, resolvePasswordlessOtpLoginTarget } =
+      const { createAuthorizationPolicy, evaluateCaptchaPolicy, parseCaptchaPolicy, resolvePasswordlessOtpLoginTarget } =
         await import("@rittick/auth/core");
+      const authorizationScope = { kind: "global" };
+      const authorizationSubject = { realmId: "store", userId: "reader", status: "active" };
+      const authorizationPolicy = createAuthorizationPolicy(
+        [{ id: "reports:read", scope: "global" }],
+        async () => ({
+          realmId: "store",
+          assignments: [{ actorId: "admin", subjectId: "reader", roleId: "reader", scope: authorizationScope }],
+          roles: [{ realmId: "store", id: "reader", scope: authorizationScope, permissions: ["reports:read"] }],
+        }),
+      );
+      assert.equal(await authorizationPolicy.evaluate({
+        subject: authorizationSubject, permission: "reports:read", scope: authorizationScope,
+        resource: { realmId: "store", scope: authorizationScope }, organizationIds: [],
+      }), "allow");
       assert.equal(evaluateCaptchaPolicy({
         mode: parseCaptchaPolicy().registration, rateLimit: "allowed", risk: "allow",
       }), "challenge");
@@ -223,8 +237,9 @@ try {
       import type { AccountIdentity, AccountStatus, AuthRealmId, UserId } from "@rittick/auth/core";
       import type {
         AuthorizationContext, AuthorizationDecision, AuthorizationPolicy, AuthorizationResource,
-        AuthorizationScope, PermissionDefinition, PermissionId, RoleDefinition,
+        AuthorizationRoleState, AuthorizationScope, PermissionDefinition, PermissionId, RoleDefinition,
       } from "@rittick/auth/core";
+      import { createAuthorizationPolicy } from "@rittick/auth/core";
       {
         const rbacRealm = "store" as AuthRealmId;
         const rbacUser = "reader" as UserId;
@@ -242,7 +257,8 @@ try {
           subject: { realmId: rbacRealm, userId: assignment.subjectId, status: "active" },
           permission: readPermission, scope: orgScope, resource, organizationIds: ["shop"],
         } satisfies AuthorizationContext;
-        const policy: AuthorizationPolicy = { permissions: [definition], evaluate: async () => "deny" };
+        const roleState: AuthorizationRoleState = { realmId: rbacRealm, assignments: [assignment], roles: [role] };
+        const policy: AuthorizationPolicy = createAuthorizationPolicy([definition], async () => roleState);
         const decision: Promise<AuthorizationDecision> = policy.evaluate(context);
         // @ts-expect-error Organization scope requires an organization ID.
         const incompleteScope: AuthorizationScope = { kind: "organization" };
@@ -615,12 +631,14 @@ try {
       name: entry,
       source: `import * as auth from "@rittick/auth/${entry}"; export { auth };`,
       expectedModules: modulesByEntry[entry]
-        .filter(
-          (name) =>
-            !["authorization-policy", "email", "events", "identity", "persistence"].includes(name),
-        )
+        .filter((name) => !["email", "events", "identity", "persistence"].includes(name))
         .map((name) => `${entry}/${name}`),
     })),
+    {
+      name: "core-authorization-only",
+      source: 'export { createAuthorizationPolicy } from "@rittick/auth/core";',
+      expectedModules: ["core/authorization-policy"],
+    },
     {
       name: "core-config-only",
       source: 'export { parseAuthConfig } from "@rittick/auth/core";',
