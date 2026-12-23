@@ -5,16 +5,16 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **62**
+- Completed: **63**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **131**
-- Overall completion: **31.79%**
+- Planned: **130**
+- Overall completion: **32.31%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `AUTH-010`
+- Last completed story: `AUTH-011`
 - Completed supplementary story: UI-053A.
-- Latest original story merge: `0dcbe4df3515b8732b18b9fd5ffd5f18207d770a` (AUTH-010).
+- Latest original story merge: `64cc78a618a8b0f7c13b8fc20d739c35eb0ea228` (AUTH-011).
 - UI-053 remains in the original in-progress count pending retrospective evidence.
 
 ---
@@ -3731,11 +3731,12 @@ checks through a reviewed PR.
 
 ## AUTH-011 — Define authentication events, hooks and audit contracts
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `64/rittick-sdk/auth/define-authentication-events-hooks-and-audit-contracts`
 starts from the verified AUTH-010 merge `0dcbe4df3515b8732b18b9fd5ffd5f18207d770a`.
-The PR head identifies the implementation commit. Completion becomes effective
-upon successful merge and verification of the story PR.
+GitHub confirmed [PR #75](https://github.com/RittickDatta/rittick-sdk/pull/75)
+merged at `64cc78a618a8b0f7c13b8fc20d739c35eb0ea228`. Its tree matches
+implementation `9df8ebde6864d94271c8d4d4bb0688db8bacf296`.
 
 - Core exports type-only event payloads, a post-outcome hook and a transaction-bound
   audit writer. Role changes carry the actor, subject, scope and authorization
@@ -3769,3 +3770,40 @@ require the corresponding workflow and adapter implementations. The full
 visual and release suites were outside this type-only story. Reproduce with
 `npm run check:auth-package`. For a merged regression, revert the event and
 audit contracts, exports and corresponding packed checks through a reviewed PR.
+
+## AUTH-012 — Implement shared validation schemas
+
+**Verified, awaiting merge.** Branch
+`65/rittick-sdk/auth/implement-shared-validation-schemas` starts from
+the verified AUTH-011 merge `64cc78a618a8b0f7c13b8fc20d739c35eb0ea228`.
+The PR head identifies the implementation commit. Completion becomes effective
+upon successful merge and verification of the story PR.
+
+- Core validates basic email, phone, password and OTP input shape and composes
+  the email and phone schemas for all four registration modes. Results reuse
+  `AuthResult` with generic `invalid_input` errors. The projection reads own
+  identifier fields and keeps passwords verbatim and OTP leading zeros.
+  No dependencies were added.
+- `npm test -- --project auth` passed 67 tests, including nine schema cases.
+  They cover valid and invalid shapes, whitespace, exact ASCII OTP length,
+  all modes, malformed optional fields and projection of identifier fields.
+- On Node 24.16.0, `npm run lint`, `npm run format:check`,
+  `npm run check:workspace`, `npm run typecheck`, `npm run build`,
+  and `npm run test:coverage` passed. On Node 22.13.0,
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`
+  passed. Both coverage runs passed all 228 tests across 45 files and the
+  configured thresholds.
+- `npm run check:package` passed on Node 24.16.0 and
+  `npm run check:auth-package` passed on Node 22.13.0 with an npm 12
+  compatibility warning. Packed checks cover ESM, ES2022 NodeNext and
+  Bundler declarations and browser isolation.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 using the existing offline npm cache.
+  The bundler emitted existing module-directive warnings.
+
+ADR-002 and ADR-006 leave canonical identity parsing, ownership and
+verification, password policy and OTP lifecycle enforcement to their
+workflows. Database integration and full visual and release suites were
+outside this schema story. Reproduce with `npm test -- --project auth` and
+`npm run check:auth-package`. For a merged regression, revert the shared
+schemas, exports and corresponding tests through a reviewed PR.

@@ -147,6 +147,17 @@ The contracts use opaque IDs and enumerated event kinds. Dispatch,
 redaction at emission, storage and retention enforcement belong to the
 workflows and adapters implementing them.
 
+### Shared authentication input schemas — AUTH-012
+
+Core exports portable parsers for the basic shape of email, phone, password
+and OTP inputs, plus registration identifier presence under each configured
+mode. Parsers accept unknown values and return the existing
+`AuthResult<Value, "invalid_input">` shape. Registration returns a projection
+of the supplied identifier fields. The schemas preserve password text and
+OTP leading zeros. Identity normalization and verification, credential
+policy and transactional OTP consumption belong to their respective workflows
+under ADR-002 and ADR-006.
+
 ### Repository foundation — UI-001
 
 Status: Completed.

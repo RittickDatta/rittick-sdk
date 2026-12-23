@@ -15,7 +15,7 @@ const workspace = fileURLToPath(new URL("../", import.meta.url));
 const scratch = mkdtempSync(join(tmpdir(), "rittick-auth-"));
 const entries = ["core", "backend", "frontend"];
 const modulesByEntry = {
-  core: ["index", "config", "email", "events", "persistence", "tokens"],
+  core: ["index", "config", "email", "events", "persistence", "tokens", "validation"],
   backend: ["index", "environment"],
   frontend: ["index"],
 };
@@ -90,13 +90,19 @@ try {
       import assert from "node:assert/strict";
       import { createRequire } from "node:module";
       ${imports}
-      const { calculateTokenExpiry, generateOpaqueToken, hashOpaqueToken, isTokenExpired, parseAuthConfig } =
+      const { calculateTokenExpiry, generateOpaqueToken, hashOpaqueToken, isTokenExpired, parseAuthConfig,
+        otpInputSchema, registrationIdentifiersSchema } =
         await import("@rittick/auth/core");
       const { parseAuthEnvironment } = await import("@rittick/auth/backend");
       assert.equal(parseAuthConfig({ registrationMode: "both" }).rememberMeTimeoutMs, null);
       assert.deepEqual(Object.keys(await import("@rittick/auth/core")), [
-        "calculateTokenExpiry", "generateOpaqueToken", "hashOpaqueToken", "isTokenExpired", "parseAuthConfig",
+        "calculateTokenExpiry", "emailInputSchema", "generateOpaqueToken", "hashOpaqueToken",
+        "isTokenExpired", "otpInputSchema", "parseAuthConfig", "passwordInputSchema",
+        "phoneInputSchema", "registrationIdentifiersSchema",
       ]);
+      assert.deepEqual(otpInputSchema.parse("001234"), { ok: true, value: "001234" });
+      assert.deepEqual(registrationIdentifiersSchema("both").parse({ email: "a@example.test" }),
+        { ok: false, error: { code: "invalid_input" } });
       const token = generateOpaqueToken();
       assert.match(token, /^[0-9a-f]{64}$/);
       assert.match(await hashOpaqueToken(token), /^[0-9a-f]{64}$/);
@@ -126,9 +132,21 @@ try {
       `
       import type { AccountIdentity, AccountStatus, AuthRealmId, UserId } from "@rittick/auth/core";
       import { parseAuthConfig, type AuthConfig } from "@rittick/auth/core";
+      import {
+        otpInputSchema, registrationIdentifiersSchema, type AuthSchema, type RegistrationIdentifiersInput,
+      } from "@rittick/auth/core";
       import { parseAuthEnvironment, type AuthEnvironmentConfig } from "@rittick/auth/backend";
 
       const policy: AuthConfig = parseAuthConfig({ registrationMode: "both" });
+      const identifiers: AuthSchema<RegistrationIdentifiersInput> =
+        registrationIdentifiersSchema(policy.registrationMode);
+      const parsed = identifiers.parse({ email: "user@example.test" });
+      if (parsed.ok) {
+        const email: string | undefined = parsed.value.email;
+      } else {
+        const code: "invalid_input" = parsed.error.code;
+      }
+      const otp: AuthSchema<string> = otpInputSchema;
       const environment: AuthEnvironmentConfig = parseAuthEnvironment({
         AUTH_REGISTRATION_MODE: policy.registrationMode,
         AUTH_TRUSTED_ORIGINS: "https://example.test",

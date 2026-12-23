@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **62**
+- Completed: **63**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **131**
-- Overall completion: **31.79%**
+- Planned: **130**
+- Overall completion: **32.31%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-010 — Define email delivery and template adapter interfaces**
+- Last completed story: **AUTH-011 — Define authentication events, hooks and audit contracts**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-011 is verified and awaiting merge.
+- AUTH-012 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1091,7 +1091,14 @@ merged at `0dcbe4df3515b8732b18b9fd5ffd5f18207d770a`.
 
 ## AUTH-011 — Define authentication events, hooks and audit contracts
 
-**Verified, awaiting merge.** Core defines typed authentication observations,
-hooks and transactional audit records. Packed auth checks and all 219
-regression tests passed on Node 22 and 24. Completion becomes effective upon
-successful merge and verification of the story PR. AUTH-012 follows.
+**Completed.** Core defines typed authentication observations, hooks and
+transactional audit records. Packed auth checks and all 219 regression tests
+passed on Node 22 and 24. [PR #75](https://github.com/RittickDatta/rittick-sdk/pull/75)
+merged at `64cc78a618a8b0f7c13b8fc20d739c35eb0ea228`.
+
+## AUTH-012 — Implement shared validation schemas
+
+**Verified, awaiting merge.** Core adds shared input schemas and validates
+registration identifier presence for all four modes. Packed auth checks and
+all 228 tests passed on Node 22 and 24. Completion becomes effective upon
+successful merge and verification of the story PR. AUTH-013 follows.
