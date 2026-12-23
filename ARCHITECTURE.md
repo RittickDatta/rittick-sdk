@@ -248,6 +248,16 @@ abuse protection, and generic public responses. Password and OTP remain
 separate first factors subject to the same required MFA policy before session
 creation under ADR-002, ADR-003, and ADR-006.
 
+### RBAC contracts — AUTH-RBAC-001
+
+`@rittick/auth/core` exports type-only contracts for realm-bound flat role
+definitions, resource-action permissions, global and organization scopes,
+trusted authorization context and policy decisions. Persistence role assignments
+share the same scope type. The context carries the requested scope separately
+from the resource's trusted realm, scope and optional owner. The policy contract
+requires current authorization state and denial for unknown or malformed inputs.
+Policy evaluation is planned in AUTH-RBAC-002.
+
 ### CAPTCHA policy and provider contract — AUTH-CAPTCHA-001
 
 Core validates server-owned mode overrides and returns allow, challenge or

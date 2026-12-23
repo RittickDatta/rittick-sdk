@@ -1,3 +1,4 @@
+import type { AuthorizationScope } from "./authorization-policy.js";
 import type {
   AuthRealmId,
   PasswordCredential,
@@ -70,9 +71,7 @@ export interface RoleAssignment {
   readonly actorId: UserId;
   readonly subjectId: UserId;
   readonly roleId: string;
-  readonly scope:
-    | { readonly kind: "global" }
-    | { readonly kind: "organization"; readonly organizationId: string };
+  readonly scope: AuthorizationScope;
 }
 
 /** Delivery intent stored in the same transaction as the corresponding auth state. */
