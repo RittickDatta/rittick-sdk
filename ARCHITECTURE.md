@@ -168,6 +168,16 @@ absolute deadline. Under ADR-003 and ADR-004, backend workflows must throttle
 renewal writes and recheck the current state atomically. Identity verification,
 OTP, recovery, CAPTCHA, RBAC and request enforcement have their own stories.
 
+### Framework-independent core verification — AUTH-014
+
+The auth Vitest project exercises core utilities in Node without a DOM.
+The strict auth test TypeScript project checks transaction result typing,
+required challenge and session mutation fields, and the boundary between
+observational events and durable audit. A composed session test verifies that
+renewal preserves the original absolute deadline and that revoked sessions
+cannot be renewed. Adapter transaction and concurrency guarantees require
+real database suites under ADR-004 and ADR-010.
+
 ### Repository foundation — UI-001
 
 Status: Completed.

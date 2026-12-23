@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **64**
+- Completed: **65**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **129**
-- Overall completion: **32.82%**
+- Planned: **128**
+- Overall completion: **33.33%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-012 — Implement shared validation schemas**
+- Last completed story: **AUTH-013 — Implement authentication policy and security utilities**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-013 is verified and awaiting merge.
+- AUTH-014 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1106,8 +1106,17 @@ all 228 tests passed on Node 22 and 24.
 
 ## AUTH-013 — Implement authentication policy and security utilities
 
-**Verified, awaiting merge.** Core computes session deadlines, rejects
+**Completed.** Core computes session deadlines, rejects
 ineligible timing snapshots and caps renewal at the existing absolute
 deadline. Packed auth checks and all 235 tests passed on Node 22 and 24.
+[PR #77](https://github.com/RittickDatta/rittick-sdk/pull/77) merged at
+`e019bc1ebecdbe5f7026ca29f56398677e11efe7`.
+
+## AUTH-014 — Test framework-independent core contracts and utilities
+
+**Verified, awaiting merge.** Strict TypeScript checks cover the transaction,
+challenge, session renewal and audit contracts. A Node test covers renewal
+through absolute expiry and rejection after revocation. All 239 regression
+tests and configured coverage thresholds passed on Node 22 and 24.
 Completion becomes effective upon successful merge and verification of the
-story PR. AUTH-014 follows.
+story PR. AUTH-015 follows.
