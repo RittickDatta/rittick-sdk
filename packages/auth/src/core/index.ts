@@ -1,6 +1,15 @@
 export { parseAuthConfig } from "./config.js";
 export type { AuthConfig, RegistrationMode } from "./config.js";
 export { meetsRegistrationVerificationRequirement } from "./registration-policy.js";
+export { normalizeEmailIdentity } from "./normalize-email.js";
+export { normalizePhoneIdentity } from "./normalize-phone.js";
+export type {
+  ContactIdentity,
+  IdentityVerificationState,
+  NormalizedEmailIdentity,
+  NormalizedIdentity,
+  NormalizedPhoneIdentity,
+} from "./identity.js";
 export type {
   AuthEmailContent,
   AuthEmailDeliveryAdapter,

@@ -183,9 +183,9 @@ real database suites under ADR-004 and ADR-010.
 `@rittick/auth/core` is the public ESM and TypeScript entry point for portable
 auth contracts and utilities. A clean tarball install verifies the exact
 runtime export set, strict NodeNext and Bundler declaration resolution, and
-rejection of package-root, private-module and CommonJS imports. The full core
-browser bundle contains only core modules, and a config-only import drops the
-unused session, token and schema modules. This verifies the package boundaries
+rejection of package-root, private-module and CommonJS imports. The AUTH-015
+core browser bundle contained only core modules, and a config-only import
+dropped the unused session, token and schema modules. This verified the package boundaries
 and packed distribution requirements in ADR-001, ADR-009 and ADR-010.
 
 ### Registration verification policy — AUTH-VERIFY-001
@@ -198,6 +198,17 @@ available separately. The workflows must enforce pending-claim expiry and
 commit identifier ownership atomically before activation. See
 [ADR-002](docs/adr/ADR-002-user-identity.md) and
 [ADR-006](docs/adr/ADR-006-otp-registration-recovery.md).
+
+### Normalized contact identity — AUTH-VERIFY-002
+
+Core normalization preserves a trimmed display value and derives a comparison
+value. Email retains local-part case and spelling and converts the domain to
+lowercase IDNA ASCII. Phone normalization uses pinned `libphonenumber-js`
+metadata and requires a dialing region for national input. The result is an
+E.164 value. A contact record binds the normalized data and its verification
+state to a realm and user. Verified contacts carry a verification timestamp.
+The ADR-002 and ADR-004 workflow still performs purpose-bound verification and
+commits ownership atomically.
 
 ### Repository foundation — UI-001
 

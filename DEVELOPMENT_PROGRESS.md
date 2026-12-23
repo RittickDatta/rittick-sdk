@@ -3918,10 +3918,12 @@ AUTH-014 reconciliation brings the original count to 66 of 195.
 
 ## AUTH-VERIFY-001 — Define registration policies
 
-**Verified, awaiting merge.** Branch `69/rittick-sdk/auth/define-registration-policies`
+**Completed.** Branch `69/rittick-sdk/auth/define-registration-policies`
 starts from the verified AUTH-015 merge `d2e6c19ae11d1536a9f65671ec53541dc0cc3383`.
 AUTH-015 reconciliation brings the original count to 67 of 195.
-Completion becomes effective upon successful merge and verification of the story PR.
+[PR #80](https://github.com/RittickDatta/rittick-sdk/pull/80) merged at
+`da01497eb87ae8247e99ddbbe235acef2773b849`. Its tree matches implementation
+`e7b89df8965dc83196b0895dc5067d0d06afef09`.
 
 - The framework-independent export evaluates verified email and phone flags
   for the configured registration mode under ADR-002 and ADR-006. The caller
@@ -3949,3 +3951,44 @@ release suites were outside this core policy story. Reproduce with
 `npm test -- --project auth` and `npm run check:auth-package`. Correct a
 merged policy regression through a reviewed PR with the verification
 matrix and packed consumer checks.
+
+## AUTH-VERIFY-002 — Normalize identity identifiers and model verification states
+
+**Verified, awaiting merge.** Branch
+`70/rittick-sdk/auth/normalize-identity-identifiers-and-verification-states`
+starts from verified AUTH-VERIFY-001 merge `da01497eb87ae8247e99ddbbe235acef2773b849`.
+Reconciliation brings the completed count to 68 of 195.
+Completion becomes effective upon successful merge and verification of the story PR.
+
+- Core exports email and phone normalization, normalized identifiers and
+  realm-scoped contact records with explicit verification state. Email local
+  parts are preserved and domains convert to lowercase IDNA ASCII. National
+  phone inputs require a region. E.164 parsing uses the new exact runtime
+  dependency `libphonenumber-js@1.13.19`.
+- `npm test -- --project auth` passed 105 tests. The 21 added cases cover
+  IDNA, unchanged display and local parts, URL and DNS label rejection,
+  ambiguous phone input, explicit regions and the verification state shape.
+  `npm run test:coverage` passed all 266 tests across 49 files on Node
+  24.16.0. The same tests and configured coverage thresholds passed on Node
+  22.13.0 with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`.
+- On Node 24.16.0, `npm run lint`, `npm run format:check`,
+  `npm run check:workspace`, `npm run typecheck`, `npm run build` and
+  `npm run check:package` passed. The initial lint and TypeScript checks
+  found an unnecessary regex escape and a possibly undefined parser option.
+  Both passed after correction. The initial packed check could not find
+  the new dependency in the sandbox cache. The fixture now prefers cached
+  packages and can resolve missing dependencies through npm.
+- `npm run check:auth-package` passed on Node 22.13.0. Packed checks on both
+  runtimes cover native ESM, NodeNext and Bundler declarations, browser bundle
+  isolation and exclusion of phone metadata from config-only and email-only
+  bundles. `npm run check:consumer` passed packed React TypeScript, SPA and
+  SSR hydration in Chromium 160.0.8195.19 with existing bundler warnings.
+
+Phone metadata checks structural possibility. Deliverability, purpose-bound
+verification, unique ownership and activation require their workflow and
+adapter tests under ADR-002, ADR-004 and ADR-006. The full visual and release
+suites were outside this story. Reproduce with `npm test -- --project auth`
+and `npm run check:auth-package`. For an identity regression, preserve
+existing stored values and correct the normalizer or state contract through
+a reviewed PR.
