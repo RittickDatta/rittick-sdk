@@ -67,6 +67,24 @@ with path `/`. Localhost development supplies the non-prefixed `rittick.sid`
 cookie. See the supported deployment topologies in
 [ADR-003](../../docs/adr/ADR-003-session-security.md).
 
+## OTP challenge primitives
+
+Use `issueOtpChallenge(binding, digestKey, now)` in a trusted server workflow.
+Pass a versioned HMAC-SHA-256 Web Crypto key of at least 256 bits with sign and
+verify usage. Generate key material securely, keep it outside the challenge
+database and use a new ID for each rotated key. Keep retired key versions
+available while their challenges can still be verified.
+
+The returned six-digit `code` goes to delivery. Persist the `challenge`
+snapshot with its bound context. It contains the digest, key ID, timestamps and
+attempt state. Pass the trusted expected context, persisted snapshot and key
+selected by its stored ID to `validateOtpChallenge`. Pass Unix milliseconds
+for `now`. Validation rejects expired, consumed, invalidated and exhausted
+snapshots. The workflow must atomically record failed attempts or consume the
+validated challenge, and must invalidate the previous challenge on resend.
+See [ADR-004](../../docs/adr/ADR-004-persistence-adapters.md) and
+[ADR-006](../../docs/adr/ADR-006-otp-registration-recovery.md).
+
 ## Contact identity
 
 `normalizeEmailIdentity` accepts an email string and preserves the spelling
