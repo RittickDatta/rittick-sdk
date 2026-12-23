@@ -250,6 +250,18 @@ responses. A satisfied decision covers the supplied snapshot. The recovery
 workflow still verifies factor freshness, consumes single-use evidence and
 finalizes mutations atomically with session revocation and required audit.
 
+## CAPTCHA policy
+
+Call `parseCaptchaPolicy` with server-owned mode overrides. Registration
+defaults to `always`. Login, OTP issuance and recovery default to
+`risk-based`. Pass the resulting mode, the operation's rate-limit state
+and any trusted risk decision to `evaluateCaptchaPolicy`.
+
+On `challenge`, the backend must require a token and a verified result from
+its `CaptchaProvider` before carrying out the protected operation. Configure
+the expected action and allowed hostnames on the server. Keep tokens and
+provider credentials out of logs. See [ADR-007](../../docs/adr/ADR-007-captcha-abuse-protection.md).
+
 ## Email adapters
 
 Implement `AuthEmailTemplateAdapter<Templates>` with a map from template IDs

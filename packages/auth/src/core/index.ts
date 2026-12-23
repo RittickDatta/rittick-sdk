@@ -1,5 +1,15 @@
 export { parseAuthConfig } from "./config.js";
 export type { AuthConfig, RegistrationMode } from "./config.js";
+export { evaluateCaptchaPolicy, parseCaptchaPolicy } from "./captcha-policy.js";
+export type {
+  CaptchaDecision,
+  CaptchaMode,
+  CaptchaOperation,
+  CaptchaPolicyConfig,
+  CaptchaProvider,
+  CaptchaVerificationRequest,
+  CaptchaVerificationResult,
+} from "./captcha-policy.js";
 export { meetsRegistrationVerificationRequirement } from "./registration-policy.js";
 export { normalizeEmailIdentity } from "./normalize-email.js";
 export { normalizePhoneIdentity } from "./normalize-phone.js";

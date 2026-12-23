@@ -17,6 +17,7 @@ const entries = ["core", "backend", "frontend"];
 const modulesByEntry = {
   core: [
     "index",
+    "captcha-policy",
     "config",
     "email",
     "events",
@@ -119,14 +120,18 @@ try {
       assert.equal(parseAuthConfig({ registrationMode: "both" }).rememberMeTimeoutMs, null);
       assert.deepEqual(Object.keys(await import("@rittick/auth/core")), [
         "calculateSessionDeadlines", "calculateSessionRenewal", "calculateTokenExpiry",
-        "emailInputSchema", "evaluateRecoveryPolicy", "generateOpaqueToken", "hashOpaqueToken",
+        "emailInputSchema", "evaluateCaptchaPolicy", "evaluateRecoveryPolicy", "generateOpaqueToken", "hashOpaqueToken",
         "isSessionTimeValid", "isTokenExpired", "issueOtpChallenge", "meetsRegistrationVerificationRequirement",
         "normalizeEmailIdentity", "normalizePhoneIdentity",
-        "otpInputSchema", "parseAuthConfig", "passwordInputSchema",
+        "otpInputSchema", "parseAuthConfig", "parseCaptchaPolicy", "passwordInputSchema",
         "phoneInputSchema", "registrationIdentifiersSchema", "resolvePasswordlessOtpLoginTarget",
         "validateOtpChallenge",
       ]);
-      const { resolvePasswordlessOtpLoginTarget } = await import("@rittick/auth/core");
+      const { evaluateCaptchaPolicy, parseCaptchaPolicy, resolvePasswordlessOtpLoginTarget } =
+        await import("@rittick/auth/core");
+      assert.equal(evaluateCaptchaPolicy({
+        mode: parseCaptchaPolicy().registration, rateLimit: "allowed", risk: "allow",
+      }), "challenge");
       const owner = { realmId: "test-realm", userId: "test-user" };
       const phone = { ...owner, kind: "phone", normalizedValue: "+12025550110",
         displayValue: "(202) 555-0110", verification: { status: "verified", verifiedAt: 1 } };
