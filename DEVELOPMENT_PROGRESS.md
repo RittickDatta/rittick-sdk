@@ -5,16 +5,16 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **64**
+- Completed: **72**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **129**
-- Overall completion: **32.82%**
+- Planned: **121**
+- Overall completion: **36.92%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `AUTH-012`
+- Last completed story: `AUTH-OTP-001`
 - Completed supplementary story: UI-053A.
-- Latest original story merge: `4b4f5d830ab95b93f12aafc8a29b8f0aca4e0f65` (AUTH-012).
+- Latest original story merge: `91a7787904d7e02433c7697e27ad9bcf5070e127` (AUTH-OTP-001).
 - UI-053 remains in the original in-progress count pending retrospective evidence.
 
 ---
@@ -4082,11 +4082,13 @@ active attempts expire or invalidate those attempts before changing policy.
 
 ## AUTH-OTP-001 — Define passwordless OTP login policies and channel resolution
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `73/rittick-sdk/auth/define-passwordless-otp-login-policies-and-channel-resolution`
 starts from verified AUTH-RECOVERY-003 merge
 `27c334969987111872efbdad087c9028126473c9`.
-Completion becomes effective upon successful merge and verification of the story PR.
+[PR #84](https://github.com/RittickDatta/rittick-sdk/pull/84) merged at
+`91a7787904d7e02433c7697e27ad9bcf5070e127`. Its tree matches implementation
+`b11c54aec12f3a7ed52677adeaccb33e203ee55b`.
 
 - Core exports an opt-in passwordless OTP policy and a server-side channel
   resolver. Active accounts with verified, owned email resolve to email.
@@ -4120,3 +4122,33 @@ this policy story. Reproduce resolver and package failures with
 `npm test -- --project auth` and `npm run check:auth-package`. If routing
 cannot be trusted, disable passwordless OTP in the consuming application's
 server policy until the resolver or account lookup is corrected.
+
+## AUTH-CAPTCHA-001 — Define CAPTCHA provider interface, configuration and enforcement policies
+
+**Verified, awaiting merge.** Branch
+`74/rittick-sdk/auth/define-captcha-provider-configuration-and-enforcement-policies`
+starts from verified AUTH-OTP-001 merge
+`91a7787904d7e02433c7697e27ad9bcf5070e127`.
+Completion becomes effective upon successful merge and verification of the story PR.
+
+Core adds a provider contract, per-operation mode validation and enforcement
+decisions under ADR-007. No dependencies were added.
+
+- `npm run test:coverage` passed all 346 tests in 53 files on Node 24.16.0,
+  including 12 CAPTCHA cases and all previous story regressions.
+  On Node 22.13.0,
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`
+  passed the same suite and configured coverage thresholds.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed
+  on Node 24.16.0. Packed auth checks also passed on Node 22.13.0 with
+  `npm_execpath` set to npm's CLI. The package inventory and export assertions
+  cover the new module, and the packed consumer exercises registration's default.
+- `npm run check:consumer` passed TypeScript, SPA and SSR hydration checks in
+  Chromium 160.0.8195.19 with existing Radix bundler warnings.
+
+Provider verification, distributed replay and rate-limit tests, and CAPTCHA
+browser flows belong to later stories. Full visual and release suites were
+outside this core story. For a policy regression, reproduce with
+`npm test -- --project auth` and `npm run check:auth-package`. If enforcement
+cannot be trusted, fail closed for affected operations until corrected.

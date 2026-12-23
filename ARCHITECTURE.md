@@ -248,6 +248,20 @@ abuse protection, and generic public responses. Password and OTP remain
 separate first factors subject to the same required MFA policy before session
 creation under ADR-002, ADR-003, and ADR-006.
 
+### CAPTCHA policy and provider contract — AUTH-CAPTCHA-001
+
+Core validates server-owned mode overrides and returns allow, challenge or
+deny under ADR-007. Registration defaults to always requiring a challenge.
+Login, OTP issuance and recovery default to risk-based enforcement, which
+requires a challenge when risk information is missing. Risk denial and
+unavailable or exceeded rate limits take precedence over all modes.
+
+The provider contract supplies the expected action and allowed hostnames
+from server configuration. The adapter owns verification and returns a
+verified result only after checking provider success, binding, freshness and
+single-use semantics. Backend orchestration, distributed controls and
+provider and frontend integrations are planned.
+
 ### Repository foundation — UI-001
 
 Status: Completed.
