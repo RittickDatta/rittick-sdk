@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **67**
+- Completed: **68**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **126**
-- Overall completion: **34.36%**
+- Planned: **125**
+- Overall completion: **34.87%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-015 — Finalize and validate @rittick/auth/core exports**
+- Last completed story: **AUTH-VERIFY-001 — Define registration policies**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-VERIFY-001 is verified and awaiting merge.
+- AUTH-VERIFY-002 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1131,7 +1131,14 @@ merged at `d2e6c19ae11d1536a9f65671ec53541dc0cc3383`.
 
 ## AUTH-VERIFY-001 — Define registration policies
 
-**Verified, awaiting merge.** The core verification policy passed all four
+**Completed.** The core verification policy passed all four
 modes across all combinations of verified contacts. All 245 tests and packed
-auth checks passed on Node 22 and 24. Completion becomes effective upon
-successful merge and verification of the story PR. AUTH-VERIFY-002 follows.
+auth checks passed on Node 22 and 24. [PR #80](https://github.com/RittickDatta/rittick-sdk/pull/80)
+merged at `da01497eb87ae8247e99ddbbe235acef2773b849`.
+
+## AUTH-VERIFY-002 — Normalize identity identifiers and model verification states
+
+**Verified, awaiting merge.** Core normalizes email and phone identifiers and
+models per-contact verification state. All 266 tests and packed auth checks
+passed on Node 22 and 24. Completion becomes effective upon successful merge
+and verification of the story PR. AUTH-VERIFY-003 follows.

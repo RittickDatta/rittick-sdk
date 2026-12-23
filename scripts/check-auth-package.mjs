@@ -20,6 +20,9 @@ const modulesByEntry = {
     "config",
     "email",
     "events",
+    "identity",
+    "normalize-email",
+    "normalize-phone",
     "persistence",
     "registration-policy",
     "session-policy",
@@ -71,7 +74,7 @@ try {
     [
       npmCli,
       "install",
-      "--offline",
+      "--prefer-offline",
       "--ignore-scripts",
       "--no-audit",
       "--no-fund",
@@ -81,7 +84,11 @@ try {
   );
   const modules = join(scratch, "node_modules");
   assert.deepEqual(readdirSync(join(modules, "@rittick")), ["auth"]);
-  assert.deepEqual(readdirSync(modules).sort(), [".package-lock.json", "@rittick"]);
+  assert.deepEqual(readdirSync(modules).sort(), [
+    ".package-lock.json",
+    "@rittick",
+    "libphonenumber-js",
+  ]);
   const manifest = JSON.parse(
     readFileSync(join(modules, "@rittick", "auth", "package.json"), "utf8"),
   );
@@ -111,9 +118,13 @@ try {
         "calculateSessionDeadlines", "calculateSessionRenewal", "calculateTokenExpiry",
         "emailInputSchema", "generateOpaqueToken", "hashOpaqueToken",
         "isSessionTimeValid", "isTokenExpired", "meetsRegistrationVerificationRequirement",
+        "normalizeEmailIdentity", "normalizePhoneIdentity",
         "otpInputSchema", "parseAuthConfig", "passwordInputSchema",
         "phoneInputSchema", "registrationIdentifiersSchema",
       ]);
+      const { normalizeEmailIdentity, normalizePhoneIdentity } = await import("@rittick/auth/core");
+      assert.equal(normalizeEmailIdentity("Local@BÜCHER.test").value.normalizedValue, "Local@xn--bcher-kva.test");
+      assert.equal(normalizePhoneIdentity("020 7946 0018", "GB").value.normalizedValue, "+442079460018");
       assert.equal(meetsRegistrationVerificationRequirement("either", { email: false, phone: true }), true);
       assert.equal(meetsRegistrationVerificationRequirement("both", { email: false, phone: true }), false);
       assert.deepEqual(otpInputSchema.parse("001234"), { ok: true, value: "001234" });
@@ -168,6 +179,10 @@ try {
       imports,
       `
       import type { AccountIdentity, AccountStatus, AuthRealmId, UserId } from "@rittick/auth/core";
+      import {
+        normalizeEmailIdentity, normalizePhoneIdentity,
+        type ContactIdentity, type IdentityVerificationState,
+      } from "@rittick/auth/core";
       import { meetsRegistrationVerificationRequirement, parseAuthConfig, type AuthConfig } from "@rittick/auth/core";
       import {
         otpInputSchema, registrationIdentifiersSchema, type AuthSchema, type RegistrationIdentifiersInput,
@@ -205,6 +220,15 @@ try {
 
       declare const realmId: AuthRealmId;
       declare const userId: UserId;
+      const pending: IdentityVerificationState = { status: "unverified", verifiedAt: null };
+      const emailIdentity = normalizeEmailIdentity("Local@example.test");
+      if (emailIdentity.ok) {
+        const contact: ContactIdentity = { ...emailIdentity.value, realmId, userId, verification: pending };
+        const identityKind: "email" | "phone" = contact.kind;
+      }
+      normalizePhoneIdentity("020 7946 0018", "GB");
+      // @ts-expect-error Verified contacts carry a timestamp.
+      const invalidVerification: IdentityVerificationState = { status: "verified", verifiedAt: null };
       const accounts: Record<AccountStatus, AccountIdentity> = {
         pending: { realmId, userId, status: "pending" },
         active: { realmId, userId, status: "active" },
@@ -486,13 +510,18 @@ try {
       name: entry,
       source: `import * as auth from "@rittick/auth/${entry}"; export { auth };`,
       expectedModules: modulesByEntry[entry]
-        .filter((name) => !["email", "events", "persistence"].includes(name))
+        .filter((name) => !["email", "events", "identity", "persistence"].includes(name))
         .map((name) => `${entry}/${name}`),
     })),
     {
       name: "core-config-only",
       source: 'export { parseAuthConfig } from "@rittick/auth/core";',
       expectedModules: ["core/config"],
+    },
+    {
+      name: "core-email-only",
+      source: 'export { normalizeEmailIdentity } from "@rittick/auth/core";',
+      expectedModules: ["core/normalize-email", "core/validation"],
     },
   ]) {
     const input = join(scratch, `${name}.mjs`);
@@ -513,11 +542,14 @@ try {
     assert.equal(chunk.type, "chunk");
     assert.deepEqual(chunk.imports, []);
     assert.deepEqual(chunk.dynamicImports, []);
+    const bundledModules = Object.keys(chunk.modules)
+      .filter((id) => id !== "\0rolldown/runtime.js")
+      .map((id) => relative(scratch, id).replaceAll("\\", "/"))
+      .sort();
+    const isPhoneDependency = (id) => id.startsWith("node_modules/libphonenumber-js/");
+    assert.equal(bundledModules.some(isPhoneDependency), name === "core");
     assert.deepEqual(
-      Object.keys(chunk.modules)
-        .filter((id) => id !== "\0rolldown/runtime.js")
-        .map((id) => relative(scratch, id).replaceAll("\\", "/"))
-        .sort(),
+      bundledModules.filter((id) => !isPhoneDependency(id)),
       [
         `${name}.mjs`,
         ...expectedModules.map((module) => `node_modules/@rittick/auth/dist/${module}.js`),

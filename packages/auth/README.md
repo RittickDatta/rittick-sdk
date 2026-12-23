@@ -38,6 +38,9 @@ timing, persistence, password hashing, email delivery, and audit events.
 | Session timing           | `calculateSessionDeadlines`, `calculateSessionRenewal`, `isSessionTimeValid`                                     |
 | Opaque tokens and expiry | `generateOpaqueToken`, `hashOpaqueToken`, `calculateTokenExpiry`, `isTokenExpired`                               |
 
+The core also exports `normalizeEmailIdentity` and `normalizePhoneIdentity`
+for contact normalization.
+
 Core can be installed without React, Express, or a database driver. Consumers
 use the public ESM subpath. Internal modules and the package root are private.
 
@@ -63,6 +66,22 @@ HTTPS configuration supplies a Secure, HttpOnly `__Host-rittick.sid` cookie
 with path `/`. Localhost development supplies the non-prefixed `rittick.sid`
 cookie. See the supported deployment topologies in
 [ADR-003](../../docs/adr/ADR-003-session-security.md).
+
+## Contact identity
+
+`normalizeEmailIdentity` accepts an email string and preserves the spelling
+and case of its local part, including dots and tags. Its comparison value uses
+the lowercase IDNA ASCII domain. `normalizePhoneIdentity` derives the E.164
+comparison value and requires an explicit dialing region such as `"GB"` for
+national input. Both return a trimmed display value or a generic
+`invalid_input` result. Phone structural checks use pinned
+`libphonenumber-js` numbering-plan metadata.
+
+`ContactIdentity` associates normalized data with an auth realm, user and
+verification state. Use `unverified` with a null timestamp until the workflow
+commits verification. Use `verified` with the commit's Unix millisecond
+timestamp. The workflow must enforce realm-local uniqueness and ownership
+atomically before granting access. See [ADR-002](../../docs/adr/ADR-002-user-identity.md).
 
 ## Registration policy
 

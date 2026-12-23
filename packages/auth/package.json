@@ -27,5 +27,8 @@
   },
   "engines": {
     "node": "^22 || ^24"
+  },
+  "dependencies": {
+    "libphonenumber-js": "1.13.19"
   }
 }
