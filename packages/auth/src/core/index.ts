@@ -1,5 +1,15 @@
 export { parseAuthConfig } from "./config.js";
 export type { AuthConfig, RegistrationMode } from "./config.js";
+export type {
+  AuthorizationContext,
+  AuthorizationDecision,
+  AuthorizationPolicy,
+  AuthorizationResource,
+  AuthorizationScope,
+  PermissionDefinition,
+  PermissionId,
+  RoleDefinition,
+} from "./authorization-policy.js";
 export { evaluateCaptchaPolicy, parseCaptchaPolicy } from "./captcha-policy.js";
 export type {
   CaptchaDecision,

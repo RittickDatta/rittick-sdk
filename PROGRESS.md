@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **72**
+- Completed: **73**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **121**
-- Overall completion: **36.92%**
+- Planned: **120**
+- Overall completion: **37.44%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-OTP-001 — Define passwordless OTP login policies and channel resolution**
+- Last completed story: **AUTH-CAPTCHA-001 — Define CAPTCHA provider interface, configuration and enforcement policies**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-CAPTCHA-001 is verified and awaiting merge.
+- AUTH-RBAC-001 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1168,7 +1168,15 @@ All 334 tests and packed auth checks passed on Node 22 and 24.
 
 ## AUTH-CAPTCHA-001 — Define CAPTCHA provider interface, configuration and enforcement policies
 
-**Verified, awaiting merge.** Core defines CAPTCHA provider, configuration and
-enforcement policy under ADR-007. All 346 tests and packed auth checks passed
-on Node 22 and 24. Completion becomes effective upon successful merge and
-verification of the story PR. AUTH-RBAC-001 follows.
+**Completed.** Core defines CAPTCHA provider, configuration and enforcement
+policy under ADR-007. All 346 tests and packed auth checks passed on Node 22
+and 24. [PR #85](https://github.com/RittickDatta/rittick-sdk/pull/85) merged at
+`472f83e3a7473914e43f1040de8271105d513b5c`. Its tree matches implementation
+`94ec65ed64b564b978818bf9aa9f5340a864e7eb`.
+
+## AUTH-RBAC-001 — Define role, permission and authorization policy contracts
+
+**Verified, awaiting merge.** Defines core RBAC contracts under ADR-005.
+All 346 tests and packed auth checks passed on Node 22 and 24. Completion
+becomes effective upon successful merge and verification of the story PR.
+AUTH-RBAC-002 follows.

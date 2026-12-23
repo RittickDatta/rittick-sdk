@@ -17,6 +17,7 @@ const entries = ["core", "backend", "frontend"];
 const modulesByEntry = {
   core: [
     "index",
+    "authorization-policy",
     "captcha-policy",
     "config",
     "email",
@@ -220,6 +221,36 @@ try {
       imports,
       `
       import type { AccountIdentity, AccountStatus, AuthRealmId, UserId } from "@rittick/auth/core";
+      import type {
+        AuthorizationContext, AuthorizationDecision, AuthorizationPolicy, AuthorizationResource,
+        AuthorizationScope, PermissionDefinition, PermissionId, RoleDefinition,
+      } from "@rittick/auth/core";
+      {
+        const rbacRealm = "store" as AuthRealmId;
+        const rbacUser = "reader" as UserId;
+        const orgScope = { kind: "organization", organizationId: "shop" } satisfies AuthorizationScope;
+        const readPermission: PermissionId = "orders:read";
+        const definition = { id: readPermission, scope: "organization" } satisfies PermissionDefinition;
+        const role = {
+          realmId: rbacRealm, id: "reader", scope: orgScope, permissions: [readPermission],
+        } satisfies RoleDefinition;
+        const assignment = {
+          actorId: rbacUser, subjectId: rbacUser, roleId: role.id, scope: orgScope,
+        } satisfies RoleAssignment;
+        const resource = { realmId: rbacRealm, scope: orgScope, ownerId: rbacUser } satisfies AuthorizationResource;
+        const context = {
+          subject: { realmId: rbacRealm, userId: assignment.subjectId, status: "active" },
+          permission: readPermission, scope: orgScope, resource, organizationIds: ["shop"],
+        } satisfies AuthorizationContext;
+        const policy: AuthorizationPolicy = { permissions: [definition], evaluate: async () => "deny" };
+        const decision: Promise<AuthorizationDecision> = policy.evaluate(context);
+        // @ts-expect-error Organization scope requires an organization ID.
+        const incompleteScope: AuthorizationScope = { kind: "organization" };
+        // @ts-expect-error Global scope cannot carry an organization ID.
+        const invalidGlobalScope: AuthorizationScope = { kind: "global", organizationId: "shop" };
+        // @ts-expect-error Permission identifiers require resource:action form.
+        const invalidPermission: PermissionId = "read";
+      }
       import { issueOtpChallenge, validateOtpChallenge, type OtpBinding, type OtpDigestKey } from "@rittick/auth/core";
       import {
         normalizeEmailIdentity, normalizePhoneIdentity,
@@ -584,7 +615,10 @@ try {
       name: entry,
       source: `import * as auth from "@rittick/auth/${entry}"; export { auth };`,
       expectedModules: modulesByEntry[entry]
-        .filter((name) => !["email", "events", "identity", "persistence"].includes(name))
+        .filter(
+          (name) =>
+            !["authorization-policy", "email", "events", "identity", "persistence"].includes(name),
+        )
         .map((name) => `${entry}/${name}`),
     })),
     {

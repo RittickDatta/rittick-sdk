@@ -4125,11 +4125,13 @@ server policy until the resolver or account lookup is corrected.
 
 ## AUTH-CAPTCHA-001 — Define CAPTCHA provider interface, configuration and enforcement policies
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `74/rittick-sdk/auth/define-captcha-provider-configuration-and-enforcement-policies`
 starts from verified AUTH-OTP-001 merge
 `91a7787904d7e02433c7697e27ad9bcf5070e127`.
-Completion becomes effective upon successful merge and verification of the story PR.
+[PR #85](https://github.com/RittickDatta/rittick-sdk/pull/85) merged at
+`472f83e3a7473914e43f1040de8271105d513b5c`. Its tree matches implementation
+`94ec65ed64b564b978818bf9aa9f5340a864e7eb`.
 
 Core adds a provider contract, per-operation mode validation and enforcement
 decisions under ADR-007. No dependencies were added.
@@ -4152,3 +4154,35 @@ browser flows belong to later stories. Full visual and release suites were
 outside this core story. For a policy regression, reproduce with
 `npm test -- --project auth` and `npm run check:auth-package`. If enforcement
 cannot be trusted, fail closed for affected operations until corrected.
+
+## AUTH-RBAC-001 — Define role, permission and authorization policy contracts
+
+**Verified, awaiting merge.** Branch
+`75/rittick-sdk/auth/define-role-permission-and-authorization-policy-contracts`
+starts from verified AUTH-CAPTCHA-001 merge
+`472f83e3a7473914e43f1040de8271105d513b5c`.
+Completion becomes effective upon successful merge and verification of the story PR.
+
+Core exports role, permission, scope, trusted context and policy declarations
+under ADR-005. The existing persistence assignment uses the same scope type.
+No dependencies were added.
+
+- `npm run test:coverage` passed 346 tests in 53 files and configured coverage
+  gates on Node 24.16.0. Node 22.13.0 passed the same checks with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed on
+  Node 24.16.0. Packed auth also passed on Node 22.13.0 using the Node 22
+  executable and `npm_execpath` set to npm's CLI. NodeNext and Bundler consumers
+  compiled the valid contracts and rejected missing organization IDs, organization
+  IDs on global scope literals and permissions without a resource-action separator.
+  The browser bundle excludes the new type-only module.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR hydration
+  in Chromium 160.0.8195.19 with existing Radix bundler warnings.
+
+Initial format and packed fixture errors were corrected. Sandbox npm registry
+DNS failures cleared when packed checks ran with npm cache and registry access.
+Reproduce declaration or package failures with `npm run check:auth-package`.
+Runtime enforcement, database concurrency, full visual and release checks were
+outside this contract story. Applications must continue to enforce existing
+server-side authorization until runtime policy support is available.
