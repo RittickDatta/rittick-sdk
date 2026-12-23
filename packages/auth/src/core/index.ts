@@ -10,6 +10,12 @@ export type {
 } from "./email.js";
 export type { AuthAuditEvent, AuthAuditWriter, AuthEvent, AuthEventHook } from "./events.js";
 export {
+  calculateSessionDeadlines,
+  calculateSessionRenewal,
+  isSessionTimeValid,
+} from "./session-policy.js";
+export type { SessionDeadlines, SessionTiming } from "./session-policy.js";
+export {
   calculateTokenExpiry,
   generateOpaqueToken,
   hashOpaqueToken,

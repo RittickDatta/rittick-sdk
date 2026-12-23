@@ -158,6 +158,16 @@ OTP leading zeros. Identity normalization and verification, credential
 policy and transactional OTP consumption belong to their respective workflows
 under ADR-002 and ADR-006.
 
+### Session policy utilities — AUTH-013
+
+Core uses parsed session policy and an explicit Unix millisecond clock to
+calculate idle and absolute deadlines. The time check rejects revoked
+sessions, malformed timestamps and either expired deadline. A renewal
+candidate can extend only the idle deadline and stays within the existing
+absolute deadline. Under ADR-003 and ADR-004, backend workflows must throttle
+renewal writes and recheck the current state atomically. Identity verification,
+OTP, recovery, CAPTCHA, RBAC and request enforcement have their own stories.
+
 ### Repository foundation — UI-001
 
 Status: Completed.

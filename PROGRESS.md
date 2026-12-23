@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **63**
+- Completed: **64**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **130**
-- Overall completion: **32.31%**
+- Planned: **129**
+- Overall completion: **32.82%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-011 — Define authentication events, hooks and audit contracts**
+- Last completed story: **AUTH-012 — Implement shared validation schemas**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-012 is verified and awaiting merge.
+- AUTH-013 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1098,7 +1098,16 @@ merged at `64cc78a618a8b0f7c13b8fc20d739c35eb0ea228`.
 
 ## AUTH-012 — Implement shared validation schemas
 
-**Verified, awaiting merge.** Core adds shared input schemas and validates
+**Completed.** Core adds shared input schemas and validates
 registration identifier presence for all four modes. Packed auth checks and
-all 228 tests passed on Node 22 and 24. Completion becomes effective upon
-successful merge and verification of the story PR. AUTH-013 follows.
+all 228 tests passed on Node 22 and 24.
+[PR #76](https://github.com/RittickDatta/rittick-sdk/pull/76) merged at
+`4b4f5d830ab95b93f12aafc8a29b8f0aca4e0f65`.
+
+## AUTH-013 — Implement authentication policy and security utilities
+
+**Verified, awaiting merge.** Core computes session deadlines, rejects
+ineligible timing snapshots and caps renewal at the existing absolute
+deadline. Packed auth checks and all 235 tests passed on Node 22 and 24.
+Completion becomes effective upon successful merge and verification of the
+story PR. AUTH-014 follows.

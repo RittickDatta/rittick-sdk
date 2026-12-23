@@ -5,16 +5,16 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **63**
+- Completed: **64**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **130**
-- Overall completion: **32.31%**
+- Planned: **129**
+- Overall completion: **32.82%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `AUTH-011`
+- Last completed story: `AUTH-012`
 - Completed supplementary story: UI-053A.
-- Latest original story merge: `64cc78a618a8b0f7c13b8fc20d739c35eb0ea228` (AUTH-011).
+- Latest original story merge: `4b4f5d830ab95b93f12aafc8a29b8f0aca4e0f65` (AUTH-012).
 - UI-053 remains in the original in-progress count pending retrospective evidence.
 
 ---
@@ -3773,11 +3773,12 @@ audit contracts, exports and corresponding packed checks through a reviewed PR.
 
 ## AUTH-012 — Implement shared validation schemas
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `65/rittick-sdk/auth/implement-shared-validation-schemas` starts from
 the verified AUTH-011 merge `64cc78a618a8b0f7c13b8fc20d739c35eb0ea228`.
-The PR head identifies the implementation commit. Completion becomes effective
-upon successful merge and verification of the story PR.
+GitHub confirmed [PR #76](https://github.com/RittickDatta/rittick-sdk/pull/76)
+merged at `4b4f5d830ab95b93f12aafc8a29b8f0aca4e0f65`. Its tree matches
+implementation `d0eaf8a5efb27d6748535a78cd5ed9c32e30ae22`.
 
 - Core validates basic email, phone, password and OTP input shape and composes
   the email and phone schemas for all four registration modes. Results reuse
@@ -3807,3 +3808,40 @@ workflows. Database integration and full visual and release suites were
 outside this schema story. Reproduce with `npm test -- --project auth` and
 `npm run check:auth-package`. For a merged regression, revert the shared
 schemas, exports and corresponding tests through a reviewed PR.
+
+## AUTH-013 — Implement authentication policy and security utilities
+
+**Verified, awaiting merge.** Branch
+`66/rittick-sdk/auth/implement-authentication-policy-and-security-utilities`
+starts from verified AUTH-012 merge `4b4f5d830ab95b93f12aafc8a29b8f0aca4e0f65`.
+The PR head identifies the implementation commit. Completion becomes effective
+upon successful merge and verification of the story PR.
+
+- Core computes session deadlines from parsed policy and explicit time, using
+  the remember-me duration when explicitly requested and enabled. Timing
+  checks reject revocation, expiration, malformed timestamps and backward
+  clock movement relative to the last observed activity. Renewal returns a
+  later idle deadline capped by the existing absolute deadline. No dependencies
+  were added.
+- `npm test -- --project auth` passed 74 tests, including seven new cases
+  for duration selection, deadline boundaries, revocation, invalid timestamps
+  and renewal limits. Coverage passed all 235 tests across 46 files and the
+  configured thresholds on Node 24.16.0 and Node 22.13.0. The first Node 22
+  run lost temporary coverage files while the Node 24 run used the parent
+  report directory. It passed when run after Node 24 with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`.
+- On Node 24.16.0, `npm run lint`, `npm run format:check`,
+  `npm run check:workspace`, `npm run typecheck`, `npm run build`,
+  `npm run check:package`, and `npm run test:coverage` passed.
+  `npm run check:auth-package` also passed on Node 22.13.0 with an npm 12
+  compatibility warning. The package checks cover ESM behavior, ES2022 NodeNext
+  and Bundler declarations and browser bundle isolation.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 with existing bundler warnings.
+
+ADR-003 and ADR-004 require backend identity and authorization enforcement,
+throttled renewal and atomic storage checks. No adapter-level race test or
+full visual or release suite was run for this pure utility story. Reproduce
+with `npm test -- --project auth` and `npm run check:auth-package`. For a
+merged regression, revert the policy module, exports and tests through a
+reviewed PR.
