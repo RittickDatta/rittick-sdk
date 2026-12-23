@@ -209,6 +209,28 @@ millisecond deadline and rejects invalid or overflowing inputs.
 `isTokenExpired(expiresAt, now)` treats the exact deadline and invalid
 timestamps as expired. Supply server time when enforcing an auth policy.
 
+## Recovery policies
+
+Supply a server-owned `RecoveryPolicy` to `evaluateRecoveryPolicy` from
+`@rittick/auth/core`. Configure ordered paths separately for `password-reset`
+and `lost-factor-reset`. An omitted operation disables automated recovery
+for that operation. Configure distinct factors in each path. Password reset
+allows an explicitly approved recovery code by itself. Lost-factor reset
+requires at least two factors, including TOTP or a recovery code.
+
+Select the path server-side when creating a recovery attempt and keep its
+policy version fixed for that attempt. If a path changes, assign a new ID
+and either keep the old version until outstanding attempts expire or deny
+those attempts. Pass verified evidence in completion order. Each proof
+binds the attempt, operation, path, realm and user. Email and phone proofs
+also carry the account's verified contact record.
+
+A pending decision identifies the next required factor for server-side
+orchestration. Keep policy decisions internal and use generic public
+responses. A satisfied decision covers the supplied snapshot. The recovery
+workflow still verifies factor freshness, consumes single-use evidence and
+finalizes mutations atomically with session revocation and required audit.
+
 ## Email adapters
 
 Implement `AuthEmailTemplateAdapter<Templates>` with a map from template IDs
