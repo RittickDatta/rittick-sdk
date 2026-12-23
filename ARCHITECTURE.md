@@ -135,6 +135,18 @@ and permanent failure, and uncertain submission. Under ADR-004 and ADR-006,
 workers check the committed intent and any associated challenge before sending.
 Concrete transports and provider integration arrive in AUTH-032.
 
+### Authentication events and audit contracts — AUTH-011
+
+Core exports realm-scoped event types with an operation ID and timestamp.
+Event producers project the documented fields before invoking observation
+hooks outside the transaction. Hook failures cannot change the operation's
+outcome. The authoritative audit writer stages records inside the same
+transaction as the corresponding mutation and any authorization-version
+update. A failed append fails that mutation under ADR-004 and ADR-005.
+The contracts use opaque IDs and enumerated event kinds. Dispatch,
+redaction at emission, storage and retention enforcement belong to the
+workflows and adapters implementing them.
+
 ### Repository foundation — UI-001
 
 Status: Completed.

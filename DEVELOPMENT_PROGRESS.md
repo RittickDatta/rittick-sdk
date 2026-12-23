@@ -5,16 +5,16 @@
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Master roadmap: **195 original stories**
-- Completed: **57**
+- Completed: **62**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **137**
-- Overall completion: **29.23%**
+- Planned: **131**
+- Overall completion: **31.79%**
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: `AUTH-002`
+- Last completed story: `AUTH-010`
 - Completed supplementary story: UI-053A.
-- Latest original story merge: `07bf31f031b252f88fe8d295d269f79f36304b3d` (AUTH-002).
+- Latest original story merge: `0dcbe4df3515b8732b18b9fd5ffd5f18207d770a` (AUTH-010).
 - UI-053 remains in the original in-progress count pending retrospective evidence.
 
 ---
@@ -3696,11 +3696,12 @@ module, exports and corresponding tests through a reviewed PR.
 
 ## AUTH-010 — Define email delivery and template adapter interfaces
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `63/rittick-sdk/auth/define-email-delivery-and-template-adapter-interfaces`
 starts from the verified AUTH-009 merge `7a78c1be43176d5c443df69c38e4d240fc2dc748`.
-The PR identifies the implementation commit. Completion becomes effective
-upon successful merge and verification of the story PR.
+GitHub confirmed [PR #74](https://github.com/RittickDatta/rittick-sdk/pull/74)
+merged at `0dcbe4df3515b8732b18b9fd5ffd5f18207d770a`. Its tree matches
+implementation `ecc20190311b234c6ec500715e181f36464d64ed`.
 
 - Core exports type-only adapters for rendering typed email templates and
   submitting rendered messages. The delivery request includes one workflow
@@ -3727,3 +3728,44 @@ stories. The full visual and release suites were outside this contract story.
 Reproduce declaration failures with `npm run check:auth-package`. For a merged
 regression, revert the email contracts, exports and corresponding packed
 checks through a reviewed PR.
+
+## AUTH-011 — Define authentication events, hooks and audit contracts
+
+**Verified, awaiting merge.** Branch
+`64/rittick-sdk/auth/define-authentication-events-hooks-and-audit-contracts`
+starts from the verified AUTH-010 merge `0dcbe4df3515b8732b18b9fd5ffd5f18207d770a`.
+The PR head identifies the implementation commit. Completion becomes effective
+upon successful merge and verification of the story PR.
+
+- Core exports type-only event payloads, a post-outcome hook and a transaction-bound
+  audit writer. Role changes carry the actor, subject, scope and authorization
+  version. Under ADR-004 and ADR-005, append failure fails the mutation.
+  Producers explicitly project safe fields under ADR-003, ADR-006 and ADR-010.
+  No dependencies were added.
+- `npm run check:package` passed on Node 24.16.0, and
+  `npm run check:auth-package` passed on Node 22.13.0. The packed ES2022 fixture
+  checked event narrowing, required realm and operation context, scoped audit
+  records, hook return types and rejection of extra credential fields under
+  NodeNext and Bundler resolution. Native ESM and browser bundle isolation passed.
+  npm 12 warns on Node 22.13.0.
+- On Node 24.16.0, `npm run lint`, `npm run format:check`,
+  `npm run check:workspace`, `npm run typecheck`, `npm run build` and
+  `npm run test:coverage` passed. On Node 22.13.0,
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`
+  passed. Both runs passed all 219 tests across 44 files with the configured
+  coverage thresholds. The first format check flagged the auth README and
+  passed after formatting it.
+- `npm run check:consumer` passed the packed React TypeScript, SPA and SSR
+  hydration checks in Chromium 160.0.8195.19. The sandboxed offline cache
+  initially failed React dependency resolution. The rerun used the existing
+  user cache and emitted the existing module-directive warnings.
+
+Reconciled the completion totals from 52 completed original UI stories and
+10 completed auth stories. UI-053 remains in progress pending its retrospective
+evidence, and supplementary UI-053A is excluded from the original count.
+
+Runtime event dispatch, field projection, database atomicity and retention
+require the corresponding workflow and adapter implementations. The full
+visual and release suites were outside this type-only story. Reproduce with
+`npm run check:auth-package`. For a merged regression, revert the event and
+audit contracts, exports and corresponding packed checks through a reviewed PR.

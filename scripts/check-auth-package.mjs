@@ -15,7 +15,7 @@ const workspace = fileURLToPath(new URL("../", import.meta.url));
 const scratch = mkdtempSync(join(tmpdir(), "rittick-auth-"));
 const entries = ["core", "backend", "frontend"];
 const modulesByEntry = {
-  core: ["index", "config", "email", "persistence", "tokens"],
+  core: ["index", "config", "email", "events", "persistence", "tokens"],
   backend: ["index", "environment"],
   frontend: ["index"],
 };
@@ -299,6 +299,40 @@ try {
       // @ts-expect-error Provider acceptance cannot promise delivery to the recipient.
       const delivered: AuthEmailDeliveryOutcome = "delivered";
 
+      import type { AuthAuditEvent, AuthAuditWriter, AuthEvent, AuthEventHook } from "@rittick/auth/core";
+      const eventContext = { realmId, operationId: "auth-operation", occurredAt: 1 };
+      const roleAudit: AuthAuditEvent = {
+        ...eventContext, type: "role.assigned", actorId: userId, subjectId: userId,
+        roleId: "editor", scope: { kind: "organization", organizationId: "test-org" },
+        authorizationVersion: 2,
+      };
+      const rejectedLogin: AuthEvent = { ...eventContext, type: "login.rejected" };
+      const observe: AuthEventHook = async (event) => {
+        if (event.type === "role.assigned" && event.scope.kind === "organization") {
+          const organizationId: string = event.scope.organizationId;
+        }
+        if (event.type === "login.rejected") {
+          // @ts-expect-error Rejected logins carry no account identifier.
+          event.userId;
+        }
+      };
+      declare const audit: AuthAuditWriter;
+      const staged: Promise<PersistenceResult<void>> = audit.append(roleAudit);
+      // @ts-expect-error An observation alone is not an authoritative mutation record.
+      audit.append(rejectedLogin);
+      // @ts-expect-error A scoped privileged mutation requires the authorization version.
+      audit.append({ ...roleAudit, authorizationVersion: undefined });
+      // @ts-expect-error Organization-scoped audit requires an organization ID.
+      audit.append({ ...roleAudit, scope: { kind: "organization" } });
+      // @ts-expect-error An event requires realm and operation correlation.
+      observe({ type: "login.rejected", occurredAt: 1 });
+      // @ts-expect-error The event contract has no raw credential payload.
+      observe({ ...eventContext, type: "login.rejected", password: "synthetic" });
+      // @ts-expect-error Replacement records carry identifier kind only.
+      audit.append({ ...eventContext, type: "identity.replaced", userId, identifierKind: "email", email: "test@example.test" });
+      // @ts-expect-error A hook cannot return an authorization result.
+      const decide: AuthEventHook = async () => true;
+
       import type {
         AuthPersistenceAdapter, ChallengeAttempt, PersistenceResult, TransactionContext,
       } from "@rittick/auth/core";
@@ -392,7 +426,7 @@ try {
       [
         `${entry}.mjs`,
         ...modulesByEntry[entry]
-          .filter((name) => name !== "email" && name !== "persistence")
+          .filter((name) => !["email", "events", "persistence"].includes(name))
           .map((name) => `node_modules/@rittick/auth/dist/${entry}/${name}.js`),
       ].sort(),
     );
