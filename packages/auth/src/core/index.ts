@@ -3,6 +3,8 @@ export type { AuthConfig, RegistrationMode } from "./config.js";
 export { meetsRegistrationVerificationRequirement } from "./registration-policy.js";
 export { normalizeEmailIdentity } from "./normalize-email.js";
 export { normalizePhoneIdentity } from "./normalize-phone.js";
+export { issueOtpChallenge, validateOtpChallenge } from "./otp.js";
+export type { OtpBinding, OtpChallengeState, OtpDigestKey } from "./otp.js";
 export type {
   ContactIdentity,
   IdentityVerificationState,

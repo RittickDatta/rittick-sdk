@@ -210,6 +210,17 @@ state to a realm and user. Verified contacts carry a verification timestamp.
 The ADR-002 and ADR-004 workflow still performs purpose-bound verification and
 commits ownership atomically.
 
+### OTP challenge primitives — AUTH-VERIFY-003
+
+Portable core uses Web Crypto to generate uniform six-digit codes, sign their
+context with HMAC-SHA-256, and verify the digest. The versioned message binds
+the realm, challenge ID, purpose, canonical identifier, operation, optional
+user, issuance time and key ID. Challenge state holds the digest, key ID and
+lifecycle metadata. The application owns secret key storage and rotation.
+The validation helper rejects stale or ineligible snapshots under ADR-006.
+ADR-004 requires the consuming workflow to atomically count failed attempts,
+invalidate superseded challenges, and consume a valid challenge at most once.
+
 ### Repository foundation — UI-001
 
 Status: Completed.

@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **68**
+- Completed: **69**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **125**
-- Overall completion: **34.87%**
+- Planned: **124**
+- Overall completion: **35.38%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-VERIFY-001 — Define registration policies**
+- Last completed story: **AUTH-VERIFY-002 — Normalize identity identifiers and model verification states**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-VERIFY-002 is verified and awaiting merge.
+- AUTH-VERIFY-003 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1138,7 +1138,15 @@ merged at `da01497eb87ae8247e99ddbbe235acef2773b849`.
 
 ## AUTH-VERIFY-002 — Normalize identity identifiers and model verification states
 
-**Verified, awaiting merge.** Core normalizes email and phone identifiers and
+**Completed.** Core normalizes email and phone identifiers and
 models per-contact verification state. All 266 tests and packed auth checks
-passed on Node 22 and 24. Completion becomes effective upon successful merge
-and verification of the story PR. AUTH-VERIFY-003 follows.
+passed on Node 22 and 24. [PR #81](https://github.com/RittickDatta/rittick-sdk/pull/81)
+merged at `91dd7a0db5f283da7ca40ac22f2cef7ca58e2ee8`.
+
+## AUTH-VERIFY-003 — Implement secure OTP generation, hashing, expiration and validation
+
+**Verified, awaiting merge.** Core issues six-digit OTPs with context-bound
+keyed digests and validates five-minute challenge snapshots. All 292 tests
+and packed auth checks passed on Node 22 and 24. Completion becomes effective
+upon successful merge and verification of the story PR. AUTH-RECOVERY-003
+follows.

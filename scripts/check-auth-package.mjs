@@ -23,6 +23,7 @@ const modulesByEntry = {
     "identity",
     "normalize-email",
     "normalize-phone",
+    "otp",
     "persistence",
     "registration-policy",
     "session-policy",
@@ -117,11 +118,25 @@ try {
       assert.deepEqual(Object.keys(await import("@rittick/auth/core")), [
         "calculateSessionDeadlines", "calculateSessionRenewal", "calculateTokenExpiry",
         "emailInputSchema", "generateOpaqueToken", "hashOpaqueToken",
-        "isSessionTimeValid", "isTokenExpired", "meetsRegistrationVerificationRequirement",
+        "isSessionTimeValid", "isTokenExpired", "issueOtpChallenge", "meetsRegistrationVerificationRequirement",
         "normalizeEmailIdentity", "normalizePhoneIdentity",
         "otpInputSchema", "parseAuthConfig", "passwordInputSchema",
-        "phoneInputSchema", "registrationIdentifiersSchema",
+        "phoneInputSchema", "registrationIdentifiersSchema", "validateOtpChallenge",
       ]);
+      const { issueOtpChallenge, validateOtpChallenge } = await import("@rittick/auth/core");
+      const binding = {
+        realmId: "test-realm", tokenId: "test-otp", purpose: "verification",
+        identifier: { kind: "email", normalizedValue: "person@example.test" },
+        subjectOperationId: "pending-operation",
+      };
+      const digestKey = {
+        id: "test-key",
+        key: await crypto.subtle.generateKey({ name: "HMAC", hash: "SHA-256", length: 256 }, false, ["sign", "verify"]),
+      };
+      const otp = await issueOtpChallenge(binding, digestKey, 100);
+      assert.match(otp.code, /^[0-9]{6}$/);
+      assert.equal(await validateOtpChallenge(otp.code, binding, otp.challenge, digestKey, 300099), true);
+      assert.equal(await validateOtpChallenge(otp.code, binding, otp.challenge, digestKey, 300100), false);
       const { normalizeEmailIdentity, normalizePhoneIdentity } = await import("@rittick/auth/core");
       assert.equal(normalizeEmailIdentity("Local@BÜCHER.test").value.normalizedValue, "Local@xn--bcher-kva.test");
       assert.equal(normalizePhoneIdentity("020 7946 0018", "GB").value.normalizedValue, "+442079460018");
@@ -179,6 +194,7 @@ try {
       imports,
       `
       import type { AccountIdentity, AccountStatus, AuthRealmId, UserId } from "@rittick/auth/core";
+      import { issueOtpChallenge, validateOtpChallenge, type OtpBinding, type OtpDigestKey } from "@rittick/auth/core";
       import {
         normalizeEmailIdentity, normalizePhoneIdentity,
         type ContactIdentity, type IdentityVerificationState,
@@ -255,6 +271,16 @@ try {
       declare const tokenDigest: TokenDigest;
       declare const sessionId: SessionId;
       declare const tokenId: TokenId;
+      const otpBinding: OtpBinding = {
+        realmId, tokenId, purpose: "email-verification", subjectOperationId: "pending-operation",
+        identifier: { kind: "email", normalizedValue: "person@example.test" },
+      };
+      async function checkOtp(key: OtpDigestKey): Promise<boolean> {
+        const { code, challenge } = await issueOtpChallenge(otpBinding, key, 1);
+        // @ts-expect-error The persisted snapshot contains only the digest and metadata.
+        challenge.code;
+        return validateOtpChallenge(code, otpBinding, challenge, key, 1);
+      }
       import { generateOpaqueToken, hashOpaqueToken } from "@rittick/auth/core";
       const generated: RawToken = generateOpaqueToken();
       const hashedToken: Promise<TokenDigest> = hashOpaqueToken(generated);

@@ -3954,11 +3954,13 @@ matrix and packed consumer checks.
 
 ## AUTH-VERIFY-002 — Normalize identity identifiers and model verification states
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `70/rittick-sdk/auth/normalize-identity-identifiers-and-verification-states`
 starts from verified AUTH-VERIFY-001 merge `da01497eb87ae8247e99ddbbe235acef2773b849`.
 Reconciliation brings the completed count to 68 of 195.
-Completion becomes effective upon successful merge and verification of the story PR.
+[PR #81](https://github.com/RittickDatta/rittick-sdk/pull/81) merged at
+`91dd7a0db5f283da7ca40ac22f2cef7ca58e2ee8`. Its tree matches implementation
+`2796a0df6a6fe668d98a56fd4e3b892cfe3efebc`.
 
 - Core exports email and phone normalization, normalized identifiers and
   realm-scoped contact records with explicit verification state. Email local
@@ -3992,3 +3994,42 @@ suites were outside this story. Reproduce with `npm test -- --project auth`
 and `npm run check:auth-package`. For an identity regression, preserve
 existing stored values and correct the normalizer or state contract through
 a reviewed PR.
+
+## AUTH-VERIFY-003 — Implement secure OTP generation, hashing, expiration and validation
+
+**Verified, awaiting merge.** Branch
+`71/rittick-sdk/auth/implement-secure-otp-generation-hashing-expiration-and-validation`
+starts from verified AUTH-VERIFY-002 merge `91dd7a0db5f283da7ca40ac22f2cef7ca58e2ee8`.
+Reconciliation brings the completed count to 69 of 195.
+Completion becomes effective upon successful merge and verification of the story PR.
+
+- Core issues uniform six-digit codes and returns a separate state with
+  context-bound HMAC-SHA-256 digest metadata. Versioned key identifiers allow
+  applications to verify outstanding challenges after rotation. Validation
+  checks the binding, five-minute window and current snapshot eligibility
+  under ADR-006. No dependencies were added.
+- `npm test -- --project auth` passed 131 tests. The 26 OTP cases cover
+  leading zeroes, rejection sampling, context and key binding, rotation,
+  exact expiry, malformed input, exhausted attempts, consumed state and
+  invalidation. `npm run test:coverage` passed all 292 tests in 50 files and
+  met configured thresholds on Node 24.16.0. The same tests and thresholds
+  passed on Node 22.13.0 with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed
+  on Node 24.16.0. The initial packed check retained the OTP module in a
+  config-only browser bundle. Moving the random range calculation into
+  issuance restored isolation. Targeted lint, formatting and coverage passed
+  after the correction. `npm run check:auth-package` also passed on Node
+  22.13.0. Packed checks cover native ESM, NodeNext and Bundler declarations,
+  issuance and expiration behavior, and browser bundle isolation.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 with existing bundler warnings.
+
+Single-use enforcement, attempt mutation, resend invalidation, outbox
+delivery, abuse controls and concurrency require subsequent workflow and
+real adapter tests under ADR-004, ADR-006 and ADR-010. Full visual and release
+suites were outside this core story. Reproduce with
+`npm test -- --project auth` and `npm run check:auth-package`. For a merged
+regression, preserve compatibility with issued challenges or invalidate them
+through the application workflow before replacing their digest format.
