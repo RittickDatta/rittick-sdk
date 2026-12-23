@@ -30,8 +30,12 @@ const modulesByEntry = {
 };
 const privatePaths = [
   "@rittick/auth",
+  "@rittick/auth/core/config",
+  "@rittick/auth/core/config.js",
   "@rittick/auth/dist/core/index.js",
+  "@rittick/auth/dist/core/index.d.ts",
   "@rittick/auth/adapters/prisma",
+  "@rittick/auth/adapters/mongodb",
 ];
 const imports = entries.map((entry) => `import "@rittick/auth/${entry}";`).join("\n");
 
@@ -97,13 +101,10 @@ try {
       "-e",
       `
       import assert from "node:assert/strict";
-      import { createRequire } from "node:module";
-      ${imports}
       const { calculateTokenExpiry, generateOpaqueToken, hashOpaqueToken, isTokenExpired, parseAuthConfig,
         otpInputSchema, registrationIdentifiersSchema, calculateSessionDeadlines,
         calculateSessionRenewal, isSessionTimeValid } =
         await import("@rittick/auth/core");
-      const { parseAuthEnvironment } = await import("@rittick/auth/backend");
       assert.equal(parseAuthConfig({ registrationMode: "both" }).rememberMeTimeoutMs, null);
       assert.deepEqual(Object.keys(await import("@rittick/auth/core")), [
         "calculateSessionDeadlines", "calculateSessionRenewal", "calculateTokenExpiry",
@@ -126,6 +127,19 @@ try {
       assert.match(token, /^[0-9a-f]{64}$/);
       assert.match(await hashOpaqueToken(token), /^[0-9a-f]{64}$/);
       assert.equal(isTokenExpired(calculateTokenExpiry(1, 2), 3), true);
+      `,
+    ],
+    scratch,
+  );
+
+  runNode(
+    [
+      "--input-type=module",
+      "-e",
+      `
+      import assert from "node:assert/strict";
+      import { createRequire } from "node:module";
+      const { parseAuthEnvironment } = await import("@rittick/auth/backend");
       assert.equal(parseAuthEnvironment({
         AUTH_REGISTRATION_MODE: "both",
         AUTH_TRUSTED_ORIGINS: "https://example.test",
@@ -379,21 +393,36 @@ try {
       const decide: AuthEventHook = async () => true;
 
       import type {
-        AuthPersistenceAdapter, ChallengeAttempt, PersistenceResult, TransactionContext,
+        AuthAtomicCommands, AuthDeliveryIntent, AuthPersistenceAdapter, AuthRepositories,
+        AuthTransaction, ChallengeAttempt, IdentityVerification, PersistenceErrorCode,
+        PersistenceResult, RoleAssignment, TransactionContext,
       } from "@rittick/auth/core";
       declare const adapter: AuthPersistenceAdapter;
       const context: TransactionContext = { realmId, operationId: "auth-operation" };
-      const found: Promise<PersistenceResult<User | null>> = adapter.repositoriesFor(realmId).findUser(userId);
+      const repositories: AuthRepositories = adapter.repositoriesFor(realmId);
+      const found: Promise<PersistenceResult<User | null>> = repositories.findUser(userId);
       const compatible: Promise<PersistenceResult<void>> = adapter.checkCompatibility("v1");
       const challenge: ChallengeAttempt = {
         tokenId, userId, subjectOperationId: "pending-registration",
         purpose: "registration", presentedDigest: tokenDigest,
         identifier: { kind: "email", normalizedValue: "user@example.test" }, now: 1,
       };
+      const verification: IdentityVerification = {
+        ...challenge, kind: "registration", registrationMode: "both",
+      };
+      const role: RoleAssignment = {
+        actorId: userId, subjectId: userId, roleId: "reader", scope: { kind: "global" },
+      };
+      const delivery: AuthDeliveryIntent = {
+        deduplicationId: "delivery", channel: "email", encryptedPayload: "synthetic", expiresAt: 1,
+      };
       const claimed: Promise<PersistenceResult<"verified" | "rejected">> =
-        adapter.transaction(context, ({ commands }) =>
-          commands.verifyAndClaimIdentity({ ...challenge, kind: "registration", registrationMode: "both" }),
-        );
+        adapter.transaction(context, (transaction: AuthTransaction) => {
+          const commands: AuthAtomicCommands = transaction.commands;
+          return commands.verifyAndClaimIdentity(verification);
+        });
+      const assigned: Promise<PersistenceResult<void>> =
+        adapter.transaction(context, ({ commands }) => commands.authorizeAndAssignRole(role));
       const rotated: Promise<PersistenceResult<void>> = adapter.transaction(context, ({ commands }) =>
         commands.rotateSession({ userId, sessionId, expectedTokenHash: tokenDigest, replacement: {
           ...metadata, sessionId: newSessionId, tokenHash: replacementDigest, authorizationVersion: 0,
@@ -401,7 +430,8 @@ try {
       );
       declare const newSessionId: SessionId;
       declare const replacementDigest: TokenDigest;
-      const uncertain: PersistenceResult<void> = { ok: false, error: { code: "commit_uncertain" } };
+      const uncertainty: PersistenceErrorCode = "commit_uncertain";
+      const uncertain: PersistenceResult<void> = { ok: false, error: { code: uncertainty } };
       // @ts-expect-error Repositories require a branded realm.
       adapter.repositoriesFor(userId);
       // @ts-expect-error Transactions require a stable operation identifier.
@@ -417,9 +447,7 @@ try {
         await commands.revokeSession({ userId, sessionId, now: 0 });
         // @ts-expect-error Tenant role assignments require the organization ID.
         await commands.authorizeAndAssignRole({ actorId: userId, subjectId: userId, roleId: "owner", scope: { kind: "organization" } });
-        return commands.enqueueDelivery({
-          deduplicationId: "delivery", channel: "email", encryptedPayload: "synthetic", expiresAt: 1,
-        });
+        return commands.enqueueDelivery(delivery);
       });
       `,
       ...privatePaths.map((path) => `// @ts-expect-error Private path\nimport "${path}";`),
@@ -444,9 +472,22 @@ try {
     );
   }
 
-  for (const entry of ["core", "frontend"]) {
-    const input = join(scratch, `${entry}.mjs`);
-    writeFileSync(input, `import * as auth from "@rittick/auth/${entry}"; export { auth };`);
+  for (const { name, source, expectedModules } of [
+    ...["core", "frontend"].map((entry) => ({
+      name: entry,
+      source: `import * as auth from "@rittick/auth/${entry}"; export { auth };`,
+      expectedModules: modulesByEntry[entry]
+        .filter((name) => !["email", "events", "persistence"].includes(name))
+        .map((name) => `${entry}/${name}`),
+    })),
+    {
+      name: "core-config-only",
+      source: 'export { parseAuthConfig } from "@rittick/auth/core";',
+      expectedModules: ["core/config"],
+    },
+  ]) {
+    const input = join(scratch, `${name}.mjs`);
+    writeFileSync(input, source);
     const bundle = await build({
       configFile: false,
       root: scratch,
@@ -469,11 +510,10 @@ try {
         .map((id) => relative(scratch, id).replaceAll("\\", "/"))
         .sort(),
       [
-        `${entry}.mjs`,
-        ...modulesByEntry[entry]
-          .filter((name) => !["email", "events", "persistence"].includes(name))
-          .map((name) => `node_modules/@rittick/auth/dist/${entry}/${name}.js`),
+        `${name}.mjs`,
+        ...expectedModules.map((module) => `node_modules/@rittick/auth/dist/${module}.js`),
       ].sort(),
+      `Unexpected modules in the ${name} browser bundle`,
     );
   }
   console.log(`Packed auth ESM, TypeScript and browser bundle checks passed on ${process.version}`);
