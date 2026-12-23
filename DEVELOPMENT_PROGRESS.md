@@ -4191,11 +4191,13 @@ server-side authorization until runtime policy support is available.
 
 ## AUTH-RBAC-002 — Implement role-to-permission mapping and policy evaluation
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `76/rittick-sdk/auth/implement-role-to-permission-mapping-and-policy-evaluation`
 starts from verified AUTH-RBAC-001 merge
 `1930940b912a313609179d5e1f702acd276bffed`.
-Completion becomes effective upon successful merge and verification of the story PR.
+[PR #87](https://github.com/RittickDatta/rittick-sdk/pull/87) merged at
+`fde151ce86da14156dd32b4aabdbd5bcaedfa398`. Its tree matches implementation
+`9fde33379d41584b0c0a7c52a21f899ff8b637d8`.
 
 Core adds `createAuthorizationPolicy`, a deny-by-default evaluator that loads
 current role assignments and definitions for each decision under ADR-005.
@@ -4223,3 +4225,37 @@ backend enforcement, full visual and release suites were outside this story.
 Reproduce policy and package failures with `npm test -- --project auth` and
 `npm run check:auth-package`. Deny affected operations if the role-state
 provider cannot supply current data.
+
+## AUTH-RBAC-003 — Implement global and organization-scoped role models
+
+**Verified, awaiting merge.** Branch
+`77/rittick-sdk/auth/implement-global-and-organization-scoped-role-models`
+starts from verified AUTH-RBAC-002 merge
+`fde151ce86da14156dd32b4aabdbd5bcaedfa398`.
+Completion becomes effective upon successful merge and verification of the story PR.
+
+Core exports global and organization role scope and definition types and
+`parseRoleDefinition`. The parser validates realm and role IDs, required
+organization scope, and resource-action permission syntax. It copies the
+scope and permissions. Authorization still resolves exact realm, scope and
+role ID and validates permissions against the catalog. No dependencies were added.
+
+- `npm run test:coverage` passed all 389 tests across 54 files and configured
+  coverage gates on Node 24.16.0. The 11 new cases cover valid models, input
+  copying, malformed definitions and identical role IDs across realm and scope.
+  Node 22.13.0 passed the same suite and thresholds with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed
+  on Node 24.16.0. Packed checks compile scoped models in NodeNext and
+  Bundler mode and exercise a parsed role through the evaluator. Packed auth
+  also passed on Node 22.13.0 using the Node 22 executable and `npm_execpath`
+  set to npm's CLI.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR hydration
+  in Chromium 160.0.8195.19 with existing Radix bundler warnings.
+
+Use trusted configuration or storage as the source of role definitions.
+Grant authorization and persistence are scheduled in later stories. Database
+concurrency, full visual and release suites were outside this model story.
+Reproduce model and package failures with `npm test -- --project auth` and
+`npm run check:auth-package`.

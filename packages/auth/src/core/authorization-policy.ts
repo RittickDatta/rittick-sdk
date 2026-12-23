@@ -4,8 +4,16 @@ import type { RoleAssignment } from "./persistence.js";
 /** Application-defined resource:action identifier. Catalog membership must be checked at runtime. */
 export type PermissionId = `${string}:${string}`;
 
-export type AuthorizationScope =
-  { readonly kind: "global" } | { readonly kind: "organization"; readonly organizationId: string };
+export interface GlobalRoleScope {
+  readonly kind: "global";
+}
+
+export interface OrganizationRoleScope {
+  readonly kind: "organization";
+  readonly organizationId: string;
+}
+
+export type AuthorizationScope = GlobalRoleScope | OrganizationRoleScope;
 
 export interface PermissionDefinition {
   readonly id: PermissionId;
@@ -18,6 +26,44 @@ export interface RoleDefinition {
   readonly id: string;
   readonly scope: AuthorizationScope;
   readonly permissions: readonly PermissionId[];
+}
+
+export interface GlobalRoleDefinition extends RoleDefinition {
+  readonly scope: GlobalRoleScope;
+}
+
+export interface OrganizationRoleDefinition extends RoleDefinition {
+  readonly scope: OrganizationRoleScope;
+}
+
+/**
+ * Validate and copy a role from trusted application configuration or storage.
+ * Authorization still requires catalog membership and a current scoped assignment.
+ */
+export function parseRoleDefinition(input: GlobalRoleDefinition): GlobalRoleDefinition;
+export function parseRoleDefinition(input: OrganizationRoleDefinition): OrganizationRoleDefinition;
+export function parseRoleDefinition(
+  input: RoleDefinition,
+): GlobalRoleDefinition | OrganizationRoleDefinition;
+export function parseRoleDefinition(
+  input: RoleDefinition,
+): GlobalRoleDefinition | OrganizationRoleDefinition {
+  if (!input || !isIdentifier(input.realmId) || !isIdentifier(input.id) || !isScope(input.scope)) {
+    throw new TypeError("Role requires a realm ID, role ID and valid scope");
+  }
+  if (!Array.isArray(input.permissions)) {
+    throw new TypeError("Role permissions must be a list of resource:action identifiers");
+  }
+  const permissions = [...input.permissions];
+  if (!permissions.every(isPermissionId)) {
+    throw new TypeError("Role permissions must be a list of resource:action identifiers");
+  }
+
+  const role = { realmId: input.realmId, id: input.id, permissions };
+  if (input.scope.kind === "organization") {
+    return { ...role, scope: { kind: "organization", organizationId: input.scope.organizationId } };
+  }
+  return { ...role, scope: { kind: "global" } };
 }
 
 export interface AuthorizationResource {
