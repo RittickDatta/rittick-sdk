@@ -1,6 +1,6 @@
 export { parseAuthConfig } from "./config.js";
 export type { AuthConfig, RegistrationMode } from "./config.js";
-export { createAuthorizationPolicy } from "./authorization-policy.js";
+export { createAuthorizationPolicy, parseRoleDefinition } from "./authorization-policy.js";
 export type {
   AuthorizationContext,
   AuthorizationDecision,
@@ -8,6 +8,10 @@ export type {
   AuthorizationResource,
   AuthorizationRoleState,
   AuthorizationScope,
+  GlobalRoleDefinition,
+  GlobalRoleScope,
+  OrganizationRoleDefinition,
+  OrganizationRoleScope,
   PermissionDefinition,
   PermissionId,
   RoleDefinition,

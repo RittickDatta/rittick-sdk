@@ -1,10 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   createAuthorizationPolicy,
+  parseRoleDefinition,
   type AuthorizationContext,
   type AuthorizationRoleState,
   type AuthRealmId,
   type PermissionDefinition,
+  type PermissionId,
+  type RoleDefinition,
   type UserId,
 } from "../src/core/index.js";
 
@@ -29,6 +32,58 @@ const context: AuthorizationContext = {
 const assignment = { actorId: "admin" as UserId, subjectId: userId, roleId: "reader", scope };
 const role = { realmId, id: "reader", scope, permissions: ["orders:read"] } as const;
 const state: AuthorizationRoleState = { realmId, assignments: [assignment], roles: [role] };
+
+describe("scoped role definitions", () => {
+  it("constructs an independent global role model", () => {
+    const input = {
+      ...role,
+      scope: { ...globalScope },
+      permissions: ["reports:read" as PermissionId],
+    };
+    const definition = parseRoleDefinition(input);
+    input.permissions.push("orders:read");
+    expect(definition.scope).toEqual(globalScope);
+    expect(definition.scope).not.toBe(input.scope);
+    expect(definition.permissions).toEqual(["reports:read"]);
+  });
+
+  it("binds an organization role to its exact organization and realm", () => {
+    const input = { ...role, scope: { kind: "organization" as const, organizationId: "shop" } };
+    const definition = parseRoleDefinition(input);
+    input.scope.organizationId = "other-shop";
+    expect(definition).toEqual(role);
+    expect(definition.realmId).toBe(realmId);
+  });
+
+  it.each([
+    ["empty role ID", { id: " " }],
+    ["empty realm ID", { realmId: "" }],
+    ["unrecognized scope", { scope: { kind: "tenant" } }],
+    ["missing organization ID", { scope: { kind: "organization" } }],
+    ["empty organization ID", { scope: { kind: "organization", organizationId: " " } }],
+    ["organization-bound global scope", { scope: { kind: "global", organizationId: "shop" } }],
+    ["missing permissions", { permissions: undefined }],
+    ["malformed permission", { permissions: ["orders:"] }],
+  ])("rejects a definition with %s", (_label, patch) => {
+    expect(() => parseRoleDefinition({ ...role, ...patch } as RoleDefinition)).toThrow(TypeError);
+  });
+
+  it("resolves the same role ID only within the assignment's realm and scope", async () => {
+    const policy = createAuthorizationPolicy(permissions, async () => ({
+      ...state,
+      roles: [
+        parseRoleDefinition({ ...role, realmId: otherRealm, permissions: ["orders:read"] }),
+        parseRoleDefinition({ ...role, scope: otherScope, permissions: ["orders:read"] }),
+        parseRoleDefinition({ ...role, scope: globalScope, permissions: ["reports:read"] }),
+        parseRoleDefinition({ ...role, permissions: ["orders:write"] }),
+      ],
+    }));
+    await expect(policy.evaluate(context)).resolves.toBe("deny");
+    await expect(policy.evaluate({ ...context, permission: "orders:write" })).resolves.toBe(
+      "allow",
+    );
+  });
+});
 
 describe("authorization policy", () => {
   it("combines explicit permissions across flat roles for the subject", async () => {

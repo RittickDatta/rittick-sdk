@@ -267,6 +267,16 @@ failures deny access. A global role can grant explicitly cataloged global
 permissions for global resources. Backend resource ownership rules and enforcement
 remain scheduled under AUTH-RBAC-008 and AUTH-RBAC-009.
 
+### Scoped role definitions — AUTH-RBAC-003
+
+`parseRoleDefinition` validates role definitions from trusted configuration
+or storage and copies the scope and permissions. Global definitions carry
+only a global scope. Organization definitions require an explicit organization
+ID within the role's realm. Role IDs may repeat across realms and scopes.
+The evaluator resolves each role by realm, scope and role ID and checks
+permission scope against the catalog. Role assignment authorization follows
+in AUTH-RBAC-004.
+
 ### CAPTCHA policy and provider contract — AUTH-CAPTCHA-001
 
 Core validates server-owned mode overrides and returns allow, challenge or

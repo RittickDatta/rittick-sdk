@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **74**
+- Completed: **75**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **119**
-- Overall completion: **37.95%**
+- Planned: **118**
+- Overall completion: **38.46%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-RBAC-001 — Define role, permission and authorization policy contracts**
+- Last completed story: **AUTH-RBAC-002 — Implement role-to-permission mapping and policy evaluation**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-RBAC-002 is verified and awaiting merge.
+- AUTH-RBAC-003 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1184,7 +1184,15 @@ packed auth checks passed on Node 22 and 24.
 
 ## AUTH-RBAC-002 — Implement role-to-permission mapping and policy evaluation
 
-**Verified, awaiting merge.** Implements core role-to-permission evaluation
-under ADR-005. All 378 tests and packed auth checks passed on Node 22 and 24.
-Completion becomes effective upon successful merge and verification of the
-story PR. AUTH-RBAC-003 follows.
+**Completed.** Implements core role-to-permission evaluation under ADR-005.
+All 378 tests and packed auth checks passed on Node 22 and 24.
+[PR #87](https://github.com/RittickDatta/rittick-sdk/pull/87) merged at
+`fde151ce86da14156dd32b4aabdbd5bcaedfa398`. Its tree matches implementation
+`9fde33379d41584b0c0a7c52a21f899ff8b637d8`.
+
+## AUTH-RBAC-003 — Implement global and organization-scoped role models
+
+**Verified, awaiting merge.** Implements scoped role models under ADR-005.
+All 389 tests and packed auth checks passed on Node 22 and 24. Completion
+becomes effective upon successful merge and verification of the story PR.
+AUTH-RBAC-004 follows.

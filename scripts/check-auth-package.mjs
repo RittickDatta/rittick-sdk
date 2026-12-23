@@ -124,11 +124,11 @@ try {
         "createAuthorizationPolicy", "emailInputSchema", "evaluateCaptchaPolicy", "evaluateRecoveryPolicy", "generateOpaqueToken", "hashOpaqueToken",
         "isSessionTimeValid", "isTokenExpired", "issueOtpChallenge", "meetsRegistrationVerificationRequirement",
         "normalizeEmailIdentity", "normalizePhoneIdentity",
-        "otpInputSchema", "parseAuthConfig", "parseCaptchaPolicy", "passwordInputSchema",
+        "otpInputSchema", "parseAuthConfig", "parseCaptchaPolicy", "parseRoleDefinition", "passwordInputSchema",
         "phoneInputSchema", "registrationIdentifiersSchema", "resolvePasswordlessOtpLoginTarget",
         "validateOtpChallenge",
       ]);
-      const { createAuthorizationPolicy, evaluateCaptchaPolicy, parseCaptchaPolicy, resolvePasswordlessOtpLoginTarget } =
+      const { createAuthorizationPolicy, evaluateCaptchaPolicy, parseCaptchaPolicy, parseRoleDefinition, resolvePasswordlessOtpLoginTarget } =
         await import("@rittick/auth/core");
       const authorizationScope = { kind: "global" };
       const authorizationSubject = { realmId: "store", userId: "reader", status: "active" };
@@ -137,7 +137,7 @@ try {
         async () => ({
           realmId: "store",
           assignments: [{ actorId: "admin", subjectId: "reader", roleId: "reader", scope: authorizationScope }],
-          roles: [{ realmId: "store", id: "reader", scope: authorizationScope, permissions: ["reports:read"] }],
+          roles: [parseRoleDefinition({ realmId: "store", id: "reader", scope: authorizationScope, permissions: ["reports:read"] })],
         }),
       );
       assert.equal(await authorizationPolicy.evaluate({
@@ -238,8 +238,9 @@ try {
       import type {
         AuthorizationContext, AuthorizationDecision, AuthorizationPolicy, AuthorizationResource,
         AuthorizationRoleState, AuthorizationScope, PermissionDefinition, PermissionId, RoleDefinition,
+        GlobalRoleDefinition, GlobalRoleScope, OrganizationRoleDefinition, OrganizationRoleScope,
       } from "@rittick/auth/core";
-      import { createAuthorizationPolicy } from "@rittick/auth/core";
+      import { createAuthorizationPolicy, parseRoleDefinition } from "@rittick/auth/core";
       {
         const rbacRealm = "store" as AuthRealmId;
         const rbacUser = "reader" as UserId;
@@ -249,6 +250,10 @@ try {
         const role = {
           realmId: rbacRealm, id: "reader", scope: orgScope, permissions: [readPermission],
         } satisfies RoleDefinition;
+        const scopedOrganization: OrganizationRoleScope = orgScope;
+        const scopedGlobal: GlobalRoleScope = { kind: "global" };
+        const organizationRole: OrganizationRoleDefinition = parseRoleDefinition({ ...role, scope: scopedOrganization });
+        const globalRole: GlobalRoleDefinition = parseRoleDefinition({ ...role, scope: scopedGlobal });
         const assignment = {
           actorId: rbacUser, subjectId: rbacUser, roleId: role.id, scope: orgScope,
         } satisfies RoleAssignment;
@@ -257,7 +262,7 @@ try {
           subject: { realmId: rbacRealm, userId: assignment.subjectId, status: "active" },
           permission: readPermission, scope: orgScope, resource, organizationIds: ["shop"],
         } satisfies AuthorizationContext;
-        const roleState: AuthorizationRoleState = { realmId: rbacRealm, assignments: [assignment], roles: [role] };
+        const roleState: AuthorizationRoleState = { realmId: rbacRealm, assignments: [assignment], roles: [organizationRole, globalRole] };
         const policy: AuthorizationPolicy = createAuthorizationPolicy([definition], async () => roleState);
         const decision: Promise<AuthorizationDecision> = policy.evaluate(context);
         // @ts-expect-error Organization scope requires an organization ID.
