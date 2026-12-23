@@ -25,6 +25,7 @@ const modulesByEntry = {
     "normalize-phone",
     "otp",
     "persistence",
+    "recovery-policy",
     "registration-policy",
     "session-policy",
     "tokens",
@@ -112,17 +113,24 @@ try {
       import assert from "node:assert/strict";
       const { calculateTokenExpiry, generateOpaqueToken, hashOpaqueToken, isTokenExpired, parseAuthConfig,
         otpInputSchema, registrationIdentifiersSchema, meetsRegistrationVerificationRequirement, calculateSessionDeadlines,
-        calculateSessionRenewal, isSessionTimeValid } =
+        calculateSessionRenewal, evaluateRecoveryPolicy, isSessionTimeValid } =
         await import("@rittick/auth/core");
       assert.equal(parseAuthConfig({ registrationMode: "both" }).rememberMeTimeoutMs, null);
       assert.deepEqual(Object.keys(await import("@rittick/auth/core")), [
         "calculateSessionDeadlines", "calculateSessionRenewal", "calculateTokenExpiry",
-        "emailInputSchema", "generateOpaqueToken", "hashOpaqueToken",
+        "emailInputSchema", "evaluateRecoveryPolicy", "generateOpaqueToken", "hashOpaqueToken",
         "isSessionTimeValid", "isTokenExpired", "issueOtpChallenge", "meetsRegistrationVerificationRequirement",
         "normalizeEmailIdentity", "normalizePhoneIdentity",
         "otpInputSchema", "parseAuthConfig", "passwordInputSchema",
         "phoneInputSchema", "registrationIdentifiersSchema", "validateOtpChallenge",
       ]);
+      const recovery = { operation: "password-reset", attemptId: "test-attempt",
+        pathId: "code-v1", realmId: "test-realm", userId: "test-user" };
+      const recoveryPolicy = { "password-reset": [{ id: "code-v1", steps: ["recovery-code"] }] };
+      assert.deepEqual(evaluateRecoveryPolicy(recoveryPolicy, recovery, []),
+        { status: "pending", nextFactor: "recovery-code" });
+      assert.deepEqual(evaluateRecoveryPolicy(recoveryPolicy, recovery, [{ ...recovery, factor: "recovery-code" }]),
+        { status: "satisfied" });
       const { issueOtpChallenge, validateOtpChallenge } = await import("@rittick/auth/core");
       const binding = {
         realmId: "test-realm", tokenId: "test-otp", purpose: "verification",
@@ -275,6 +283,20 @@ try {
         realmId, tokenId, purpose: "email-verification", subjectOperationId: "pending-operation",
         identifier: { kind: "email", normalizedValue: "person@example.test" },
       };
+      import { evaluateRecoveryPolicy, type RecoveryAttempt, type RecoveryEvidence,
+        type RecoveryPolicy, type RecoveryPolicyDecision } from "@rittick/auth/core";
+      const recoveryAttempt: RecoveryAttempt = {
+        operation: "password-reset", attemptId: "test-attempt",
+        pathId: "code-v1", realmId, userId,
+      };
+      const recoveryPolicy: RecoveryPolicy = {
+        "password-reset": [{ id: "code-v1", steps: ["recovery-code"] }],
+      };
+      const recoveryProof: RecoveryEvidence = {
+        ...recoveryAttempt, factor: "recovery-code",
+      };
+      const recoveryDecision: RecoveryPolicyDecision =
+        evaluateRecoveryPolicy(recoveryPolicy, recoveryAttempt, [recoveryProof]);
       async function checkOtp(key: OtpDigestKey): Promise<boolean> {
         const { code, challenge } = await issueOtpChallenge(otpBinding, key, 1);
         // @ts-expect-error The persisted snapshot contains only the digest and metadata.
@@ -548,6 +570,11 @@ try {
       name: "core-email-only",
       source: 'export { normalizeEmailIdentity } from "@rittick/auth/core";',
       expectedModules: ["core/normalize-email", "core/validation"],
+    },
+    {
+      name: "core-recovery-only",
+      source: 'export { evaluateRecoveryPolicy } from "@rittick/auth/core";',
+      expectedModules: ["core/recovery-policy"],
     },
   ]) {
     const input = join(scratch, `${name}.mjs`);

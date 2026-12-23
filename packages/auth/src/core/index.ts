@@ -5,6 +5,16 @@ export { normalizeEmailIdentity } from "./normalize-email.js";
 export { normalizePhoneIdentity } from "./normalize-phone.js";
 export { issueOtpChallenge, validateOtpChallenge } from "./otp.js";
 export type { OtpBinding, OtpChallengeState, OtpDigestKey } from "./otp.js";
+export { evaluateRecoveryPolicy } from "./recovery-policy.js";
+export type {
+  RecoveryAttempt,
+  RecoveryEvidence,
+  RecoveryFactor,
+  RecoveryOperation,
+  RecoveryPath,
+  RecoveryPolicy,
+  RecoveryPolicyDecision,
+} from "./recovery-policy.js";
 export type {
   ContactIdentity,
   IdentityVerificationState,

@@ -3997,11 +3997,14 @@ a reviewed PR.
 
 ## AUTH-VERIFY-003 — Implement secure OTP generation, hashing, expiration and validation
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `71/rittick-sdk/auth/implement-secure-otp-generation-hashing-expiration-and-validation`
 starts from verified AUTH-VERIFY-002 merge `91dd7a0db5f283da7ca40ac22f2cef7ca58e2ee8`.
-Reconciliation brings the completed count to 69 of 195.
-Completion becomes effective upon successful merge and verification of the story PR.
+Reconciliation brings the completed count to 69 of 195 at the story base.
+GitHub confirms [PR #82](https://github.com/RittickDatta/rittick-sdk/pull/82)
+merged at `4683b02be6afdc980304cfdecc9a3ae3c21ea207`. The merge tree matches
+verified implementation `cd4118669c395762637a6a0082579f8d2d97b481`.
+The effective completed count is now 70 of 195.
 
 - Core issues uniform six-digit codes and returns a separate state with
   context-bound HMAC-SHA-256 digest metadata. Versioned key identifiers allow
@@ -4033,3 +4036,43 @@ suites were outside this core story. Reproduce with
 `npm test -- --project auth` and `npm run check:auth-package`. For a merged
 regression, preserve compatibility with issued challenges or invalidate them
 through the application workflow before replacing their digest format.
+
+## AUTH-RECOVERY-003 — Implement configurable multi-step recovery policies
+
+**Verified, awaiting merge.** Branch
+`72/rittick-sdk/auth/implement-configurable-multi-step-recovery-policies`
+starts from verified AUTH-VERIFY-003 merge
+`4683b02be6afdc980304cfdecc9a3ae3c21ea207`.
+Completion becomes effective upon successful merge and verification of the story PR.
+
+- Core exports a pure evaluator for server-configured ordered password-reset
+  and lost-factor paths. Evidence is bound to the operation, attempt, path,
+  realm and account. Tests cover ordered progress, cross-attempt reuse,
+  unverified and mismatched contacts, missing and duplicate steps, disabled
+  paths and the stronger lost-factor requirement. No dependencies were added.
+- On Node 24.16.0, all 316 tests in 51 files passed with
+  `npm run test:coverage`, including 24 recovery tests and 26 OTP regression
+  tests. The configured line and branch thresholds passed.
+  `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed.
+  Packed auth checks exercise the recovery evaluator, NodeNext and Bundler
+  declarations, and browser bundle isolation.
+- On Node 22.13.0,
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`
+  passed the same 316 tests and coverage thresholds. The auth packing script
+  passed using the Node 22 executable and `npm_execpath` set to npm's CLI.
+  npm 12.2.0 emitted a runtime support warning on Node 22.13.0.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 with existing bundler warnings.
+  Initial sandbox package installs failed at dependency resolution and
+  registry access. The package checks passed with npm cache and registry
+  access. A concurrent UI rebuild also removed an artifact during an
+  intermediate package check. A sequential build and check passed.
+
+The consuming workflow owns evidence freshness, replay protection, generic
+public responses, atomic finalization, session revocation and required audit
+under ADR-003, ADR-004 and ADR-006. Those workflows, real adapter concurrency,
+and the full visual and release suites were outside this story. To investigate
+a policy regression, reproduce with `npm test -- --project auth` and
+`npm run check:auth-package`. Preserve the original path version until
+active attempts expire or invalidate those attempts before changing policy.

@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **69**
+- Completed: **70**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **124**
-- Overall completion: **35.38%**
+- Planned: **123**
+- Overall completion: **35.90%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-VERIFY-002 — Normalize identity identifiers and model verification states**
+- Last completed story: **AUTH-VERIFY-003 — Implement secure OTP generation, hashing, expiration and validation**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-VERIFY-003 is verified and awaiting merge.
+- AUTH-RECOVERY-003 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1145,8 +1145,14 @@ merged at `91dd7a0db5f283da7ca40ac22f2cef7ca58e2ee8`.
 
 ## AUTH-VERIFY-003 — Implement secure OTP generation, hashing, expiration and validation
 
-**Verified, awaiting merge.** Core issues six-digit OTPs with context-bound
-keyed digests and validates five-minute challenge snapshots. All 292 tests
-and packed auth checks passed on Node 22 and 24. Completion becomes effective
-upon successful merge and verification of the story PR. AUTH-RECOVERY-003
-follows.
+**Completed.** [PR #82](https://github.com/RittickDatta/rittick-sdk/pull/82)
+merged at `4683b02be6afdc980304cfdecc9a3ae3c21ea207`. The merge tree matches
+implementation `cd4118669c395762637a6a0082579f8d2d97b481`. All 292 tests and
+packed auth checks passed on Node 22 and 24 before merge.
+
+## AUTH-RECOVERY-003 — Implement configurable multi-step recovery policies
+
+**Verified, awaiting merge.** Core evaluates ordered, operation-bound
+recovery paths. All 316 tests and packed auth checks passed on Node 22
+and 24. Completion becomes effective upon successful merge and verification
+of the story PR. AUTH-OTP-001 follows.

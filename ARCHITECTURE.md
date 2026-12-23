@@ -221,6 +221,20 @@ The validation helper rejects stale or ineligible snapshots under ADR-006.
 ADR-004 requires the consuming workflow to atomically count failed attempts,
 invalidate superseded challenges, and consume a valid challenge at most once.
 
+### Multi-step recovery policies — AUTH-RECOVERY-003
+
+Portable core evaluates explicit, ordered recovery paths independently for
+password reset and lost-factor reset. The server selects a versioned path
+when it creates a recovery attempt. Evidence must match the operation,
+attempt, path, realm and user. Contact factors require verified identities
+owned by the same account. A password reset may use an approved recovery
+code alone. Lost-factor reset requires multiple factors and includes TOTP
+or a recovery code. An unavailable or invalid path is denied under ADR-006.
+
+Planned recovery workflows under ADR-003, ADR-004 and ADR-006 own evidence
+verification, expiry, replay protection and atomic finalization with session
+revocation and durable audit where required.
+
 ### Repository foundation — UI-001
 
 Status: Completed.
