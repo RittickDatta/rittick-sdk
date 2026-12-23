@@ -5,6 +5,12 @@ export { normalizeEmailIdentity } from "./normalize-email.js";
 export { normalizePhoneIdentity } from "./normalize-phone.js";
 export { issueOtpChallenge, validateOtpChallenge } from "./otp.js";
 export type { OtpBinding, OtpChallengeState, OtpDigestKey } from "./otp.js";
+export { resolvePasswordlessOtpLoginTarget } from "./passwordless-otp-policy.js";
+export type {
+  PasswordlessOtpLoginAccount,
+  PasswordlessOtpLoginPolicy,
+  PasswordlessOtpLoginTarget,
+} from "./passwordless-otp-policy.js";
 export { evaluateRecoveryPolicy } from "./recovery-policy.js";
 export type {
   RecoveryAttempt,

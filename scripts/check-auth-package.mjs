@@ -24,6 +24,7 @@ const modulesByEntry = {
     "normalize-email",
     "normalize-phone",
     "otp",
+    "passwordless-otp-policy",
     "persistence",
     "recovery-policy",
     "registration-policy",
@@ -122,8 +123,20 @@ try {
         "isSessionTimeValid", "isTokenExpired", "issueOtpChallenge", "meetsRegistrationVerificationRequirement",
         "normalizeEmailIdentity", "normalizePhoneIdentity",
         "otpInputSchema", "parseAuthConfig", "passwordInputSchema",
-        "phoneInputSchema", "registrationIdentifiersSchema", "validateOtpChallenge",
+        "phoneInputSchema", "registrationIdentifiersSchema", "resolvePasswordlessOtpLoginTarget",
+        "validateOtpChallenge",
       ]);
+      const { resolvePasswordlessOtpLoginTarget } = await import("@rittick/auth/core");
+      const owner = { realmId: "test-realm", userId: "test-user" };
+      const phone = { ...owner, kind: "phone", normalizedValue: "+12025550110",
+        displayValue: "(202) 555-0110", verification: { status: "verified", verifiedAt: 1 } };
+      const loginAccount = { ...owner, status: "active", email: null, phone };
+      assert.equal(resolvePasswordlessOtpLoginTarget({}, loginAccount), null);
+      assert.deepEqual(resolvePasswordlessOtpLoginTarget({ enabled: true }, loginAccount),
+        { channel: "sms", destination: "+12025550110" });
+      const email = { ...owner, kind: "email", normalizedValue: "person@example.test",
+        displayValue: "person@example.test", verification: { status: "unverified", verifiedAt: null } };
+      assert.equal(resolvePasswordlessOtpLoginTarget({ enabled: true }, { ...loginAccount, email }), null);
       const recovery = { operation: "password-reset", attemptId: "test-attempt",
         pathId: "code-v1", realmId: "test-realm", userId: "test-user" };
       const recoveryPolicy = { "password-reset": [{ id: "code-v1", steps: ["recovery-code"] }] };
@@ -297,6 +310,14 @@ try {
       };
       const recoveryDecision: RecoveryPolicyDecision =
         evaluateRecoveryPolicy(recoveryPolicy, recoveryAttempt, [recoveryProof]);
+      import { resolvePasswordlessOtpLoginTarget, type PasswordlessOtpLoginAccount,
+        type PasswordlessOtpLoginPolicy, type PasswordlessOtpLoginTarget } from "@rittick/auth/core";
+      const loginPolicy: PasswordlessOtpLoginPolicy = { enabled: true };
+      const loginAccount: PasswordlessOtpLoginAccount = {
+        realmId, userId, status: "active", email: null, phone: null,
+      };
+      const loginTarget: PasswordlessOtpLoginTarget | null =
+        resolvePasswordlessOtpLoginTarget(loginPolicy, loginAccount);
       async function checkOtp(key: OtpDigestKey): Promise<boolean> {
         const { code, challenge } = await issueOtpChallenge(otpBinding, key, 1);
         // @ts-expect-error The persisted snapshot contains only the digest and metadata.
@@ -575,6 +596,11 @@ try {
       name: "core-recovery-only",
       source: 'export { evaluateRecoveryPolicy } from "@rittick/auth/core";',
       expectedModules: ["core/recovery-policy"],
+    },
+    {
+      name: "core-passwordless-otp-only",
+      source: 'export { resolvePasswordlessOtpLoginTarget } from "@rittick/auth/core";',
+      expectedModules: ["core/passwordless-otp-policy"],
     },
   ]) {
     const input = join(scratch, `${name}.mjs`);

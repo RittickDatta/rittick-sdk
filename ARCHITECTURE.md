@@ -235,6 +235,19 @@ Planned recovery workflows under ADR-003, ADR-004 and ADR-006 own evidence
 verification, expiry, replay protection and atomic finalization with session
 revocation and durable audit where required.
 
+### Passwordless OTP login policy — AUTH-OTP-001
+
+Portable core resolves an internal email or SMS destination for passwordless
+OTP login when the application explicitly enables the policy. It uses the
+account's active status and attached contact records. A verified, owned email
+takes priority. Any attached email blocks SMS, and SMS requires confirmed
+email absence and a verified phone owned by the same realm and user.
+
+The planned login workflow owns challenge issuance, identity revalidation,
+abuse protection, and generic public responses. Password and OTP remain
+separate first factors subject to the same required MFA policy before session
+creation under ADR-002, ADR-003, and ADR-006.
+
 ### Repository foundation — UI-001
 
 Status: Completed.
