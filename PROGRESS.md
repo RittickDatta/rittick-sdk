@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **75**
+- Completed: **76**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **118**
-- Overall completion: **38.46%**
+- Planned: **117**
+- Overall completion: **38.97%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-RBAC-002 — Implement role-to-permission mapping and policy evaluation**
+- Last completed story: **AUTH-RBAC-003 — Implement global and organization-scoped role models**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-RBAC-003 is verified and awaiting merge.
+- AUTH-RBAC-004 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1192,7 +1192,15 @@ All 378 tests and packed auth checks passed on Node 22 and 24.
 
 ## AUTH-RBAC-003 — Implement global and organization-scoped role models
 
-**Verified, awaiting merge.** Implements scoped role models under ADR-005.
-All 389 tests and packed auth checks passed on Node 22 and 24. Completion
+**Completed.** Implements scoped role models under ADR-005.
+All 389 tests and packed auth checks passed on Node 22 and 24.
+[PR #88](https://github.com/RittickDatta/rittick-sdk/pull/88) merged at
+`db776b97495c31c3dde5fbec2d48233b6ee6a24d`. Its tree matches implementation
+`48002377013e5263d8e11a67587fcb832143f081`.
+
+## AUTH-RBAC-004 — Define trusted role assignment and privilege escalation prevention
+
+**Verified, awaiting merge.** Defines the core grant policy under ADR-005.
+All 417 tests and packed auth checks passed on Node 22 and 24. Completion
 becomes effective upon successful merge and verification of the story PR.
-AUTH-RBAC-004 follows.
+AUTH-016 follows in the roadmap.

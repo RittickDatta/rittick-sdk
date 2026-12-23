@@ -121,14 +121,14 @@ try {
       assert.equal(parseAuthConfig({ registrationMode: "both" }).rememberMeTimeoutMs, null);
       assert.deepEqual(Object.keys(await import("@rittick/auth/core")), [
         "calculateSessionDeadlines", "calculateSessionRenewal", "calculateTokenExpiry",
-        "createAuthorizationPolicy", "emailInputSchema", "evaluateCaptchaPolicy", "evaluateRecoveryPolicy", "generateOpaqueToken", "hashOpaqueToken",
+        "createAuthorizationPolicy", "emailInputSchema", "evaluateCaptchaPolicy", "evaluateRecoveryPolicy", "evaluateRoleAssignment", "generateOpaqueToken", "hashOpaqueToken",
         "isSessionTimeValid", "isTokenExpired", "issueOtpChallenge", "meetsRegistrationVerificationRequirement",
         "normalizeEmailIdentity", "normalizePhoneIdentity",
         "otpInputSchema", "parseAuthConfig", "parseCaptchaPolicy", "parseRoleDefinition", "passwordInputSchema",
         "phoneInputSchema", "registrationIdentifiersSchema", "resolvePasswordlessOtpLoginTarget",
         "validateOtpChallenge",
       ]);
-      const { createAuthorizationPolicy, evaluateCaptchaPolicy, parseCaptchaPolicy, parseRoleDefinition, resolvePasswordlessOtpLoginTarget } =
+      const { createAuthorizationPolicy, evaluateCaptchaPolicy, evaluateRoleAssignment, parseCaptchaPolicy, parseRoleDefinition, resolvePasswordlessOtpLoginTarget } =
         await import("@rittick/auth/core");
       const authorizationScope = { kind: "global" };
       const authorizationSubject = { realmId: "store", userId: "reader", status: "active" };
@@ -144,6 +144,22 @@ try {
         subject: authorizationSubject, permission: "reports:read", scope: authorizationScope,
         resource: { realmId: "store", scope: authorizationScope }, organizationIds: [],
       }), "allow");
+      const delegatedRole = parseRoleDefinition({
+        realmId: "store", id: "reader", scope: authorizationScope, permissions: ["reports:read"],
+      });
+      const grantOutcome = await evaluateRoleAssignment({
+        actor: { realmId: "store", userId: "admin", status: "active" },
+        subject: authorizationSubject, role: delegatedRole,
+        assignment: { actorId: "admin", subjectId: "reader", roleId: "reader", scope: authorizationScope },
+        actorOrganizationIds: [], subjectOrganizationIds: [],
+      }, {
+        permissions: [
+          { id: "reports:read", scope: "global" },
+          { id: "roles:assign-global", scope: "global" },
+        ],
+        evaluate: async ({ permission }) => permission === "roles:assign-global" ? "allow" : "deny",
+      }, [delegatedRole]);
+      assert.equal(grantOutcome, "allow");
       assert.equal(evaluateCaptchaPolicy({
         mode: parseCaptchaPolicy().registration, rateLimit: "allowed", risk: "allow",
       }), "challenge");
@@ -238,9 +254,9 @@ try {
       import type {
         AuthorizationContext, AuthorizationDecision, AuthorizationPolicy, AuthorizationResource,
         AuthorizationRoleState, AuthorizationScope, PermissionDefinition, PermissionId, RoleDefinition,
-        GlobalRoleDefinition, GlobalRoleScope, OrganizationRoleDefinition, OrganizationRoleScope,
+        GlobalRoleDefinition, GlobalRoleScope, OrganizationRoleDefinition, OrganizationRoleScope, RoleAssignmentContext,
       } from "@rittick/auth/core";
-      import { createAuthorizationPolicy, parseRoleDefinition } from "@rittick/auth/core";
+      import { createAuthorizationPolicy, evaluateRoleAssignment, parseRoleDefinition } from "@rittick/auth/core";
       {
         const rbacRealm = "store" as AuthRealmId;
         const rbacUser = "reader" as UserId;
@@ -265,6 +281,11 @@ try {
         const roleState: AuthorizationRoleState = { realmId: rbacRealm, assignments: [assignment], roles: [organizationRole, globalRole] };
         const policy: AuthorizationPolicy = createAuthorizationPolicy([definition], async () => roleState);
         const decision: Promise<AuthorizationDecision> = policy.evaluate(context);
+        const grantContext: RoleAssignmentContext = {
+          assignment, actor: context.subject, subject: context.subject, role: organizationRole,
+          actorOrganizationIds: ["shop"], subjectOrganizationIds: ["shop"],
+        };
+        const grantDecision: Promise<AuthorizationDecision> = evaluateRoleAssignment(grantContext, policy, [organizationRole]);
         // @ts-expect-error Organization scope requires an organization ID.
         const incompleteScope: AuthorizationScope = { kind: "organization" };
         // @ts-expect-error Global scope cannot carry an organization ID.

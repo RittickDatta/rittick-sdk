@@ -274,8 +274,23 @@ or storage and copies the scope and permissions. Global definitions carry
 only a global scope. Organization definitions require an explicit organization
 ID within the role's realm. Role IDs may repeat across realms and scopes.
 The evaluator resolves each role by realm, scope and role ID and checks
-permission scope against the catalog. Role assignment authorization follows
-in AUTH-RBAC-004.
+permission scope against the catalog.
+
+### Trusted role grants — AUTH-RBAC-004
+
+`evaluateRoleAssignment` uses server-resolved actor, target account, role and
+membership facts. It binds the assignment to those facts and requires both
+explicit management authority in the target scope and one approved role
+definition with the same permission set. Management permissions are
+`roles:assign-global` and `roles:assign-organization` in their respective
+catalog scopes. Self-grants, stale grant approvals after permission edits,
+cross-realm grants and organization grants without both memberships deny.
+
+The persistence command must evaluate against current transaction facts and
+hold the actor's authority through commit. A successful grant, its authorization
+version change and authoritative audit entry commit together. Provisioning,
+revocation, role-edit authorization, last-administrator protections and
+transactional enforcement have later stories.
 
 ### CAPTCHA policy and provider contract — AUTH-CAPTCHA-001
 
