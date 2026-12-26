@@ -62,6 +62,26 @@ The router starts with an empty middleware stack and passes requests through
 to the host application. Authentication endpoints arrive with the backend
 workflow stories.
 
+Use `createAuthBackend` to compose a router with validated configuration and
+application-owned adapters before accepting traffic. Supply implementations of
+the core `AuthPersistenceAdapter` and `PasswordHasher` contracts.
+
+```js
+import { createAuthBackend } from "@rittick/auth/backend";
+
+const backend = await createAuthBackend({
+  env: process.env,
+  expectedSchemaVersion: schemaVersion,
+  dependencies: { persistence, passwordHasher },
+});
+app.use("/auth", backend.router);
+```
+
+Use the schema version required by your persistence adapter. Startup rejects
+if configuration is invalid, a required adapter is missing, or storage
+compatibility cannot be confirmed. The host runs any required migrations
+before startup. Each backend has an independent router and configuration.
+
 ## Configuration
 
 Call `parseAuthConfig` from `@rittick/auth/core` to validate policy values
