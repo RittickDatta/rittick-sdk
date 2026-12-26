@@ -418,6 +418,29 @@ origin and session-bound CSRF check before revoking anything. It clears the
 cookie and returns 204 after durable revocation. A failed or uncertain
 transaction returns 503 so the host can reconcile the outcome.
 
+### Browser request protection — AUTH-025
+
+The backend validates a single Origin header against the configured exact
+allowlist. Protected browser mutations require a second single header,
+`X-Rittick-CSRF`. A non-cacheable POST endpoint issues an HMAC proof
+bound to the origin, realm, account and current session. It uses the
+HttpOnly session bearer as the HMAC key. Session rotation changes the
+proof, and ordinary authentication still checks revocation and expiry.
+
+Pre-login protection uses a separate short-lived, host-only HttpOnly
+cookie. The bootstrap POST requires an allowed origin and returns a proof
+bound to that origin, the pre-login cookie and a signed ten-minute
+deadline. Its purpose is separate from the session proof. The host applies
+the guard before credential handling and clears the pre-login cookie after
+successful session establishment.
+
+Session middleware and the logout guard consume the same session proof.
+Registration and other unauthenticated admission flows can reuse the
+Origin validator alongside their abuse controls. Hosts configure trusted
+proxies and credentialed CORS for approved same-site origins. Requests
+without an unambiguous Origin and correct proof receive 403 from the CSRF
+guards. Hosts can audit denials using route and outcome metadata.
+
 ### CAPTCHA policy and provider contract — AUTH-CAPTCHA-001
 
 Core validates server-owned mode overrides and returns allow, challenge or

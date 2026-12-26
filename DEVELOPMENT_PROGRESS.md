@@ -4618,11 +4618,13 @@ remain outside this story's local checks.
 
 ## AUTH-024 — Implement logout and session revocation
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `87/rittick-sdk/auth/implement-logout-and-session-revocation` starts from
 verified AUTH-023 merge `2ff3c6c94f0a300eda43217eacc1b0c96dade0da`.
-Reconciliation brings original story completion to 85 of 195. Completion
-becomes effective upon successful merge and verification of the story PR.
+Reconciliation brought original story completion to 85 of 195.
+[PR #98](https://github.com/RittickDatta/rittick-sdk/pull/98) merged at
+`93fcb6fd5234b862ac31f605ce4e47b649b22c0a`. Its tree matches implementation
+`5aa10cde3096670efc09a35713ea8d2ef1aac97c`.
 
 The backend revalidates the acting session inside the revocation
 transaction and invokes the existing atomic commands for current-session,
@@ -4652,3 +4654,42 @@ adapter's operation record. The packed fixture uses in-memory persistence.
 Database isolation, production audit storage, cross-instance concurrency,
 multi-origin browser authentication, the full visual suite and release
 verification were outside this story's local checks.
+
+## AUTH-025 — Implement CSRF protection and origin validation
+
+**Verified, awaiting merge.** Branch
+`88/rittick-sdk/auth/implement-csrf-protection-and-origin-validation` starts
+from verified AUTH-024 merge `93fcb6fd5234b862ac31f605ce4e47b649b22c0a`.
+Reconciliation brings original story completion to 86 of 195. Completion
+becomes effective upon successful merge and verification of the story PR.
+
+The Express helpers require one exact configured Origin and issue
+purpose-separated HMAC proofs for authenticated and pre-authentication
+requests. Session proofs bind the origin and current authenticated
+session. Pre-login proofs bind the origin to a separate HttpOnly,
+host-only cookie and expire after ten minutes. The SDK provides guards
+for login, authenticated mutations and the existing logout callback.
+No dependencies changed.
+
+- `npm run test:coverage` passed 569 tests across 64 files and all configured
+  thresholds on Node 24.16.0. Node 22.13.0 passed with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22-auth025`.
+  The 17 added cases cover exact origins, header ambiguity, stale and
+  substituted proofs, cookie attributes and localhost transport.
+- Lint, formatting, workspace checks, typecheck, build and
+  `npm run check:package` passed on Node 24.16.0. Packed auth passed on
+  Node 22.13.0 with `node scripts/check-auth-package.mjs` and `npm_execpath`
+  set to npm's CLI. The Express HTTP fixture verifies browser-style
+  login, protected mutation and logout requests, including untrusted
+  sibling origins and duplicate origin or proof headers.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 with existing Radix bundler warnings.
+
+Reproduce with `npm test -- --project auth packages/auth/test/csrf.test.ts`
+or `npm run check:auth-package`. When a client receives 403, check the
+configured public Origin, cookie transport, and whether a new proof is
+needed after cookie replacement or session rotation. The packed auth
+fixture simulates origins over HTTP behind the trusted proxy configuration.
+Browser-driven same-site deployment and production CORS, real database
+concurrency, and full visual and release verification were outside these
+local checks.

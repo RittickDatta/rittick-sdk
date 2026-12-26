@@ -4,7 +4,7 @@ import { isOpaqueToken } from "../core/tokens.js";
 import type { AuthEnvironmentConfig } from "./environment.js";
 import type { CreatedSession } from "./session.js";
 
-function permitsCookie(request: Request, config: AuthEnvironmentConfig): boolean {
+export function permitsCookie(request: Request, config: AuthEnvironmentConfig): boolean {
   if (config.cookie.secure) return request.secure;
 
   const peer = request.socket.remoteAddress;
@@ -15,7 +15,7 @@ function permitsCookie(request: Request, config: AuthEnvironmentConfig): boolean
   );
 }
 
-function cookieOptions(config: AuthEnvironmentConfig): CookieOptions {
+export function cookieOptions(config: AuthEnvironmentConfig): CookieOptions {
   return {
     secure: config.cookie.secure,
     httpOnly: true,
@@ -62,12 +62,16 @@ export function readSessionCookie(
 ): RawToken | undefined {
   if (!permitsCookie(request, config)) return undefined;
 
+  return readOpaqueCookie(request, config.cookie.name);
+}
+
+export function readOpaqueCookie(request: Request, cookieName: string): RawToken | undefined {
   let token: RawToken | undefined;
   for (const field of (request.headers.cookie ?? "").split(";")) {
     const pair = field.trim();
     const separator = pair.indexOf("=");
     const name = separator === -1 ? pair : pair.slice(0, separator).trimEnd();
-    if (name !== config.cookie.name) continue;
+    if (name !== cookieName) continue;
 
     const value = separator === -1 ? undefined : pair.slice(separator + 1);
     if (token !== undefined || !isOpaqueToken(value)) return undefined;
