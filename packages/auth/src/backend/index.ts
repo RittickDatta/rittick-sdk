@@ -1,5 +1,15 @@
 export { createAuthBackend } from "./backend.js";
 export type { AuthBackend, AuthBackendDependencies, AuthBackendOptions } from "./backend.js";
+export {
+  clearPreAuthCsrfCookie,
+  createPreAuthCsrfTokenHandler,
+  createSessionCsrfTokenHandler,
+  hasTrustedOrigin,
+  requirePreAuthCsrf,
+  requireSessionCsrf,
+  validatePreAuthCsrf,
+  validateSessionCsrf,
+} from "./csrf.js";
 export { parseAuthEnvironment } from "./environment.js";
 export type { AuthEnvironmentConfig } from "./environment.js";
 export { verifyPasswordLogin } from "./login.js";

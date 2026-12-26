@@ -37,6 +37,7 @@ const modulesByEntry = {
   backend: [
     "index",
     "backend",
+    "csrf",
     "environment",
     "login",
     "password-hasher",
@@ -280,8 +281,9 @@ try {
       import { once } from "node:events";
       import express from "express";
       import { clearSessionCookie, createArgon2idPasswordHasher, createAuthBackend, createAuthRouter, createLogoutHandler,
-        parseAuthEnvironment, readSessionCookie, registerAccount, requireAuthenticatedSession,
-        setSessionCookie } from "@rittick/auth/backend";
+        createPreAuthCsrfTokenHandler, createSessionCsrfTokenHandler, parseAuthEnvironment, readSessionCookie,
+        registerAccount, requireAuthenticatedSession, requirePreAuthCsrf, requireSessionCsrf, setSessionCookie,
+        validateSessionCsrf } from "@rittick/auth/backend";
       import { hashOpaqueToken } from "@rittick/auth/core";
       assert.equal(typeof registerAccount, "function");
       assert.deepEqual(await createArgon2idPasswordHasher().hash("synthetic"), {
@@ -364,9 +366,18 @@ try {
       app.post("/cookie/logout", createLogoutHandler(backend, {
         resolveRealm: () => realmId,
         readAuthorizationVersion: async () => 2,
-        authorizeRequest: (request, session) => request.get("origin") === "https://example.test" &&
-          request.get("x-fixture-csrf") === session.metadata.sessionId,
+        authorizeRequest: (request, session) => validateSessionCsrf(request, config, session),
       }));
+      const authenticate = requireAuthenticatedSession(backend, {
+        resolveRealm: () => realmId,
+        readAuthorizationVersion: async () => 2,
+      });
+      app.post("/cookie/session-proof", authenticate, createSessionCsrfTokenHandler(config));
+      app.post("/cookie/change", authenticate, requireSessionCsrf(config), (_request, response) =>
+        response.status(204).end());
+      app.post("/cookie/preauth-proof", createPreAuthCsrfTokenHandler(config));
+      app.post("/cookie/login", requirePreAuthCsrf(config), (_request, response) =>
+        response.status(204).end());
       app.get("/cookie/set", (_request, response) => {
         const now = Date.now();
         const issued = setSessionCookie(response, config, {
@@ -410,15 +421,37 @@ try {
         assert.equal(protectedRoute.status, 200);
         assert.equal(protectedRoute.headers.get("cache-control"), "no-store");
         assert.deepEqual(await protectedRoute.json(), { userId });
-        const postLogout = (headers) => fetch(origin + "/cookie/logout", {
-          method: "POST", headers: { ...proxyHeaders, cookie: pair, ...headers },
+        const browserOrigin = "https://example.test";
+        const post = (path, headers) => fetch(origin + "/cookie/" + path, {
+          method: "POST", headers: { ...proxyHeaders, ...headers },
           signal: AbortSignal.timeout(5000),
         });
-        const unguarded = await postLogout({ origin: "https://example.test" });
+        const loginProof = await post("preauth-proof", { origin: browserOrigin });
+        assert.equal(loginProof.status, 200);
+        assert.equal(loginProof.headers.get("cache-control"), "no-store");
+        const preAuthPair = loginProof.headers.get("set-cookie").split("; ")[0];
+        assert.match(preAuthPair, /^__Host-rittick.sid.csrf=[a-f0-9]{64}$/);
+        const { csrfToken: preAuthToken } = await loginProof.json();
+        const loginHeaders = { origin: browserOrigin, cookie: preAuthPair, "x-rittick-csrf": preAuthToken };
+        assert.equal((await post("login", loginHeaders)).status, 204);
+        assert.equal((await post("login", { ...loginHeaders, cookie: pair })).status, 403);
+        assert.equal((await post("login", { ...loginHeaders, origin: "https://sibling.example.test" })).status, 403);
+
+        const browserHeaders = { origin: browserOrigin, cookie: pair };
+        const sessionProof = await post("session-proof", browserHeaders);
+        assert.equal(sessionProof.status, 200);
+        const { csrfToken } = await sessionProof.json();
+        const proofHeaders = { ...browserHeaders, "x-rittick-csrf": csrfToken };
+        assert.equal((await post("change", proofHeaders)).status, 204);
+        assert.equal((await post("change", { cookie: pair, "x-rittick-csrf": csrfToken })).status, 403);
+        assert.equal((await post("change", { ...proofHeaders, origin: "https://sibling.example.test" })).status, 403);
+        assert.equal((await post("change", { ...proofHeaders, origin: [browserOrigin, browserOrigin] })).status, 403);
+        assert.equal((await post("change", { ...proofHeaders, "x-rittick-csrf": [csrfToken, csrfToken] })).status, 403);
+        const unguarded = await post("logout", browserHeaders);
         assert.equal(unguarded.status, 403);
         assert.equal(unguarded.headers.get("set-cookie"), null);
         assert.equal(revokedAt, null);
-        const logout = await postLogout({ origin: "https://example.test", "x-fixture-csrf": "fixture" });
+        const logout = await post("logout", proofHeaders);
         assert.equal(logout.status, 204);
         assert.match(logout.headers.get("set-cookie"), /^__Host-rittick.sid=;/);
         assert.ok(revokedAt !== null);

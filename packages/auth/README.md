@@ -415,6 +415,33 @@ for this option. The service checks ownership in the transaction and leaves
 response and cookie handling to the caller. If the selected device is the
 current session, clear its cookie after success.
 
+## CSRF protection for browser routes
+
+Configure exact public frontend origins in `AUTH_TRUSTED_ORIGINS`. Denials
+from CSRF guards return an empty 403. Use `hasTrustedOrigin(request, config)`
+in registration or similar admission callbacks alongside the required
+abuse controls.
+
+- Mount `createPreAuthCsrfTokenHandler(config)` on a bootstrap POST. The
+  client reads `csrfToken` from the JSON response and sends it as
+  `X-Rittick-CSRF` on the login POST. Mount `requirePreAuthCsrf(config)` before
+  credentials are processed. After session establishment, call
+  `clearPreAuthCsrfCookie(response, config)` before sending the response.
+  A new bootstrap replaces the pre-login cookie. Each proof expires after
+  ten minutes.
+- Mount `createSessionCsrfTokenHandler(config)` on a POST after
+  `requireAuthenticatedSession`. The client uses the returned `csrfToken`
+  in the same header. Mount `requireSessionCsrf(config)` after authentication
+  on protected mutation routes. Bootstrap again after session rotation.
+- For `createLogoutHandler`, set `authorizeRequest` to
+  `(request, session) => validateSessionCsrf(request, config, session)`.
+  Logout validates the proof against the same current session it revokes.
+
+For a same-site frontend hosted on another origin, use credentialed fetch
+and configure the API's CORS policy for the exact frontend origins. Allow
+the CSRF header on preflight. Keep proof values and cookies out of logs.
+Capture route and outcome metadata when auditing denied requests.
+
 ## CAPTCHA policy
 
 Call `parseCaptchaPolicy` with server-owned mode overrides. Registration

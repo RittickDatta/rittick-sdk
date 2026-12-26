@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **85**
+- Completed: **86**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **108**
-- Overall completion: **43.59%**
+- Planned: **107**
+- Overall completion: **44.10%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-023 — Implement session retrieval and authentication middleware**
+- Last completed story: **AUTH-024 — Implement logout and session revocation**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-024 is verified and awaiting merge.
+- AUTH-025 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1273,7 +1273,16 @@ implementation `a913ef23046be9d9c6eb5e92559a6e6e1a8fc48c`.
 
 ## AUTH-024 — Implement logout and session revocation
 
-**Verified, awaiting merge.** The backend supports guarded logout and
+**Completed.** The backend supports guarded logout and
 atomic revocation for current, owned-device, and account-wide sessions.
-All 552 tests and packed auth checks passed on Node 22 and 24. Completion
+All 552 tests and packed auth checks passed on Node 22 and 24.
+[PR #98](https://github.com/RittickDatta/rittick-sdk/pull/98) merged at
+`93fcb6fd5234b862ac31f605ce4e47b649b22c0a`. Its tree matches implementation
+`5aa10cde3096670efc09a35713ea8d2ef1aac97c`.
+
+## AUTH-025 — Implement CSRF protection and origin validation
+
+**Verified, awaiting merge.** The backend validates exact browser origins
+and provides separate pre-login and authenticated-session CSRF guards.
+All 569 tests and packed auth checks passed on Node 22 and 24. Completion
 becomes effective upon successful merge and verification of the story PR.
