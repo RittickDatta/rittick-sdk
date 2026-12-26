@@ -34,7 +34,7 @@ const modulesByEntry = {
     "tokens",
     "validation",
   ],
-  backend: ["index", "backend", "environment", "registration", "router"],
+  backend: ["index", "backend", "environment", "password-hasher", "registration", "router"],
   frontend: ["index"],
 };
 const privatePaths = [
@@ -100,6 +100,8 @@ try {
   assert.equal(manifest.type, "module");
   assert.equal(manifest.peerDependencies.express, "^5.0.0");
   assert.equal(manifest.peerDependenciesMeta.express.optional, true);
+  assert.equal(manifest.peerDependencies["@node-rs/argon2"], "2.2.2");
+  assert.equal(manifest.peerDependenciesMeta["@node-rs/argon2"].optional, true);
   assert.deepEqual(
     manifest.exports,
     Object.fromEntries(
@@ -265,8 +267,11 @@ try {
       import assert from "node:assert/strict";
       import { once } from "node:events";
       import express from "express";
-      import { createAuthBackend, createAuthRouter, parseAuthEnvironment, registerAccount } from "@rittick/auth/backend";
+      import { createArgon2idPasswordHasher, createAuthBackend, createAuthRouter, parseAuthEnvironment, registerAccount } from "@rittick/auth/backend";
       assert.equal(typeof registerAccount, "function");
+      assert.deepEqual(await createArgon2idPasswordHasher().hash("synthetic"), {
+        ok: false, error: { code: "unavailable" },
+      });
 
       assert.equal(parseAuthEnvironment({
         AUTH_REGISTRATION_MODE: "both",
@@ -314,6 +319,36 @@ try {
           server.close((error) => error ? reject(error) : resolve()));
       }
       `,
+    ],
+    scratch,
+  );
+
+  runNode(
+    [
+      npmCli,
+      "install",
+      "--prefer-offline",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      `@node-rs/argon2@${devDependencies["@node-rs/argon2"]}`,
+    ],
+    scratch,
+  );
+  runNode(
+    [
+      "--input-type=module",
+      "-e",
+      `
+      import assert from "node:assert/strict";
+      import { createArgon2idPasswordHasher } from "@rittick/auth/backend";
+      const hasher = createArgon2idPasswordHasher();
+      const result = await hasher.hash("synthetic");
+      assert.equal(result.ok, true);
+      assert.ok(result.value.startsWith("$argon2id$"));
+      assert.deepEqual(await hasher.verify("synthetic", result.value), { ok: true, value: true });
+      assert.deepEqual(await hasher.verify("different", result.value), { ok: true, value: false });
+    `,
     ],
     scratch,
   );

@@ -113,7 +113,20 @@ Core exports a type-only `PasswordHasher` interface for server-side
 providers. Hashing produces the branded `PasswordHash` used by
 `PasswordCredential`. Verification distinguishes a match or mismatch from
 provider errors with `AuthResult`. Under ADR-001, the core contract imports
-no platform or hashing implementation. AUTH-019 provides Argon2id.
+no platform or hashing implementation. The backend provides Argon2id via
+the core contract.
+
+### Argon2id password hashing — AUTH-019
+
+`createArgon2idPasswordHasher` implements `PasswordHasher` in the backend.
+It uses the optional `@node-rs/argon2` native provider with Argon2id v19, 19 MiB of
+memory, two iterations, one lane, a fresh 16-byte salt, and a 32-byte tag.
+Verification accepts the issued PHC profile and validates it before calling
+the native provider so stored parameters cannot select unbounded work.
+
+The provider loads when hashing or verifying. Applications can inject
+the SDK hasher or supply their own implementation to `createAuthBackend`.
+Core and frontend installations can omit the native peer.
 
 ### Opaque token utilities — AUTH-009
 
