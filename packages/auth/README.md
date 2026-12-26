@@ -279,6 +279,22 @@ Success returns the realm and user identifiers for the next server-side
 authentication step. Complete any required MFA and check current account,
 identifier and credential state before issuing a session.
 
+## Authenticated session creation
+
+Call `createAuthenticatedSession(backend, context)` from trusted server
+code after all required authentication factors. The context includes a
+trusted `realmId`, server-generated `operationId` and `authorize(transaction)`
+callback. Revalidate the authentication evidence and current authorization
+version in that transaction. Keep external side effects outside the callback.
+Set `rememberMe` only when permitted by the backend's session policy.
+
+The adapter must preserve current authentication and authorization state
+through commit and reject replays that propose a different session or
+digest. Only the digest is stored. The successful result carries the raw
+bearer for server-side cookie handling and separate safe metadata. Keep
+the bearer out of logs and response bodies. See the
+[OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+
 ## Opaque bearer tokens
 
 `generateOpaqueToken()` returns a bearer secret as 64 lowercase hexadecimal
