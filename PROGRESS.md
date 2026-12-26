@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **81**
+- Completed: **82**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **112**
-- Overall completion: **41.54%**
+- Planned: **111**
+- Overall completion: **42.05%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-019 — Implement secure password hashing with Argon2id**
+- Last completed story: **AUTH-020 — Implement login and credential verification**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-020 is verified and awaiting merge.
+- AUTH-021 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1241,7 +1241,15 @@ All 452 tests and packed auth checks passed on Node 22 and 24.
 
 ## AUTH-020 — Implement login and credential verification
 
-**Verified, awaiting merge.** The backend verifies password credentials
-for active accounts with a verified login identifier. All 479 tests and
-packed auth checks passed on Node 22 and 24. Completion becomes effective
-upon successful merge and verification of the story PR.
+**Completed.** The backend verifies password credentials for active accounts
+with a verified login identifier. All 479 tests and packed auth checks passed
+on Node 22 and 24. [PR #94](https://github.com/RittickDatta/rittick-sdk/pull/94)
+merged at `59feac1df19cbcf4ed07f9633a5368b947e66ae8`. Its tree matches
+implementation `d86e22b5240678e0344b94265001d1e532e386d0`.
+
+## AUTH-021 — Implement opaque session creation and persistence
+
+**Verified, awaiting merge.** The backend creates opaque sessions with
+digest-only persistence. All 493 tests and packed auth checks passed on
+Node 22 and 24. Completion becomes effective upon successful merge and
+verification of the story PR.

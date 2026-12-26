@@ -42,6 +42,7 @@ const modulesByEntry = {
     "password-hasher",
     "registration",
     "router",
+    "session",
   ],
   frontend: ["index"],
 };
@@ -349,7 +350,8 @@ try {
       "-e",
       `
       import assert from "node:assert/strict";
-      import { createArgon2idPasswordHasher, createAuthBackend, verifyPasswordLogin } from "@rittick/auth/backend";
+      import { createArgon2idPasswordHasher, createAuthBackend, createAuthenticatedSession, verifyPasswordLogin } from "@rittick/auth/backend";
+      import { hashOpaqueToken } from "@rittick/auth/core";
       const hasher = createArgon2idPasswordHasher();
       const result = await hasher.hash("synthetic");
       assert.equal(result.ok, true);
@@ -393,6 +395,42 @@ try {
         await verifyPasswordLogin(backend, context, { ...input, password: "different" }),
         await verifyPasswordLogin(backend, context, { ...input, email: "Other@example.test" }),
       );
+
+      const writes = [];
+      const sessionBackend = await createAuthBackend({
+        env: { AUTH_REGISTRATION_MODE: "email-only", AUTH_TRUSTED_ORIGINS: "https://example.test" },
+        expectedSchemaVersion: "1",
+        dependencies: {
+          passwordHasher: hasher,
+          persistence: {
+            async checkCompatibility() { return { ok: true, value: undefined }; },
+            repositoriesFor() { throw new Error("Expected a transaction-scoped lookup"); },
+            async transaction(context, work) {
+              assert.deepEqual(context, { realmId, operationId: "fixture-session" });
+              return work({
+                repositories: { async findUser(id) {
+                  assert.equal(id, userId);
+                  return { ok: true, value: { realmId, userId, status: "active" } };
+                } },
+                commands: { async createSession(session) {
+                  writes.push(session);
+                  return { ok: true, value: undefined };
+                } },
+              });
+            },
+          },
+        },
+      });
+      const issued = await createAuthenticatedSession(sessionBackend, {
+        realmId, operationId: "fixture-session",
+        authorize: async () => ({ realmId, userId, authorizationVersion: 3 }),
+      });
+      assert.equal(issued.ok, true);
+      assert.equal(issued.value.token.length, 64);
+      assert.deepEqual(writes, [{
+        ...issued.value.metadata, userId, authorizationVersion: 3,
+        tokenHash: await hashOpaqueToken(issued.value.token),
+      }]);
     `,
     ],
     scratch,

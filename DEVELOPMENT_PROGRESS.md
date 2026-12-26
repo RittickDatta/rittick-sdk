@@ -4457,11 +4457,13 @@ visual and release suites were outside this story's local verification.
 
 ## AUTH-020 — Implement login and credential verification
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `83/rittick-sdk/auth/implement-login-and-credential-verification` starts
 from verified AUTH-019 merge `45b99a1b540c723830f3e867eb8d5694c39b2ef8`.
-Reconciliation brings original story completion to 81 of 195. Completion
-becomes effective upon successful merge and verification of the story PR.
+Reconciliation brought original story completion to 81 of 195.
+[PR #94](https://github.com/RittickDatta/rittick-sdk/pull/94) merged at
+`59feac1df19cbcf4ed07f9633a5368b947e66ae8`. Its tree matches implementation
+`d86e22b5240678e0344b94265001d1e532e386d0`.
 
 The backend exposes password first-factor verification for trusted host
 handlers. It normalizes one login identifier, applies host admission, reads
@@ -4490,3 +4492,40 @@ HTTP integration, MFA and session issuance require their own verification.
 Reproduce failures with `npm test -- --project auth packages/auth/test/login.test.ts`
 or `npm run check:auth-package`. If a deployment fails, disable its host login
 handler while restoring the compatible repository and dummy hash.
+
+## AUTH-021 — Implement opaque session creation and persistence
+
+**Verified, awaiting merge.** Branch
+`84/rittick-sdk/auth/implement-opaque-session-creation-and-persistence`
+starts from verified AUTH-020 merge `59feac1df19cbcf4ed07f9633a5368b947e66ae8`.
+Reconciliation brings original story completion to 82 of 195. Completion
+becomes effective upon successful merge and verification of the story PR.
+
+The backend issues fresh opaque session bearers using the existing token and
+deadline utilities. The host revalidates authentication inside the session
+transaction. The backend checks the current realm and active user before
+writing the digest, timestamps and authorization version. The adapter
+acknowledges the exact session after durable commit. No dependencies changed.
+
+- `npm run test:coverage` passed 493 tests across 60 files and configured
+  thresholds on Node 24.16.0. Node 22.13.0 passed with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22-auth021`.
+  Tests exercise fresh token issuance, digest-only writes, normal and
+  remember-me deadlines, current account and authorization checks, delayed
+  commit, replay and uncertain outcomes, and expiry before commit.
+- Lint, formatting, workspace checks, typecheck, build and
+  `npm run check:package` passed on Node 24.16.0. Packed auth passed on
+  Node 22.13.0 using `node scripts/check-auth-package.mjs` with
+  `npm_execpath` set to npm's CLI. The packed fixture checks consistency
+  between the issued token and the digest written through the adapter.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 with existing Radix bundler warnings.
+
+The host supplies transaction-scoped factor revalidation. Adapter
+implementations own durable conflict handling and cross-instance revocation
+coordination. Real database concurrency, HTTP cookie and retrieval flows,
+plus the full visual and release suites are outside this story's local
+verification. Reproduce with `npm test -- --project auth packages/auth/test/session.test.ts`
+and `npm run check:auth-package`. On ambiguous commits, reconcile the
+operation ID in the adapter before retrying issuance. The caller receives
+no bearer for an unconfirmed write.

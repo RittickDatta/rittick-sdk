@@ -360,6 +360,19 @@ for the next authentication step. MFA, current-state checks during session
 issuance, cookies, and the public login handler belong to the corresponding
 workflows under ADR-003, ADR-004 and ADR-006.
 
+### Opaque session creation — AUTH-021
+
+`createAuthenticatedSession` generates a fresh 256-bit bearer and a separate
+session ID. It uses the parsed policy for idle, absolute and optional
+remember-me deadlines. The service passes only the SHA-256 bearer digest,
+authorization version and session record to the realm-scoped adapter.
+
+The host revalidates completed authentication and required factors in the
+session transaction. The backend checks the current account and the adapter
+preserves eligibility through commit under ADR-003 and ADR-004. The bearer
+is returned only after the adapter acknowledges the exact, unexpired session.
+Cookie delivery, retrieval, renewal and revocation follow in their own workflows.
+
 ### CAPTCHA policy and provider contract — AUTH-CAPTCHA-001
 
 Core validates server-owned mode overrides and returns allow, challenge or

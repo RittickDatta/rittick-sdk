@@ -130,7 +130,13 @@ export interface AuthAtomicCommands {
   /** Compare the bound digest, enforce deadlines and attempts, and consume at most once. */
   consumeChallenge(input: ChallengeAttempt): Promise<PersistenceResult<"consumed" | "rejected">>;
 
-  /** Session creation and replacement must coordinate with concurrent account-wide revocation. */
+  /**
+   * Persist the exact session in the transaction realm. Preserve current
+   * authentication and authorization state through commit, coordinating with
+   * concurrent credential changes, account changes and account-wide revocation.
+   * Enforce unique session IDs and token hashes. A replay with a different
+   * session ID or token hash must fail instead of acknowledging another write.
+   */
   createSession(session: Omit<Session, "realmId">): Promise<PersistenceResult<void>>;
 
   /** Atomically invalidate the expected token and establish its replacement. */
