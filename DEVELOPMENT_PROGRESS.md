@@ -4495,11 +4495,13 @@ handler while restoring the compatible repository and dummy hash.
 
 ## AUTH-021 — Implement opaque session creation and persistence
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `84/rittick-sdk/auth/implement-opaque-session-creation-and-persistence`
 starts from verified AUTH-020 merge `59feac1df19cbcf4ed07f9633a5368b947e66ae8`.
-Reconciliation brings original story completion to 82 of 195. Completion
-becomes effective upon successful merge and verification of the story PR.
+Reconciliation brought original story completion to 82 of 195.
+[PR #95](https://github.com/RittickDatta/rittick-sdk/pull/95) merged at
+`d204669336c0e13eeac898804a8eb28314514bd5`. Its tree matches implementation
+`32dd676ec1c3a85dcf33e640655d665e0fb579a6`.
 
 The backend issues fresh opaque session bearers using the existing token and
 deadline utilities. The host revalidates authentication inside the session
@@ -4529,3 +4531,45 @@ verification. Reproduce with `npm test -- --project auth packages/auth/test/sess
 and `npm run check:auth-package`. On ambiguous commits, reconcile the
 operation ID in the adapter before retrying issuance. The caller receives
 no bearer for an unconfirmed write.
+
+## AUTH-022 — Implement secure HttpOnly cookie handling
+
+**Verified, awaiting merge.** Branch
+`85/rittick-sdk/auth/implement-secure-httponly-cookie-handling` starts from
+verified AUTH-021 merge `d204669336c0e13eeac898804a8eb28314514bd5`.
+Reconciliation brings original story completion to 83 of 195. Completion
+becomes effective upon successful merge and verification of the story PR.
+
+The Express helpers set and clear the host-only session cookie using parsed
+configuration, enforce transport policy, and accept only one canonical
+bearer on read. Session issuance carries its remember-me election into cookie
+handling without persisting the bearer or changing the session record.
+No dependencies changed.
+
+Cookie set and clear use matching host-only attributes. Ordinary cookies
+use the browser session lifetime, and remember-me cookies are bounded by
+the session's absolute deadline. HTTPS transport follows Express's trusted
+proxy configuration. Local HTTP requires an explicit development
+configuration, the localhost hostname and a loopback connection.
+
+- `npm run test:coverage` passed 514 tests across 61 files and configured
+  thresholds on Node 24.16.0. Node 22.13.0 passed with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22-auth022`.
+  Tests cover production attributes, persistent vs. browser-session cookies,
+  localhost restrictions, expired sessions and duplicate or malformed
+  request cookies.
+- Lint, formatting, workspace checks, typecheck, build and
+  `npm run check:package` passed on Node 24.16.0. Packed auth passed on
+  Node 22.13.0 using `node scripts/check-auth-package.mjs` with
+  `npm_execpath` set to npm's CLI. The packed Express server verifies
+  rejected spoofed HTTPS, trusted proxy HTTPS, and matching set and clear
+  attributes on the wire.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 with existing Radix bundler warnings.
+
+Reproduce with `npm test -- --project auth packages/auth/test/session-cookie.test.ts`
+and `npm run check:auth-package`. If issuance fails behind TLS termination,
+check the trusted proxy configuration before retrying. Clearing the browser
+cookie leaves server-side revocation to the logout workflow. Multi-origin
+browser login, database-backed lookup and CSRF flows are outside this
+story's local verification, along with the full visual and release suites.

@@ -371,7 +371,20 @@ The host revalidates completed authentication and required factors in the
 session transaction. The backend checks the current account and the adapter
 preserves eligibility through commit under ADR-003 and ADR-004. The bearer
 is returned only after the adapter acknowledges the exact, unexpired session.
-Cookie delivery, retrieval, renewal and revocation follow in their own workflows.
+
+### Session cookies — AUTH-022
+
+The backend's Express helpers set, read and clear the configured session cookie.
+Production uses a Secure, HttpOnly, host-only `__Host-rittick.sid` cookie with
+root path and configured SameSite policy. Express determines HTTPS using the
+host's transport and trusted proxy settings. Explicit localhost development
+uses the separate `rittick.sid` cookie only for HTTP requests from loopback to
+localhost.
+
+Ordinary cookies expire with the browser session. Remember-me cookies expire
+no later than the committed absolute session deadline. Reads accept one
+canonical bearer from the configured cookie. Session retrieval, renewal,
+revocation and request-level CSRF enforcement are separate workflows.
 
 ### CAPTCHA policy and provider contract — AUTH-CAPTCHA-001
 
