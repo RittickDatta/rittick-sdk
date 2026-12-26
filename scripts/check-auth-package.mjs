@@ -45,6 +45,7 @@ const modulesByEntry = {
     "session",
     "session-authentication",
     "session-cookie",
+    "session-revocation",
   ],
   frontend: ["index"],
 };
@@ -278,7 +279,7 @@ try {
       import assert from "node:assert/strict";
       import { once } from "node:events";
       import express from "express";
-      import { clearSessionCookie, createArgon2idPasswordHasher, createAuthBackend, createAuthRouter,
+      import { clearSessionCookie, createArgon2idPasswordHasher, createAuthBackend, createAuthRouter, createLogoutHandler,
         parseAuthEnvironment, readSessionCookie, registerAccount, requireAuthenticatedSession,
         setSessionCookie } from "@rittick/auth/backend";
       import { hashOpaqueToken } from "@rittick/auth/core";
@@ -323,6 +324,15 @@ try {
                 return { ok: true, value: { realmId, userId, status: "active" } };
               },
             },
+            commands: {
+              async revokeSession(input) {
+                assert.equal(input.userId, userId);
+                assert.equal(input.sessionId, "fixture");
+                assert.equal(input.expectedTokenHash, tokenHash);
+                revokedAt = input.now;
+                return { ok: true, value: undefined };
+              },
+            },
           });
         },
       };
@@ -351,6 +361,12 @@ try {
         assert.deepEqual(Object.keys(session).sort(), ["authorizationVersion", "metadata", "realmId", "userId"]);
         response.json({ userId: session.userId });
       });
+      app.post("/cookie/logout", createLogoutHandler(backend, {
+        resolveRealm: () => realmId,
+        readAuthorizationVersion: async () => 2,
+        authorizeRequest: (request, session) => request.get("origin") === "https://example.test" &&
+          request.get("x-fixture-csrf") === session.metadata.sessionId,
+      }));
       app.get("/cookie/set", (_request, response) => {
         const now = Date.now();
         const issued = setSessionCookie(response, config, {
@@ -394,7 +410,18 @@ try {
         assert.equal(protectedRoute.status, 200);
         assert.equal(protectedRoute.headers.get("cache-control"), "no-store");
         assert.deepEqual(await protectedRoute.json(), { userId });
-        revokedAt = Date.now();
+        const postLogout = (headers) => fetch(origin + "/cookie/logout", {
+          method: "POST", headers: { ...proxyHeaders, cookie: pair, ...headers },
+          signal: AbortSignal.timeout(5000),
+        });
+        const unguarded = await postLogout({ origin: "https://example.test" });
+        assert.equal(unguarded.status, 403);
+        assert.equal(unguarded.headers.get("set-cookie"), null);
+        assert.equal(revokedAt, null);
+        const logout = await postLogout({ origin: "https://example.test", "x-fixture-csrf": "fixture" });
+        assert.equal(logout.status, 204);
+        assert.match(logout.headers.get("set-cookie"), /^__Host-rittick.sid=;/);
+        assert.ok(revokedAt !== null);
         const denied = await requestCookie("protected", { ...proxyHeaders, cookie: pair });
         assert.equal(denied.status, 401);
         assert.match(denied.headers.get("set-cookie"), /^__Host-rittick.sid=;/);

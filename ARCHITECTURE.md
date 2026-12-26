@@ -402,6 +402,22 @@ The host applies route-specific authorization, protects unsafe browser
 requests with origin and CSRF checks, and rechecks authority in the
 transaction for privileged writes.
 
+### Logout and revocation — AUTH-024
+
+The backend revalidates the acting session in the transaction that revokes
+the current session, a specified owned device, or all sessions for the
+account in the current realm. A device lookup must match the realm, owner,
+and session ID. Single-session revocation also binds the expected digest,
+so a concurrent rotation cannot revoke a replacement through a stale
+reference. The adapter preserves authorization through commit, coordinates
+revocation with issuance, renewal and rotation, and persists authoritative
+audit evidence atomically.
+
+The Express logout handler accepts POST and requires the host's trusted
+origin and session-bound CSRF check before revoking anything. It clears the
+cookie and returns 204 after durable revocation. A failed or uncertain
+transaction returns 503 so the host can reconcile the outcome.
+
 ### CAPTCHA policy and provider contract — AUTH-CAPTCHA-001
 
 Core validates server-owned mode overrides and returns allow, challenge or

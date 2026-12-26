@@ -4578,11 +4578,13 @@ story's local verification, along with the full visual and release suites.
 
 ## AUTH-023 — Implement session retrieval and authentication middleware
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `86/rittick-sdk/auth/implement-session-retrieval-and-authentication-middleware`
 starts from verified AUTH-022 merge `f9e12565780fdea2a5ce189ce59423c0500c5925`.
-Reconciliation brings original story completion to 84 of 195. Completion
-becomes effective upon successful merge and verification of the story PR.
+Reconciliation brought original story completion to 84 of 195.
+[PR #97](https://github.com/RittickDatta/rittick-sdk/pull/97) merged at
+`2ff3c6c94f0a300eda43217eacc1b0c96dade0da`. Its tree matches implementation
+`a913ef23046be9d9c6eb5e92559a6e6e1a8fc48c`.
 
 The backend retrieves a session by bearer digest in a realm-scoped
 transaction. It checks revocation, both deadlines, the active account,
@@ -4613,3 +4615,40 @@ adapter and the current-version reader before restoring protected traffic.
 The packed fixture uses an in-memory adapter. Real database concurrency,
 multi-origin browser flows, the full visual suite, and release verification
 remain outside this story's local checks.
+
+## AUTH-024 — Implement logout and session revocation
+
+**Verified, awaiting merge.** Branch
+`87/rittick-sdk/auth/implement-logout-and-session-revocation` starts from
+verified AUTH-023 merge `2ff3c6c94f0a300eda43217eacc1b0c96dade0da`.
+Reconciliation brings original story completion to 85 of 195. Completion
+becomes effective upon successful merge and verification of the story PR.
+
+The backend revalidates the acting session inside the revocation
+transaction and invokes the existing atomic commands for current-session,
+owned-device and account-wide revocation. Owned-device lookup is an
+optional adapter capability. The Express POST handler requires a
+host-supplied origin and CSRF guard and clears the cookie after durable
+commit. No dependencies changed.
+
+- `npm run test:coverage` passed 552 tests across 63 files and configured
+  thresholds on Node 24.16.0. Node 22.13.0 passed with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22-auth024`.
+  The 13 added cases cover all three revocation targets, exact ownership
+  checks, stale and expired acting sessions, guard rejection, command
+  conflicts and delayed or uncertain commit outcomes.
+- Lint, formatting, workspace checks, typecheck, build and
+  `npm run check:package` passed on Node 24.16.0. Packed auth passed on
+  Node 22.13.0 using `node scripts/check-auth-package.mjs` with
+  `npm_execpath` set to npm's CLI. The Express fixture verifies guard
+  rejection, cookie expiry after successful logout and denial on reuse.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 with existing Radix bundler warnings.
+
+Reproduce with
+`npm test -- --project auth packages/auth/test/session-revocation.test.ts`
+or `npm run check:auth-package`. Reconcile an uncertain commit against the
+adapter's operation record. The packed fixture uses in-memory persistence.
+Database isolation, production audit storage, cross-instance concurrency,
+multi-origin browser authentication, the full visual suite and release
+verification were outside this story's local checks.
