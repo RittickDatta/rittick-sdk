@@ -4414,11 +4414,13 @@ registration handler while restoring the compatible adapter.
 
 ## AUTH-019 — Implement secure password hashing with Argon2id
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `82/rittick-sdk/auth/implement-secure-password-hashing-with-argon2id`
 starts from verified AUTH-018 merge `ff7db91173e216fe1e7924b939bbb6d1eb1d9572`.
-Reconciliation brings original story completion to 80 of 195. Completion
-becomes effective upon successful merge and verification of the story PR.
+Reconciliation brought original story completion to 80 of 195.
+[PR #93](https://github.com/RittickDatta/rittick-sdk/pull/93) merged at
+`45b99a1b540c723830f3e867eb8d5694c39b2ef8`. Its tree matches implementation
+`fcbb1d96868c52f0d2b267dbb15c5db42c7bc7ed`.
 
 The backend exports an injectable Argon2id password hasher using
 `@node-rs/argon2@2.2.2` as a pinned optional peer and development dependency.
@@ -4452,3 +4454,39 @@ password operations. Deployments with credentials from another profile
 must retain their existing verification provider during migration.
 Native execution was verified on Windows x64. Other platforms and the full
 visual and release suites were outside this story's local verification.
+
+## AUTH-020 — Implement login and credential verification
+
+**Verified, awaiting merge.** Branch
+`83/rittick-sdk/auth/implement-login-and-credential-verification` starts
+from verified AUTH-019 merge `45b99a1b540c723830f3e867eb8d5694c39b2ef8`.
+Reconciliation brings original story completion to 81 of 195. Completion
+becomes effective upon successful merge and verification of the story PR.
+
+The backend exposes password first-factor verification for trusted host
+handlers. It normalizes one login identifier, applies host admission, reads
+the realm-scoped owner and credential snapshot, and verifies the password for
+an active account with a verified matching contact. Ineligible credentials use
+host-supplied dummy verification and a generic denial. No dependencies changed.
+
+- `npm run test:coverage` passed 479 tests across 59 files and configured
+  thresholds on Node 24.16.0. The same suite and gates passed on Node 22.13.0
+  with `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22-auth020`.
+  The new tests cover email and phone normalization, realm and owner
+  binding, all non-active states, unverified contacts, admission failures
+  and persistence or hasher failures.
+- Lint, formatting, workspace checks, typecheck, build and
+  `npm run check:package` passed on Node 24.16.0. Packed auth passed on
+  Node 22.13.0 using `node scripts/check-auth-package.mjs` with
+  `npm_execpath` set to npm's CLI. The packed fixture verifies the password
+  login service with the real Argon2id provider and compares the denial
+  from unknown accounts and wrong passwords.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 with existing Radix bundler warnings.
+
+The host owns admission and public responses. The dummy verification covers
+comparable hash work. End-to-end timing, real database consistency, public
+HTTP integration, MFA and session issuance require their own verification.
+Reproduce failures with `npm test -- --project auth packages/auth/test/login.test.ts`
+or `npm run check:auth-package`. If a deployment fails, disable its host login
+handler while restoring the compatible repository and dummy hash.

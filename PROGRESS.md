@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **80**
+- Completed: **81**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **113**
-- Overall completion: **41.03%**
+- Planned: **112**
+- Overall completion: **41.54%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-018 — Implement user registration and account creation**
+- Last completed story: **AUTH-019 — Implement secure password hashing with Argon2id**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-019 is verified and awaiting merge.
+- AUTH-020 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1233,6 +1233,15 @@ All 447 tests and packed auth checks passed on Node 22 and 24.
 
 ## AUTH-019 — Implement secure password hashing with Argon2id
 
-**Verified, awaiting merge.** The backend provides an injectable Argon2id
-password hasher. All 452 tests and packed auth checks passed on Node 22 and 24. Completion becomes effective upon successful merge and verification
-of the story PR.
+**Completed.** The backend provides an injectable Argon2id password hasher.
+All 452 tests and packed auth checks passed on Node 22 and 24.
+[PR #93](https://github.com/RittickDatta/rittick-sdk/pull/93) merged at
+`45b99a1b540c723830f3e867eb8d5694c39b2ef8`. Its tree matches implementation
+`fcbb1d96868c52f0d2b267dbb15c5db42c7bc7ed`.
+
+## AUTH-020 — Implement login and credential verification
+
+**Verified, awaiting merge.** The backend verifies password credentials
+for active accounts with a verified login identifier. All 479 tests and
+packed auth checks passed on Node 22 and 24. Completion becomes effective
+upon successful merge and verification of the story PR.

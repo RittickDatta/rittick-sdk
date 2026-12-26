@@ -345,6 +345,21 @@ commit, activation, sessions and privilege assignment are separate workflows
 under ADR-002, ADR-004, ADR-005 and ADR-006. Hosting public registration
 requires ADR-003 and ADR-007 admission controls.
 
+### Password login verification — AUTH-020
+
+`verifyPasswordLogin` normalizes one email or phone login key and requires
+the host's pre-authentication controls to allow the attempt. The optional
+`findPasswordLogin` repository method reads the committed owner, matched
+contact, account status and password credential from one realm-scoped
+snapshot. The verifier checks the realm, account and contact bindings and
+requires an active account and a verified contact.
+
+The backend uses the configured hasher and a host-supplied dummy hash for
+missing or ineligible credentials. The result supplies server-side identity
+for the next authentication step. MFA, current-state checks during session
+issuance, cookies, and the public login handler belong to the corresponding
+workflows under ADR-003, ADR-004 and ADR-006.
+
 ### CAPTCHA policy and provider contract — AUTH-CAPTCHA-001
 
 Core validates server-owned mode overrides and returns allow, challenge or

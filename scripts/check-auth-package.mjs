@@ -34,7 +34,15 @@ const modulesByEntry = {
     "tokens",
     "validation",
   ],
-  backend: ["index", "backend", "environment", "password-hasher", "registration", "router"],
+  backend: [
+    "index",
+    "backend",
+    "environment",
+    "login",
+    "password-hasher",
+    "registration",
+    "router",
+  ],
   frontend: ["index"],
 };
 const privatePaths = [
@@ -341,13 +349,50 @@ try {
       "-e",
       `
       import assert from "node:assert/strict";
-      import { createArgon2idPasswordHasher } from "@rittick/auth/backend";
+      import { createArgon2idPasswordHasher, createAuthBackend, verifyPasswordLogin } from "@rittick/auth/backend";
       const hasher = createArgon2idPasswordHasher();
       const result = await hasher.hash("synthetic");
       assert.equal(result.ok, true);
       assert.ok(result.value.startsWith("$argon2id$"));
       assert.deepEqual(await hasher.verify("synthetic", result.value), { ok: true, value: true });
       assert.deepEqual(await hasher.verify("different", result.value), { ok: true, value: false });
+      const dummy = await hasher.hash("unrelated fixture password");
+      assert.equal(dummy.ok, true);
+      const realmId = "fixture-realm";
+      const userId = "fixture-user";
+      const backend = await createAuthBackend({
+        env: { AUTH_REGISTRATION_MODE: "email-only", AUTH_TRUSTED_ORIGINS: "https://example.test" },
+        expectedSchemaVersion: "1",
+        dependencies: {
+          passwordHasher: hasher,
+          persistence: {
+            async checkCompatibility() { return { ok: true, value: undefined }; },
+            repositoriesFor(realm) {
+              assert.equal(realm, realmId);
+              return {
+                async findPasswordLogin(key) {
+                  if (key.normalizedValue !== "User@example.test") return { ok: true, value: null };
+                  return { ok: true, value: {
+                    account: { realmId, userId, status: "active" },
+                    identity: { ...key, realmId, userId, verification: { status: "verified", verifiedAt: 1 } },
+                    credential: { realmId, userId, passwordHash: result.value, updatedAt: 1 },
+                  } };
+                },
+              };
+            },
+            transaction() { throw new Error("Password verification must not write"); },
+          },
+        },
+      });
+      const context = { realmId, dummyPasswordHash: dummy.value, authorize: async () => "allow" };
+      const input = { email: "User@EXAMPLE.TEST", password: "synthetic" };
+      assert.deepEqual(await verifyPasswordLogin(backend, context, input), {
+        ok: true, value: { realmId, userId },
+      });
+      assert.deepEqual(
+        await verifyPasswordLogin(backend, context, { ...input, password: "different" }),
+        await verifyPasswordLogin(backend, context, { ...input, email: "Other@example.test" }),
+      );
     `,
     ],
     scratch,
