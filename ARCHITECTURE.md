@@ -383,8 +383,24 @@ localhost.
 
 Ordinary cookies expire with the browser session. Remember-me cookies expire
 no later than the committed absolute session deadline. Reads accept one
-canonical bearer from the configured cookie. Session retrieval, renewal,
-revocation and request-level CSRF enforcement are separate workflows.
+canonical bearer from the configured cookie.
+
+### Session retrieval — AUTH-023
+
+The backend authenticates each request against a consistent realm-scoped
+snapshot. It hashes the bearer, checks the returned session's digest and
+realm, enforces both deadlines and revocation, and checks the current active
+account and authorization version. The host reads the authorization version
+inside the transaction. The backend checks expiry again after the snapshot
+returns.
+
+The Express middleware reads the configured cookie and provides safe session
+metadata in `res.locals.authSession`. It rejects missing or invalid sessions
+with 401, clears a rejected canonical cookie, and returns 503 on dependency
+failure. Responses use `Cache-Control: no-store`. The lookup is read-only.
+The host applies route-specific authorization, protects unsafe browser
+requests with origin and CSRF checks, and rechecks authority in the
+transaction for privileged writes.
 
 ### CAPTCHA policy and provider contract — AUTH-CAPTCHA-001
 

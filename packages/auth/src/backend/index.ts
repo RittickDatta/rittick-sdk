@@ -8,6 +8,16 @@ export { createArgon2idPasswordHasher } from "./password-hasher.js";
 export { registerAccount } from "./registration.js";
 export type { RegistrationContext, RegistrationResult } from "./registration.js";
 export { createAuthRouter } from "./router.js";
+export {
+  requireAuthenticatedSession,
+  retrieveAuthenticatedSession,
+} from "./session-authentication.js";
+export type {
+  AuthenticatedSession,
+  SessionAuthenticationContext,
+  SessionAuthenticationResult,
+  SessionMiddlewareOptions,
+} from "./session-authentication.js";
 export { clearSessionCookie, readSessionCookie, setSessionCookie } from "./session-cookie.js";
 export { createAuthenticatedSession } from "./session.js";
 export type {
