@@ -34,7 +34,7 @@ const modulesByEntry = {
     "tokens",
     "validation",
   ],
-  backend: ["index", "environment", "router"],
+  backend: ["index", "backend", "environment", "router"],
   frontend: ["index"],
 };
 const privatePaths = [
@@ -265,7 +265,7 @@ try {
       import assert from "node:assert/strict";
       import { once } from "node:events";
       import express from "express";
-      import { createAuthRouter, parseAuthEnvironment } from "@rittick/auth/backend";
+      import { createAuthBackend, createAuthRouter, parseAuthEnvironment } from "@rittick/auth/backend";
 
       assert.equal(parseAuthEnvironment({
         AUTH_REGISTRATION_MODE: "both",
@@ -274,7 +274,26 @@ try {
       assert.throws(() => parseAuthEnvironment({ AUTH_REGISTRATION_MODE: "both" }), /AUTH_TRUSTED_ORIGINS/);
 
       const app = express();
-      const router = createAuthRouter();
+      const persistence = {
+        async checkCompatibility(version) {
+          assert.equal(version, "auth-v1");
+          return { ok: true, value: undefined };
+        },
+        repositoriesFor() { throw new Error("unexpected repository access"); },
+        transaction() { throw new Error("unexpected transaction"); },
+      };
+      const passwordHasher = {
+        hash() { throw new Error("unexpected hash"); },
+        verify() { throw new Error("unexpected verification"); },
+      };
+      const { config, dependencies, router } = await createAuthBackend({
+        env: { AUTH_REGISTRATION_MODE: "both", AUTH_TRUSTED_ORIGINS: "https://example.test" },
+        expectedSchemaVersion: "auth-v1",
+        dependencies: { persistence, passwordHasher },
+      });
+      assert.equal(config.policy.registrationMode, "both");
+      assert.equal(dependencies.persistence, persistence);
+      assert.equal(dependencies.passwordHasher, passwordHasher);
       router.get("/probe", (_request, response) => response.sendStatus(204));
       app.use("/auth", router);
       app.use("/other-auth", createAuthRouter());
@@ -356,9 +375,17 @@ try {
         otpInputSchema, registrationIdentifiersSchema, type AuthSchema, type RegistrationIdentifiersInput,
       } from "@rittick/auth/core";
       import express from "express";
-      import { createAuthRouter, parseAuthEnvironment, type AuthEnvironmentConfig } from "@rittick/auth/backend";
+      import { createAuthBackend, createAuthRouter, parseAuthEnvironment,
+        type AuthBackend, type AuthBackendDependencies, type AuthBackendOptions,
+        type AuthEnvironmentConfig } from "@rittick/auth/backend";
       const router: express.Router = createAuthRouter();
       express().use("/auth", router);
+      const mountBackend = async (options: AuthBackendOptions, dependencies: AuthBackendDependencies) => {
+        const backend: AuthBackend = await createAuthBackend({ ...options, dependencies });
+        express().use("/auth", backend.router);
+        return backend.config.policy.registrationMode;
+      };
+      void mountBackend;
 
       const policy: AuthConfig = parseAuthConfig({ registrationMode: "both" });
       const meetsRequirement: boolean = meetsRegistrationVerificationRequirement(

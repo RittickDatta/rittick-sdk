@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **77**
+- Completed: **78**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **116**
-- Overall completion: **39.49%**
+- Planned: **115**
+- Overall completion: **40.00%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-RBAC-004 — Define trusted role assignment and privilege escalation prevention**
+- Last completed story: **AUTH-016 — Implement Express adapter and authentication router factory**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-016 is verified and awaiting merge.
+- AUTH-017 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1208,7 +1208,15 @@ All 417 tests and packed auth checks passed on Node 22 and 24.
 
 ## AUTH-016 — Implement Express adapter and authentication router factory
 
-**Verified, awaiting merge.** The backend exports a mountable Express 5 router
-factory. All 418 tests and packed auth checks passed on Node 22 and 24.
-Completion becomes effective upon successful merge and verification of the
-story PR.
+**Completed.** The backend exports a mountable Express 5 router factory. All
+418 tests and packed auth checks passed on Node 22 and 24.
+[PR #90](https://github.com/RittickDatta/rittick-sdk/pull/90) merged at
+`304f1cedba4544eb037d9bbb57f7bd01f49b33c6`. Its tree matches implementation
+`c5aa4c4e52dc278df040e31072fbeb457f7dc7e1`.
+
+## AUTH-017 — Implement backend configuration and dependency injection
+
+**Verified, awaiting merge.** Backend composition validates configuration and
+requires storage compatibility before startup. All 431 tests and packed auth
+checks passed on Node 22 and 24. Completion becomes effective upon successful
+merge and verification of the story PR.

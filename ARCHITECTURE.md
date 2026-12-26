@@ -296,12 +296,25 @@ transactional enforcement have later stories.
 
 `@rittick/auth/backend` exports `createAuthRouter()`. Each call creates a
 fresh Express 5 router with an empty middleware stack. The host application
-owns the mount path and server lifecycle. Backend configuration and
-authentication endpoints follow in later stories.
+owns the mount path and server lifecycle. Authentication endpoints follow in
+the backend workflow stories.
 
 Express 5 is an optional package peer under ADR-001 and ADR-009. The backend
 subpath requires Express. Core and frontend load independently, including in
 clean installations that omit the peer.
+
+### Backend composition — AUTH-017
+
+`createAuthBackend` parses the host-supplied environment using AUTH-005 and
+combines the validated configuration with the host's `AuthPersistenceAdapter`
+and `PasswordHasher`. It creates a router only after the adapter confirms
+compatibility with the expected schema version under ADR-004. A failed check
+rejects startup with a message safe to log.
+
+Each backend owns its router and a frozen configuration snapshot. Adapter
+instances stay owned by the host and retain their identity. Application-specific
+schema validation and migration execution remain the adapter's and host's
+responsibilities, respectively.
 
 ### CAPTCHA policy and provider contract — AUTH-CAPTCHA-001
 

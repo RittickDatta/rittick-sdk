@@ -4303,12 +4303,14 @@ definitions are unavailable.
 
 ## AUTH-016 — Implement Express adapter and authentication router factory
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `79/rittick-sdk/auth/implement-express-adapter-and-authentication-router-factory`
 starts from the verified AUTH-RBAC-004 merge
 `ccb829be15295b66758363f9bc8fdc4205e260d8`. Reconciliation brings original
-story completion to 77 of 195. AUTH-016 completion becomes effective upon
-successful merge and verification of the story PR.
+story completion to 77 of 195.
+[PR #90](https://github.com/RittickDatta/rittick-sdk/pull/90) merged at
+`304f1cedba4544eb037d9bbb57f7bd01f49b33c6`. Its tree matches implementation
+`c5aa4c4e52dc278df040e31072fbeb457f7dc7e1`.
 
 The backend exports `createAuthRouter()` for mounting in an Express 5
 application. Each call returns an independent router with an empty middleware
@@ -4334,3 +4336,40 @@ outside this story's scope. Reproduce router and peer-resolution failures
 with `npm test -- --project auth` and `npm run check:auth-package` on the
 supported Node versions. If a deployment must roll back, revert the AUTH-016
 implementation and remove its router mount from the host.
+
+## AUTH-017 — Implement backend configuration and dependency injection
+
+**Verified, awaiting merge.** Branch
+`80/rittick-sdk/auth/implement-backend-configuration-and-dependency-injection`
+starts from verified AUTH-016 merge `304f1cedba4544eb037d9bbb57f7bd01f49b33c6`.
+Reconciliation brings original story completion to 78 of 195. AUTH-017
+completion becomes effective upon successful merge and verification of the
+story PR.
+
+`createAuthBackend` reuses the existing environment parser and router
+factory. It snapshots configuration, accepts host-owned persistence and
+password hashing adapters, and checks schema and transaction compatibility
+through the persistence contract before returning a router. No dependencies
+were added.
+
+- `npm run test:coverage` passed 431 tests across 56 files and coverage
+  thresholds on Node 24.16.0. The same suite and gates passed on Node 22.13.0
+  with `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22-final`.
+  The suite covers startup success, invalid configuration,
+  missing adapters, failed or malformed compatibility results, redacted
+  adapter failures, and per-instance configuration and dependency isolation.
+- Lint, formatting, workspace checks, typecheck, build and `npm run check:package`
+  passed on Node 24.16.0. The packed auth check passed on Node 22.13.0 using
+  `node scripts/check-auth-package.mjs` with `npm_execpath` set to npm's CLI.
+  The packed Express consumer initializes and mounts the public ESM backend.
+  It verifies NodeNext and Bundler declarations and prior router and peer isolation.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 with existing Radix bundler warnings.
+
+The host supplies the expected schema version and runs any required migrations.
+The compatibility check delegates to the supplied adapter. Real database
+compatibility and concurrency suites, endpoint security, and full visual and
+release suites were outside this startup story. Reproduce startup failures
+with `npm test -- --project auth` and `npm run check:auth-package`. For a
+failed compatibility check, verify the adapter deployment and schema version
+before starting the host.
