@@ -88,6 +88,7 @@ export type {
   AuthTransaction,
   ChallengeAttempt,
   IdentityVerification,
+  PendingRegistration,
   PersistenceErrorCode,
   PersistenceResult,
   RoleAssignment,

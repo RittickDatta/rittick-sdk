@@ -1,7 +1,9 @@
 import type { AuthorizationScope } from "./authorization-policy.js";
+import type { NormalizedIdentity } from "./identity.js";
 import type {
   AuthRealmId,
   PasswordCredential,
+  PasswordHash,
   RegistrationMode,
   Session,
   SessionId,
@@ -82,8 +84,25 @@ export interface AuthDeliveryIntent {
   readonly expiresAt: number;
 }
 
+/** Data for an unverified account and its bounded, non-owning claims. */
+export interface PendingRegistration {
+  readonly userId: UserId;
+  readonly identifiers: readonly NormalizedIdentity[];
+  readonly passwordHash: PasswordHash;
+  readonly createdAt: number;
+  readonly expiresAt: number;
+}
+
 /** Commands use the enclosing transaction's realm and commit boundary. Timestamps are epoch milliseconds. */
 export interface AuthAtomicCommands {
+  /**
+   * Commit the pending user, credential and unverified claims together. Use the
+   * transaction realm and operation ID. Replays cannot create a second account
+   * or extend claims. An already-owned identifier must produce the same success
+   * acknowledgement without creating an account or changing its owner.
+   * Pending claims never establish ownership or grant a session or role.
+   */
+  createPendingRegistration?(input: PendingRegistration): Promise<PersistenceResult<void>>;
   /**
    * Verify the bound claim, consume the challenge, and commit unique ownership with
    * activation or replacement. A rejected attempt may durably advance attempt counts.

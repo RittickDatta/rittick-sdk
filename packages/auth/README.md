@@ -82,6 +82,23 @@ if configuration is invalid, a required adapter is missing, or storage
 compatibility cannot be confirmed. The host runs any required migrations
 before startup. Each backend has an independent router and configuration.
 
+## Pending registration
+
+Call `registerAccount(backend, context, input)` from a server handler.
+Supply a trusted `realmId`, a server-generated `operationId` stable across
+retries, and an `authorize` callback that enforces origin, distributed rate
+limits, and the configured CAPTCHA policy before returning `"allow"`.
+The callback receives normalized contacts. Pass a trusted `phoneRegion`
+when accepting national-format phone numbers.
+
+The input contains `email` and/or `phone` according to registration mode,
+and a `password`. The adapter must implement the
+`createPendingRegistration` atomic command. It persists a pending account,
+unverified claims with a 24-hour deadline, and the password hash. Keep the
+same public acknowledgement for an already-owned identifier. The backend
+router remains available for mounting, and the host wires its own handler
+to the service.
+
 ## Configuration
 
 Call `parseAuthConfig` from `@rittick/auth/core` to validate policy values
