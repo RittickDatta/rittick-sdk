@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **78**
+- Completed: **79**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **115**
-- Overall completion: **40.00%**
+- Planned: **114**
+- Overall completion: **40.51%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-016 — Implement Express adapter and authentication router factory**
+- Last completed story: **AUTH-017 — Implement backend configuration and dependency injection**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-017 is verified and awaiting merge.
+- AUTH-018 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1216,7 +1216,15 @@ All 417 tests and packed auth checks passed on Node 22 and 24.
 
 ## AUTH-017 — Implement backend configuration and dependency injection
 
-**Verified, awaiting merge.** Backend composition validates configuration and
-requires storage compatibility before startup. All 431 tests and packed auth
-checks passed on Node 22 and 24. Completion becomes effective upon successful
-merge and verification of the story PR.
+**Completed.** Backend composition validates configuration and requires storage
+compatibility before startup. All 431 tests and packed auth checks passed on
+Node 22 and 24. [PR #91](https://github.com/RittickDatta/rittick-sdk/pull/91)
+merged at `2054b482477d92d52370dad3fd17681d15639fee`. Its tree matches
+implementation `a4c6cd7a04a1b2526de2b9e75723531852ba0d4a`.
+
+## AUTH-018 — Implement user registration and account creation
+
+**Verified, awaiting merge.** The backend provides pending account
+registration with host-supplied admission controls and atomic persistence.
+All 447 tests and packed auth checks passed on Node 22 and 24. Completion
+becomes effective upon successful merge and verification of the story PR.

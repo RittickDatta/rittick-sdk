@@ -316,6 +316,22 @@ instances stay owned by the host and retain their identity. Application-specific
 schema validation and migration execution remain the adapter's and host's
 responsibilities, respectively.
 
+### Pending registration — AUTH-018
+
+`registerAccount` is a server-side service for host handlers. It applies
+the configured identifier policy, normalizes contacts, requires an affirmative
+decision from host-provided origin and abuse controls, and hashes the password
+through the injected hasher. The host supplies a trusted realm and stable
+operation ID.
+
+The optional `createPendingRegistration` atomic command commits the pending
+account, credential hash and unverified claims together. Claims expire after
+24 hours. The adapter owns replay reconciliation and gives the same
+acknowledgement for an already-owned identifier. Verification, ownership
+commit, activation, sessions and privilege assignment are separate workflows
+under ADR-002, ADR-004, ADR-005 and ADR-006. Hosting public registration
+requires ADR-003 and ADR-007 admission controls.
+
 ### CAPTCHA policy and provider contract — AUTH-CAPTCHA-001
 
 Core validates server-owned mode overrides and returns allow, challenge or

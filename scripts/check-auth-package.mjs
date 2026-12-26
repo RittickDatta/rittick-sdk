@@ -34,7 +34,7 @@ const modulesByEntry = {
     "tokens",
     "validation",
   ],
-  backend: ["index", "backend", "environment", "router"],
+  backend: ["index", "backend", "environment", "registration", "router"],
   frontend: ["index"],
 };
 const privatePaths = [
@@ -265,7 +265,8 @@ try {
       import assert from "node:assert/strict";
       import { once } from "node:events";
       import express from "express";
-      import { createAuthBackend, createAuthRouter, parseAuthEnvironment } from "@rittick/auth/backend";
+      import { createAuthBackend, createAuthRouter, parseAuthEnvironment, registerAccount } from "@rittick/auth/backend";
+      assert.equal(typeof registerAccount, "function");
 
       assert.equal(parseAuthEnvironment({
         AUTH_REGISTRATION_MODE: "both",

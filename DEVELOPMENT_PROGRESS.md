@@ -4339,12 +4339,13 @@ implementation and remove its router mount from the host.
 
 ## AUTH-017 — Implement backend configuration and dependency injection
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `80/rittick-sdk/auth/implement-backend-configuration-and-dependency-injection`
 starts from verified AUTH-016 merge `304f1cedba4544eb037d9bbb57f7bd01f49b33c6`.
-Reconciliation brings original story completion to 78 of 195. AUTH-017
-completion becomes effective upon successful merge and verification of the
-story PR.
+Reconciliation brought original story completion to 78 of 195.
+[PR #91](https://github.com/RittickDatta/rittick-sdk/pull/91) merged at
+`2054b482477d92d52370dad3fd17681d15639fee`. Its tree matches implementation
+`a4c6cd7a04a1b2526de2b9e75723531852ba0d4a`.
 
 `createAuthBackend` reuses the existing environment parser and router
 factory. It snapshots configuration, accepts host-owned persistence and
@@ -4373,3 +4374,38 @@ release suites were outside this startup story. Reproduce startup failures
 with `npm test -- --project auth` and `npm run check:auth-package`. For a
 failed compatibility check, verify the adapter deployment and schema version
 before starting the host.
+
+## AUTH-018 — Implement user registration and account creation
+
+**Verified, awaiting merge.** Branch
+`81/rittick-sdk/auth/implement-user-registration-and-account-creation`
+starts from verified AUTH-017 merge `2054b482477d92d52370dad3fd17681d15639fee`.
+Reconciliation brings original story completion to 79 of 195. Completion
+becomes effective upon successful merge and verification of the story PR.
+
+The registration service checks the configured identifier combination and
+normalizes contacts. It requires host admission before hashing the password
+and submitting a pending account, credential hash and 24-hour claims to one
+atomic command. The server supplies the realm and operation ID. Adapters
+implement the optional command when using registration. No package
+dependencies changed.
+
+- `npm run test:coverage` passed 447 tests across 57 files and configured
+  thresholds on Node 24.16.0. Node 22.13.0 passed with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22-registration`.
+  The first concurrent Node 22 run lost its temporary coverage files when
+  the Node 24 run cleared the parent directory. The sequential rerun passed.
+- Lint, formatting, workspace checks, typecheck, build and
+  `npm run check:package` passed on Node 24.16.0. Packed auth passed on
+  Node 22.13.0 using `node scripts/check-auth-package.mjs` with
+  `npm_execpath` set to npm's CLI.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 with existing Radix bundler warnings.
+
+The host owns the HTTP handler and admission controls. The adapter owns
+durability, duplicate handling, expiry enforcement and retry reconciliation.
+Real database race tests, HTTP enumeration and abuse-control integration,
+OTP verification, and full visual and release suites were outside this
+service story. Reproduce with `npm test -- --project auth` and
+`npm run check:auth-package`. If deployment fails, disable the host
+registration handler while restoring the compatible adapter.
