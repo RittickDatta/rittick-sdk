@@ -6,7 +6,9 @@ import {
   type AuthRealmId,
   type AuthResult,
   type AuthTransaction,
+  type PersistenceResult,
   type SessionMetadata,
+  type TokenDigest,
   type UserId,
 } from "../core/index.js";
 import { isOpaqueToken } from "../core/tokens.js";
@@ -42,6 +44,55 @@ function failure(code: "authentication_failed" | "unavailable") {
   return { ok: false, error: { code } } as const;
 }
 
+/** Read current authority within the caller's transaction. */
+export async function readCurrentSession(
+  transaction: AuthTransaction,
+  tokenHash: TokenDigest,
+  { realmId, readAuthorizationVersion }: SessionAuthenticationContext,
+): Promise<PersistenceResult<AuthenticatedSession | null>> {
+  const { repositories } = transaction;
+  const lookup = await repositories.findSessionByTokenHash(tokenHash);
+  if (!lookup.ok) return lookup;
+
+  const session = lookup.value;
+  if (
+    session?.realmId !== realmId ||
+    !isOpaqueToken(session.tokenHash) ||
+    !timingSafeEqual(Buffer.from(session.tokenHash, "hex"), Buffer.from(tokenHash, "hex")) ||
+    !Number.isSafeInteger(session.authorizationVersion) ||
+    session.authorizationVersion < 0 ||
+    !isSessionTimeValid(session, Date.now())
+  ) {
+    return { ok: true, value: null };
+  }
+
+  const { userId, authorizationVersion } = session;
+  const account = await repositories.findUser(userId);
+  if (!account.ok) return account;
+  if (
+    account.value?.realmId !== realmId ||
+    account.value.userId !== userId ||
+    account.value.status !== "active" ||
+    (await readAuthorizationVersion(transaction, userId)) !== authorizationVersion
+  ) {
+    return { ok: true, value: null };
+  }
+
+  const { sessionId, createdAt, lastSeenAt, idleExpiresAt, absoluteExpiresAt, revokedAt } = session;
+  const metadata = Object.freeze({
+    sessionId,
+    createdAt,
+    lastSeenAt,
+    idleExpiresAt,
+    absoluteExpiresAt,
+    revokedAt,
+  });
+  return {
+    ok: true,
+    value: Object.freeze({ realmId, userId, authorizationVersion, metadata }),
+  };
+}
+
 /** Check the current session and account without changing either record. */
 export async function retrieveAuthenticatedSession(
   backend: AuthBackend,
@@ -50,54 +101,13 @@ export async function retrieveAuthenticatedSession(
 ): Promise<SessionAuthenticationResult> {
   if (!isOpaqueToken(token)) return failure("authentication_failed");
 
-  const { realmId, readAuthorizationVersion } = context;
+  const { realmId } = context;
   try {
     const tokenHash = await hashOpaqueToken(token);
     const result = await backend.dependencies.persistence.transaction<AuthenticatedSession | null>(
       { realmId, operationId: randomUUID() },
       async (transaction) => {
-        const { repositories } = transaction;
-        const lookup = await repositories.findSessionByTokenHash(tokenHash);
-        if (!lookup.ok) return lookup;
-
-        const session = lookup.value;
-        if (
-          session?.realmId !== realmId ||
-          !isOpaqueToken(session.tokenHash) ||
-          !timingSafeEqual(Buffer.from(session.tokenHash, "hex"), Buffer.from(tokenHash, "hex")) ||
-          !Number.isSafeInteger(session.authorizationVersion) ||
-          session.authorizationVersion < 0 ||
-          !isSessionTimeValid(session, Date.now())
-        ) {
-          return { ok: true, value: null };
-        }
-
-        const { userId, authorizationVersion } = session;
-        const account = await repositories.findUser(userId);
-        if (!account.ok) return account;
-        if (
-          account.value?.realmId !== realmId ||
-          account.value.userId !== userId ||
-          account.value.status !== "active" ||
-          (await readAuthorizationVersion(transaction, userId)) !== authorizationVersion
-        ) {
-          return { ok: true, value: null };
-        }
-
-        const { sessionId, createdAt, lastSeenAt, idleExpiresAt, absoluteExpiresAt, revokedAt } =
-          session;
-        const metadata = Object.freeze({
-          sessionId,
-          createdAt,
-          lastSeenAt,
-          idleExpiresAt,
-          absoluteExpiresAt,
-          revokedAt,
-        });
-        return {
-          ok: true,
-          value: Object.freeze({ realmId, userId, authorizationVersion, metadata }),
-        };
+        return readCurrentSession(transaction, tokenHash, context);
       },
     );
     if (!result.ok) return failure("unavailable");

@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **84**
+- Completed: **85**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **109**
-- Overall completion: **43.08%**
+- Planned: **108**
+- Overall completion: **43.59%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-022 — Implement secure HttpOnly cookie handling**
+- Last completed story: **AUTH-023 — Implement session retrieval and authentication middleware**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-023 is verified and awaiting merge.
+- AUTH-024 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1265,7 +1265,15 @@ implementation `0b291d7c7956c0e81631bfcc1dc14695579838dc`.
 
 ## AUTH-023 — Implement session retrieval and authentication middleware
 
-**Verified, awaiting merge.** The backend retrieves current sessions and
+**Completed.** The backend retrieves current sessions and
 provides Express authentication middleware. All 539 tests and packed auth
-checks passed on Node 22 and 24. Completion becomes effective upon
-successful merge and verification of the story PR.
+checks passed on Node 22 and 24. [PR #97](https://github.com/RittickDatta/rittick-sdk/pull/97)
+merged at `2ff3c6c94f0a300eda43217eacc1b0c96dade0da`. Its tree matches
+implementation `a913ef23046be9d9c6eb5e92559a6e6e1a8fc48c`.
+
+## AUTH-024 — Implement logout and session revocation
+
+**Verified, awaiting merge.** The backend supports guarded logout and
+atomic revocation for current, owned-device, and account-wide sessions.
+All 552 tests and packed auth checks passed on Node 22 and 24. Completion
+becomes effective upon successful merge and verification of the story PR.

@@ -391,6 +391,30 @@ requests with trusted-origin and session-bound CSRF checks. Recheck current
 authority inside transactions that perform security-critical writes. Session
 retrieval leaves the stored idle and absolute deadlines unchanged.
 
+## Logout and session revocation
+
+Mount `createLogoutHandler(backend, options)` on a POST route for current
+logout. Pass `"all"` as the third argument for account-wide logout. Supply
+the same realm and authorization-version callbacks used for authentication,
+plus `authorizeRequest(request, session)`. That callback must validate the
+trusted Origin and session-bound CSRF proof and return `true` only on
+success. It runs inside the persistence transaction and must avoid external
+side effects.
+
+The handler clears the configured session cookie after a durable commit and
+returns 204. It returns 401 for an unusable actor session, 403 for a rejected
+request guard, and 503 for failed or unresolved persistence. On an uncertain
+commit, use the adapter's operation record to reconcile the outcome. A retry
+after a successful commit can receive 401 because the actor is already
+revoked.
+
+For a device-management route, call `revokeAuthenticatedSessions` with
+`{ kind: "device", sessionId }`, the actor bearer, and a server-generated
+operation ID. The persistence adapter must provide `findOwnedSession`
+for this option. The service checks ownership in the transaction and leaves
+response and cookie handling to the caller. If the selected device is the
+current session, clear its cookie after success.
+
 ## CAPTCHA policy
 
 Call `parseCaptchaPolicy` with server-owned mode overrides. Registration

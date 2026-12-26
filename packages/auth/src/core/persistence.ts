@@ -51,6 +51,11 @@ export interface AuthRepositories {
   findUser(userId: UserId): Promise<PersistenceResult<User | null>>;
   findPasswordCredential(userId: UserId): Promise<PersistenceResult<PasswordCredential | null>>;
   findSessionByTokenHash(tokenHash: TokenDigest): Promise<PersistenceResult<Session | null>>;
+  /** Optional device lookup. Scope the read to the transaction realm and owner. */
+  findOwnedSession?(
+    userId: UserId,
+    sessionId: SessionId,
+  ): Promise<PersistenceResult<Session | null>>;
 }
 
 export interface TransactionContext {
@@ -156,9 +161,18 @@ export interface AuthAtomicCommands {
     },
   ): Promise<PersistenceResult<void>>;
 
+  /**
+   * Revoke the exact realm, owner, session and digest. Preserve the first
+   * revocation on replay. Coordinate with rotation and renewal and persist
+   * authoritative audit evidence in the same transaction.
+   */
   revokeSession(
     input: SessionReference & { readonly now: number },
   ): Promise<PersistenceResult<void>>;
+  /**
+   * Revoke all sessions for the owner in this realm. Coordinate with
+   * concurrent issuance, rotation and renewal and commit audit atomically.
+   */
   revokeAllSessions(userId: UserId, now: number): Promise<PersistenceResult<void>>;
 
   /**
@@ -188,6 +202,7 @@ export interface AuthPersistenceAdapter {
    * Use a single durable transaction for the callback's operations, authoritative audit
    * and outbox intent. Roll back on a failed result or exception. Report success only
    * after commit. Do not replay callbacks or perform external side effects inside them.
+   * When callback reads authorize a mutation, preserve that authority through commit.
    * Reconcile uncertain commits using operationId or return commit_uncertain.
    */
   transaction<Value>(

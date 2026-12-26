@@ -19,6 +19,13 @@ export type {
   SessionMiddlewareOptions,
 } from "./session-authentication.js";
 export { clearSessionCookie, readSessionCookie, setSessionCookie } from "./session-cookie.js";
+export { createLogoutHandler, revokeAuthenticatedSessions } from "./session-revocation.js";
+export type {
+  LogoutHandlerOptions,
+  SessionRevocationContext,
+  SessionRevocationResult,
+  SessionRevocationTarget,
+} from "./session-revocation.js";
 export { createAuthenticatedSession } from "./session.js";
 export type {
   CreatedSession,
