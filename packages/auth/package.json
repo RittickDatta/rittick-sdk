@@ -32,14 +32,19 @@
     "libphonenumber-js": "1.13.19"
   },
   "peerDependencies": {
+    "@node-rs/argon2": "2.2.2",
     "express": "^5.0.0"
   },
   "peerDependenciesMeta": {
     "express": {
       "optional": true
+    },
+    "@node-rs/argon2": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@node-rs/argon2": "2.2.2",
     "@types/express": "5.0.6",
     "express": "5.3.0"
   }

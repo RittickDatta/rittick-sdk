@@ -247,8 +247,18 @@ the password as supplied. Persist only the successful `hash` result as
 `PasswordCredential.passwordHash`. With `verify`, a successful result contains
 `true` for a match or `false` for a mismatch. Treat a failed result as an
 operational error and fail closed. Keep passwords, stored hashes and provider
-diagnostics out of logs and public responses. AUTH-019 supplies the Argon2id
-implementation.
+diagnostics out of logs and public responses.
+
+For the SDK provider, install `@node-rs/argon2@2.2.2` in the host application and
+pass `createArgon2idPasswordHasher()` from `@rittick/auth/backend` as the
+`passwordHasher` dependency. The optional native peer is loaded on first use.
+If it cannot load, the hasher returns `unavailable`.
+
+The hasher issues Argon2id v19 PHC strings with a 16-byte random salt and
+32-byte tag. Its fixed profile uses 19 MiB, two iterations and one lane,
+following an [OWASP password storage profile](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+Verification accepts this issued profile. If you have stored hashes from
+another profile, use the provider that owns those credentials during migration.
 
 ## Opaque bearer tokens
 

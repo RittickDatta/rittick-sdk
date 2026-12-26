@@ -4377,11 +4377,13 @@ before starting the host.
 
 ## AUTH-018 — Implement user registration and account creation
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `81/rittick-sdk/auth/implement-user-registration-and-account-creation`
 starts from verified AUTH-017 merge `2054b482477d92d52370dad3fd17681d15639fee`.
-Reconciliation brings original story completion to 79 of 195. Completion
-becomes effective upon successful merge and verification of the story PR.
+Reconciliation brought original story completion to 79 of 195.
+[PR #92](https://github.com/RittickDatta/rittick-sdk/pull/92) merged at
+`ff7db91173e216fe1e7924b939bbb6d1eb1d9572`. Its tree matches implementation
+`30f3de6a32635bd8aad7f6a9abea0b8d721a7f4f`.
 
 The registration service checks the configured identifier combination and
 normalizes contacts. It requires host admission before hashing the password
@@ -4409,3 +4411,44 @@ OTP verification, and full visual and release suites were outside this
 service story. Reproduce with `npm test -- --project auth` and
 `npm run check:auth-package`. If deployment fails, disable the host
 registration handler while restoring the compatible adapter.
+
+## AUTH-019 — Implement secure password hashing with Argon2id
+
+**Verified, awaiting merge.** Branch
+`82/rittick-sdk/auth/implement-secure-password-hashing-with-argon2id`
+starts from verified AUTH-018 merge `ff7db91173e216fe1e7924b939bbb6d1eb1d9572`.
+Reconciliation brings original story completion to 80 of 195. Completion
+becomes effective upon successful merge and verification of the story PR.
+
+The backend exports an injectable Argon2id password hasher using
+`@node-rs/argon2@2.2.2` as a pinned optional peer and development dependency.
+The issued PHC profile is v19 with 19 MiB, two passes, one lane, a random
+16-byte salt and a 32-byte tag. The verifier bounds work to that profile
+before calling the native binding. Malformed input and native failures
+return typed errors without provider diagnostics. The original
+`argon2@0.45.3` candidate crashed Node 22.13.0 on Windows during focused
+and packed checks and was replaced before commit.
+
+The auth workspace advisory check, `npm audit --workspace=@rittick/auth --json`,
+reported zero vulnerabilities for the final resolved dependencies.
+
+- `npm run test:coverage` passed 452 tests across 58 files and all configured
+  thresholds on Node 24.16.0. Node 22.13.0 passed with
+  `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22-auth019`.
+  Tests cover unique salts, matching and nonmatching inputs, malformed or
+  excessive-cost stored hashes, and redacted provider errors.
+- Lint, formatting, workspace checks, typecheck, build and
+  `npm run check:package` passed on Node 24.16.0. Packed auth passed on
+  Node 22.13.0 using `node scripts/check-auth-package.mjs` with
+  `npm_execpath` set to npm's CLI. The packed tests check native hashing
+  and verification as well as behavior without the optional peer.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration in Chromium 160.0.8195.19 with existing Radix bundler warnings.
+
+Use `npm test -- --project auth packages/auth/test/password-hasher.test.ts`
+and `npm run check:auth-package` to reproduce. If the provider cannot load,
+restore the supported native package for the deployment before accepting
+password operations. Deployments with credentials from another profile
+must retain their existing verification provider during migration.
+Native execution was verified on Windows x64. Other platforms and the full
+visual and release suites were outside this story's local verification.
