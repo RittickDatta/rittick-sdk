@@ -292,6 +292,17 @@ version change and authoritative audit entry commit together. Provisioning,
 revocation, role-edit authorization, last-administrator protections and
 transactional enforcement have later stories.
 
+### Express router factory — AUTH-016
+
+`@rittick/auth/backend` exports `createAuthRouter()`. Each call creates a
+fresh Express 5 router with an empty middleware stack. The host application
+owns the mount path and server lifecycle. Backend configuration and
+authentication endpoints follow in later stories.
+
+Express 5 is an optional package peer under ADR-001 and ADR-009. The backend
+subpath requires Express. Core and frontend load independently, including in
+clean installations that omit the peer.
+
 ### CAPTCHA policy and provider contract — AUTH-CAPTCHA-001
 
 Core validates server-owned mode overrides and returns allow, challenge or

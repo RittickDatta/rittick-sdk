@@ -34,7 +34,7 @@ const modulesByEntry = {
     "tokens",
     "validation",
   ],
-  backend: ["index", "environment"],
+  backend: ["index", "environment", "router"],
   frontend: ["index"],
 };
 const privatePaths = [
@@ -98,6 +98,8 @@ try {
     readFileSync(join(modules, "@rittick", "auth", "package.json"), "utf8"),
   );
   assert.equal(manifest.type, "module");
+  assert.equal(manifest.peerDependencies.express, "^5.0.0");
+  assert.equal(manifest.peerDependenciesMeta.express.optional, true);
   assert.deepEqual(
     manifest.exports,
     Object.fromEntries(
@@ -226,12 +228,6 @@ try {
       `
       import assert from "node:assert/strict";
       import { createRequire } from "node:module";
-      const { parseAuthEnvironment } = await import("@rittick/auth/backend");
-      assert.equal(parseAuthEnvironment({
-        AUTH_REGISTRATION_MODE: "both",
-        AUTH_TRUSTED_ORIGINS: "https://example.test",
-      }).cookie.name, "__Host-rittick.sid");
-      assert.throws(() => parseAuthEnvironment({ AUTH_REGISTRATION_MODE: "both" }), /AUTH_TRUSTED_ORIGINS/);
       assert.deepEqual(Object.keys(await import("@rittick/auth/frontend")), []);
       const require = createRequire(import.meta.url);
       for (const path of ${JSON.stringify(privatePaths)}) {
@@ -241,6 +237,63 @@ try {
         assert.throws(() => require("@rittick/auth/" + entry), { code: "ERR_PACKAGE_PATH_NOT_EXPORTED" });
       }
     `,
+    ],
+    scratch,
+  );
+
+  const { devDependencies } = JSON.parse(
+    readFileSync(join(workspace, "packages", "auth", "package.json"), "utf8"),
+  );
+  runNode(
+    [
+      npmCli,
+      "install",
+      "--prefer-offline",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      `express@${devDependencies.express}`,
+      `@types/express@${devDependencies["@types/express"]}`,
+    ],
+    scratch,
+  );
+  runNode(
+    [
+      "--input-type=module",
+      "-e",
+      `
+      import assert from "node:assert/strict";
+      import { once } from "node:events";
+      import express from "express";
+      import { createAuthRouter, parseAuthEnvironment } from "@rittick/auth/backend";
+
+      assert.equal(parseAuthEnvironment({
+        AUTH_REGISTRATION_MODE: "both",
+        AUTH_TRUSTED_ORIGINS: "https://example.test",
+      }).cookie.name, "__Host-rittick.sid");
+      assert.throws(() => parseAuthEnvironment({ AUTH_REGISTRATION_MODE: "both" }), /AUTH_TRUSTED_ORIGINS/);
+
+      const app = express();
+      const router = createAuthRouter();
+      router.get("/probe", (_request, response) => response.sendStatus(204));
+      app.use("/auth", router);
+      app.use("/other-auth", createAuthRouter());
+      app.get("/auth/fallback", (_request, response) => response.sendStatus(202));
+      const server = app.listen(0, "127.0.0.1");
+      try {
+        await once(server, "listening");
+        const origin = "http://127.0.0.1:" + server.address().port;
+        for (const [path, status] of [["/auth/probe", 204], ["/other-auth/probe", 404],
+          ["/probe", 404], ["/auth/fallback", 202]]) {
+          const response = await fetch(origin + path, { signal: AbortSignal.timeout(5000) });
+          assert.equal(response.status, status, path);
+          await response.arrayBuffer();
+        }
+      } finally {
+        await new Promise((resolve, reject) =>
+          server.close((error) => error ? reject(error) : resolve()));
+      }
+      `,
     ],
     scratch,
   );
@@ -302,7 +355,10 @@ try {
       import {
         otpInputSchema, registrationIdentifiersSchema, type AuthSchema, type RegistrationIdentifiersInput,
       } from "@rittick/auth/core";
-      import { parseAuthEnvironment, type AuthEnvironmentConfig } from "@rittick/auth/backend";
+      import express from "express";
+      import { createAuthRouter, parseAuthEnvironment, type AuthEnvironmentConfig } from "@rittick/auth/backend";
+      const router: express.Router = createAuthRouter();
+      express().use("/auth", router);
 
       const policy: AuthConfig = parseAuthConfig({ registrationMode: "both" });
       const meetsRequirement: boolean = meetsRegistrationVerificationRequirement(
