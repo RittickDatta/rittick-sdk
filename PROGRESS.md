@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **82**
+- Completed: **83**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **111**
-- Overall completion: **42.05%**
+- Planned: **110**
+- Overall completion: **42.56%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-020 — Implement login and credential verification**
+- Last completed story: **AUTH-021 — Implement opaque session creation and persistence**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-021 is verified and awaiting merge.
+- AUTH-022 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1249,7 +1249,15 @@ implementation `d86e22b5240678e0344b94265001d1e532e386d0`.
 
 ## AUTH-021 — Implement opaque session creation and persistence
 
-**Verified, awaiting merge.** The backend creates opaque sessions with
-digest-only persistence. All 493 tests and packed auth checks passed on
-Node 22 and 24. Completion becomes effective upon successful merge and
-verification of the story PR.
+**Completed.** The backend creates opaque sessions with digest-only
+persistence. All 493 tests and packed auth checks passed on Node 22 and 24.
+[PR #95](https://github.com/RittickDatta/rittick-sdk/pull/95) merged at
+`d204669336c0e13eeac898804a8eb28314514bd5`. Its tree matches implementation
+`32dd676ec1c3a85dcf33e640655d665e0fb579a6`.
+
+## AUTH-022 — Implement secure HttpOnly cookie handling
+
+**Verified, awaiting merge.** The backend sets, reads and clears secure
+HttpOnly session cookies. All 514 tests and packed auth checks passed
+on Node 22 and 24. Completion becomes effective upon successful merge
+and verification of the story PR.

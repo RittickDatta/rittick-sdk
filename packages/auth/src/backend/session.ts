@@ -36,6 +36,8 @@ export interface CreatedSession {
   /** Bearer secret for server-side cookie handling. Keep it out of logs and storage. */
   readonly token: RawToken;
   readonly metadata: SessionMetadata;
+  /** Present when issuance opted into the configured persistent session lifetime. */
+  readonly rememberMe?: true;
 }
 
 export type SessionCreationResult = AuthResult<
@@ -108,7 +110,7 @@ export async function createAuthenticatedSession(
     if (result.value !== sessionId || !isSessionTimeValid(metadata, Date.now())) {
       return failure("unavailable");
     }
-    return { ok: true, value: { token, metadata } };
+    return { ok: true, value: { token, metadata, ...(rememberMe && { rememberMe: true }) } };
   } catch {
     return failure("unavailable");
   }

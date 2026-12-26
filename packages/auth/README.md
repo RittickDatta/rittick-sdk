@@ -295,6 +295,26 @@ bearer for server-side cookie handling and separate safe metadata. Keep
 the bearer out of logs and response bodies. See the
 [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
 
+## Session cookies
+
+Pass the backend's parsed configuration to `setSessionCookie(response,
+backend.config, session)` after successful session creation. The helper
+returns whether it wrote the cookie. Ordinary sessions use a browser-session
+cookie. Remember-me issuance sets an expiry bounded by the session's
+absolute deadline. Production uses Secure, HttpOnly, host-only cookies with
+root path and the configured SameSite policy.
+
+Behind TLS termination, configure only explicitly trusted Express proxy
+hops so `request.secure` reflects the public connection. In explicit
+localhost development mode, the helper requires a loopback HTTP connection
+to the hostname `localhost`.
+
+`readSessionCookie(request, backend.config)` returns a canonical bearer or
+`undefined`. Use server-side session validation before granting access.
+`clearSessionCookie(response, backend.config)` expires the browser cookie.
+Use the session revocation workflow to invalidate a server-side session.
+See [MDN's Set-Cookie reference](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie).
+
 ## Opaque bearer tokens
 
 `generateOpaqueToken()` returns a bearer secret as 64 lowercase hexadecimal

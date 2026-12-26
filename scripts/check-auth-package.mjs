@@ -43,6 +43,7 @@ const modulesByEntry = {
     "registration",
     "router",
     "session",
+    "session-cookie",
   ],
   frontend: ["index"],
 };
@@ -276,7 +277,8 @@ try {
       import assert from "node:assert/strict";
       import { once } from "node:events";
       import express from "express";
-      import { createArgon2idPasswordHasher, createAuthBackend, createAuthRouter, parseAuthEnvironment, registerAccount } from "@rittick/auth/backend";
+      import { clearSessionCookie, createArgon2idPasswordHasher, createAuthBackend, createAuthRouter,
+        parseAuthEnvironment, readSessionCookie, registerAccount, setSessionCookie } from "@rittick/auth/backend";
       assert.equal(typeof registerAccount, "function");
       assert.deepEqual(await createArgon2idPasswordHasher().hash("synthetic"), {
         ok: false, error: { code: "unavailable" },
@@ -313,6 +315,21 @@ try {
       app.use("/auth", router);
       app.use("/other-auth", createAuthRouter());
       app.get("/auth/fallback", (_request, response) => response.sendStatus(202));
+      const token = "a".repeat(64);
+      app.get("/cookie/set", (_request, response) => {
+        const now = Date.now();
+        const issued = setSessionCookie(response, config, {
+          token, metadata: { sessionId: "fixture", createdAt: now, lastSeenAt: now,
+            idleExpiresAt: now + 20000, absoluteExpiresAt: now + 30000, revokedAt: null },
+        });
+        response.sendStatus(issued ? 204 : 400);
+      });
+      app.get("/cookie/read", (request, response) => {
+        response.sendStatus(readSessionCookie(request, config) === token ? 204 : 400);
+      });
+      app.get("/cookie/clear", (_request, response) => {
+        response.sendStatus(clearSessionCookie(response, config) ? 204 : 400);
+      });
       const server = app.listen(0, "127.0.0.1");
       try {
         await once(server, "listening");
@@ -323,6 +340,31 @@ try {
           assert.equal(response.status, status, path);
           await response.arrayBuffer();
         }
+        const proxyHeaders = { "x-forwarded-proto": "https" };
+        const requestCookie = (path, headers = proxyHeaders) =>
+          fetch(origin + "/cookie/" + path, { headers, signal: AbortSignal.timeout(5000) });
+        const untrusted = await requestCookie("set");
+        assert.equal(untrusted.status, 400);
+        assert.equal(untrusted.headers.get("set-cookie"), null);
+        await untrusted.arrayBuffer();
+        app.set("trust proxy", "loopback");
+
+        const issued = await requestCookie("set");
+        assert.equal(issued.status, 204);
+        const [pair, ...attrs] = issued.headers.get("set-cookie").split("; ");
+        assert.equal(pair, "__Host-rittick.sid=" + token);
+        assert.deepEqual(attrs.sort(), ["HttpOnly", "Path=/", "SameSite=Lax", "Secure"].sort());
+        assert.equal((await requestCookie("read", { ...proxyHeaders, cookie: pair })).status, 204);
+        const duplicate = await requestCookie("read", { ...proxyHeaders, cookie: pair + "; " + pair });
+        assert.equal(duplicate.status, 400);
+        await duplicate.arrayBuffer();
+        const cleared = await requestCookie("clear");
+        assert.equal(cleared.status, 204);
+        const [clearedPair, ...clearedAttrs] = cleared.headers.get("set-cookie").split("; ");
+        assert.equal(clearedPair, "__Host-rittick.sid=");
+        const expires = clearedAttrs.find((attribute) => attribute.startsWith("Expires="));
+        assert.ok(Date.parse(expires.slice("Expires=".length)) < Date.now());
+        assert.deepEqual(clearedAttrs.filter((attribute) => attribute !== expires).sort(), attrs);
       } finally {
         await new Promise((resolve, reject) =>
           server.close((error) => error ? reject(error) : resolve()));

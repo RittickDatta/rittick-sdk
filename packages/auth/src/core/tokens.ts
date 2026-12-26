@@ -13,11 +13,15 @@ export function generateOpaqueToken(): RawToken {
 
 /** Hash the canonical text of an opaque bearer token for storage or lookup. */
 export async function hashOpaqueToken(token: string): Promise<TokenDigest> {
-  if (typeof token !== "string" || token.length !== tokenBytes * 2 || /[^0-9a-f]/.test(token)) {
+  if (!isOpaqueToken(token)) {
     throw new TypeError("Invalid opaque token format");
   }
   const digest = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
   return encodeHex(new Uint8Array(digest)) as TokenDigest;
+}
+
+export function isOpaqueToken(value: unknown): value is RawToken {
+  return typeof value === "string" && value.length === tokenBytes * 2 && !/[^0-9a-f]/.test(value);
 }
 
 function isTimestamp(value: number): boolean {
