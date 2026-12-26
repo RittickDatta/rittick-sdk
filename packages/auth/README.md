@@ -370,6 +370,27 @@ responses. A satisfied decision covers the supplied snapshot. The recovery
 workflow still verifies factor freshness, consumes single-use evidence and
 finalizes mutations atomically with session revocation and required audit.
 
+## Protect Express routes
+
+Mount `requireAuthenticatedSession(backend, { resolveRealm, readAuthorizationVersion })`
+before a protected route handler. Resolve the realm from trusted application
+configuration or routing. Use the supplied transaction and user ID to read
+the current authorization version from the same database snapshot. Return
+`null` when there is no current version and throw when the read fails.
+
+The handler receives an `AuthenticatedSession` in `res.locals.authSession`.
+It contains the realm, account ID, authorization version and session
+metadata. The middleware sends an empty 401 for rejected sessions and an
+empty 503 for unavailable dependencies. It clears rejected canonical session
+cookies and keeps cookies on dependency failures so clients can retry.
+Use `retrieveAuthenticatedSession` for server-side callers with a bearer
+obtained through their own trusted request handling.
+
+Apply route authorization after authentication. Protect unsafe browser
+requests with trusted-origin and session-bound CSRF checks. Recheck current
+authority inside transactions that perform security-critical writes. Session
+retrieval leaves the stored idle and absolute deadlines unchanged.
+
 ## CAPTCHA policy
 
 Call `parseCaptchaPolicy` with server-owned mode overrides. Registration

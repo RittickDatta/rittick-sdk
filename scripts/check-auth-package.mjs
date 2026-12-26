@@ -43,6 +43,7 @@ const modulesByEntry = {
     "registration",
     "router",
     "session",
+    "session-authentication",
     "session-cookie",
   ],
   frontend: ["index"],
@@ -278,7 +279,9 @@ try {
       import { once } from "node:events";
       import express from "express";
       import { clearSessionCookie, createArgon2idPasswordHasher, createAuthBackend, createAuthRouter,
-        parseAuthEnvironment, readSessionCookie, registerAccount, setSessionCookie } from "@rittick/auth/backend";
+        parseAuthEnvironment, readSessionCookie, registerAccount, requireAuthenticatedSession,
+        setSessionCookie } from "@rittick/auth/backend";
+      import { hashOpaqueToken } from "@rittick/auth/core";
       assert.equal(typeof registerAccount, "function");
       assert.deepEqual(await createArgon2idPasswordHasher().hash("synthetic"), {
         ok: false, error: { code: "unavailable" },
@@ -291,23 +294,48 @@ try {
       assert.throws(() => parseAuthEnvironment({ AUTH_REGISTRATION_MODE: "both" }), /AUTH_TRUSTED_ORIGINS/);
 
       const app = express();
+      const token = "a".repeat(64);
+      const tokenHash = await hashOpaqueToken(token);
+      const realmId = "fixture-realm";
+      const userId = "fixture-user";
+      let revokedAt = null;
       const persistence = {
         async checkCompatibility(version) {
           assert.equal(version, "auth-v1");
           return { ok: true, value: undefined };
         },
         repositoriesFor() { throw new Error("unexpected repository access"); },
-        transaction() { throw new Error("unexpected transaction"); },
+        transaction(context, work) {
+          assert.equal(context.realmId, realmId);
+          return work({
+            repositories: {
+              async findSessionByTokenHash(digest) {
+                assert.equal(digest, tokenHash);
+                const now = Date.now();
+                return { ok: true, value: {
+                  realmId, userId, tokenHash, revokedAt, sessionId: "fixture",
+                  authorizationVersion: 2, createdAt: now, lastSeenAt: now,
+                  idleExpiresAt: now + 20000, absoluteExpiresAt: now + 30000,
+                } };
+              },
+              async findUser(id) {
+                assert.equal(id, userId);
+                return { ok: true, value: { realmId, userId, status: "active" } };
+              },
+            },
+          });
+        },
       };
       const passwordHasher = {
         hash() { throw new Error("unexpected hash"); },
         verify() { throw new Error("unexpected verification"); },
       };
-      const { config, dependencies, router } = await createAuthBackend({
+      const backend = await createAuthBackend({
         env: { AUTH_REGISTRATION_MODE: "both", AUTH_TRUSTED_ORIGINS: "https://example.test" },
         expectedSchemaVersion: "auth-v1",
         dependencies: { persistence, passwordHasher },
       });
+      const { config, dependencies, router } = backend;
       assert.equal(config.policy.registrationMode, "both");
       assert.equal(dependencies.persistence, persistence);
       assert.equal(dependencies.passwordHasher, passwordHasher);
@@ -315,7 +343,14 @@ try {
       app.use("/auth", router);
       app.use("/other-auth", createAuthRouter());
       app.get("/auth/fallback", (_request, response) => response.sendStatus(202));
-      const token = "a".repeat(64);
+      app.get("/cookie/protected", requireAuthenticatedSession(backend, {
+        resolveRealm: () => realmId,
+        readAuthorizationVersion: async () => 2,
+      }), (_request, response) => {
+        const session = response.locals.authSession;
+        assert.deepEqual(Object.keys(session).sort(), ["authorizationVersion", "metadata", "realmId", "userId"]);
+        response.json({ userId: session.userId });
+      });
       app.get("/cookie/set", (_request, response) => {
         const now = Date.now();
         const issued = setSessionCookie(response, config, {
@@ -355,6 +390,15 @@ try {
         assert.equal(pair, "__Host-rittick.sid=" + token);
         assert.deepEqual(attrs.sort(), ["HttpOnly", "Path=/", "SameSite=Lax", "Secure"].sort());
         assert.equal((await requestCookie("read", { ...proxyHeaders, cookie: pair })).status, 204);
+        const protectedRoute = await requestCookie("protected", { ...proxyHeaders, cookie: pair });
+        assert.equal(protectedRoute.status, 200);
+        assert.equal(protectedRoute.headers.get("cache-control"), "no-store");
+        assert.deepEqual(await protectedRoute.json(), { userId });
+        revokedAt = Date.now();
+        const denied = await requestCookie("protected", { ...proxyHeaders, cookie: pair });
+        assert.equal(denied.status, 401);
+        assert.match(denied.headers.get("set-cookie"), /^__Host-rittick.sid=;/);
+        assert.equal(await denied.text(), "");
         const duplicate = await requestCookie("read", { ...proxyHeaders, cookie: pair + "; " + pair });
         assert.equal(duplicate.status, 400);
         await duplicate.arrayBuffer();

@@ -3,24 +3,24 @@
 ## Roadmap baseline
 
 - Original master roadmap: **195 stories**; no story ID revisions.
-- Completed: **83**
+- Completed: **84**
 - Verified (awaiting completion): **1**
 - In progress: **1**
 - Blocked: **0**
-- Planned: **110**
-- Overall completion: **42.56%**
+- Planned: **109**
+- Overall completion: **43.08%**
 
 ## Current project status
 
 - Repository: https://github.com/RittickDatta/rittick-sdk
 - Default branch: `main`
 - Accepted ADRs: ADR-001 through ADR-011.
-- Last completed story: **AUTH-021 — Implement opaque session creation and persistence**
+- Last completed story: **AUTH-022 — Implement secure HttpOnly cookie handling**
 - Completed supplementary story: **UI-053A — Comprehensive visual-style refinement**.
 - UI-053 has shipped. Its manual release record remains outstanding under the
   approved ADR-010 and ADR-011 amendment. Original counts exclude this unresolved
   verification and exclude UI-053A throughout its lifecycle.
-- AUTH-022 is verified and awaiting merge.
+- AUTH-023 is verified and awaiting merge.
 
 ## Story summary
 
@@ -1257,7 +1257,15 @@ persistence. All 493 tests and packed auth checks passed on Node 22 and 24.
 
 ## AUTH-022 — Implement secure HttpOnly cookie handling
 
-**Verified, awaiting merge.** The backend sets, reads and clears secure
+**Completed.** The backend sets, reads and clears secure
 HttpOnly session cookies. All 514 tests and packed auth checks passed
-on Node 22 and 24. Completion becomes effective upon successful merge
-and verification of the story PR.
+on Node 22 and 24. [PR #96](https://github.com/RittickDatta/rittick-sdk/pull/96)
+merged at `f9e12565780fdea2a5ce189ce59423c0500c5925`. Its tree matches
+implementation `0b291d7c7956c0e81631bfcc1dc14695579838dc`.
+
+## AUTH-023 — Implement session retrieval and authentication middleware
+
+**Verified, awaiting merge.** The backend retrieves current sessions and
+provides Express authentication middleware. All 539 tests and packed auth
+checks passed on Node 22 and 24. Completion becomes effective upon
+successful merge and verification of the story PR.
