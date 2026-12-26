@@ -3,7 +3,7 @@
 This private npm workspace establishes the source boundaries for the independently versioned authentication package.
 
 - `src/core` holds portable authentication contracts and policies. It must stay independent of React, Express, Node-only APIs and database clients.
-- `src/backend` will integrate with Express 5 and application-owned persistence. It may depend on core.
+- `src/backend` provides Express 5 integration and will coordinate application-owned persistence. It may depend on core.
 - `src/frontend` will integrate with React 19 and compose `@rittick/ui`. It may depend on core and must stay independent of backend code.
 
 The private package provides ESM entry points at `@rittick/auth/core`,
@@ -43,6 +43,24 @@ for contact normalization.
 
 Core can be installed without React, Express, or a database driver. Consumers
 use the public ESM subpath. Internal modules and the package root are private.
+
+## Express integration
+
+Install Express 5 in the host application with `npm install express@5`.
+TypeScript consumers also need `npm install --save-dev @types/express@5`.
+Mount a fresh router at the application's chosen path.
+
+```js
+import express from "express";
+import { createAuthRouter } from "@rittick/auth/backend";
+
+const app = express();
+app.use("/auth", createAuthRouter());
+```
+
+The router starts with an empty middleware stack and passes requests through
+to the host application. Authentication endpoints arrive with the backend
+workflow stories.
 
 ## Configuration
 

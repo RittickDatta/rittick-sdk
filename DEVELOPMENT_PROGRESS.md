@@ -4264,11 +4264,13 @@ Reproduce model and package failures with `npm test -- --project auth` and
 
 ## AUTH-RBAC-004 — Define trusted role assignment and privilege escalation prevention
 
-**Verified, awaiting merge.** Branch
+**Completed.** Branch
 `78/rittick-sdk/auth/define-trusted-role-assignment-and-privilege-escalation-prevention`
 starts from verified AUTH-RBAC-003 merge
 `db776b97495c31c3dde5fbec2d48233b6ee6a24d`.
-Completion becomes effective upon successful merge and verification of the story PR.
+[PR #89](https://github.com/RittickDatta/rittick-sdk/pull/89) merged at
+`ccb829be15295b66758363f9bc8fdc4205e260d8`. Its tree matches implementation
+`9c83135f7c94969d237c216b334f039607a0e6a3`.
 
 Core adds `evaluateRoleAssignment`. Ordinary grants require active accounts in
 the same realm, an exact target scope and role, current memberships for
@@ -4298,3 +4300,37 @@ are later work. Full visual and release suites were outside this core policy
 story. Reproduce with `npm test -- --project auth` and
 `npm run check:auth-package`. Deny grants when current authority or approved role
 definitions are unavailable.
+
+## AUTH-016 — Implement Express adapter and authentication router factory
+
+**Verified, awaiting merge.** Branch
+`79/rittick-sdk/auth/implement-express-adapter-and-authentication-router-factory`
+starts from the verified AUTH-RBAC-004 merge
+`ccb829be15295b66758363f9bc8fdc4205e260d8`. Reconciliation brings original
+story completion to 77 of 195. AUTH-016 completion becomes effective upon
+successful merge and verification of the story PR.
+
+The backend exports `createAuthRouter()` for mounting in an Express 5
+application. Each call returns an independent router with an empty middleware
+stack. The host chooses the mount path. Express 5 is an optional peer, with
+Express 5.3.0 and `@types/express` 5.0.6 pinned for development.
+
+- `npm run test:coverage` passed 418 tests across 55 files and the configured
+  coverage gates on Node 24.16.0. Node 22.13.0 passed the same suite and gates
+  with `node node_modules/vitest/vitest.mjs run --coverage --coverage.reportsDirectory=coverage/node22`.
+- `npm run lint`, `npm run format:check`, `npm run check:workspace`,
+  `npm run typecheck`, `npm run build` and `npm run check:package` passed
+  on Node 24.16.0. The packed auth check also passed on Node 22.13.0 using
+  `node scripts/check-auth-package.mjs` with `npm_execpath` set to npm's CLI.
+  Packed checks verify Express mount paths, instance isolation, fallthrough,
+  native ESM, NodeNext and Bundler declarations, and peer-free core and frontend imports.
+- `npm run check:consumer` passed packed React TypeScript, SPA and SSR
+  hydration checks in Chromium 160.0.8195.19 with existing Radix bundler warnings.
+
+The router starts empty. Backend configuration and dependency injection
+follow in AUTH-017. Endpoint security and database integration suites apply
+as those workflows are implemented. The full visual and release suites were
+outside this story's scope. Reproduce router and peer-resolution failures
+with `npm test -- --project auth` and `npm run check:auth-package` on the
+supported Node versions. If a deployment must roll back, revert the AUTH-016
+implementation and remove its router mount from the host.

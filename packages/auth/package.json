@@ -30,5 +30,17 @@
   },
   "dependencies": {
     "libphonenumber-js": "1.13.19"
+  },
+  "peerDependencies": {
+    "express": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "express": "5.3.0"
   }
 }
