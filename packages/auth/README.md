@@ -260,6 +260,25 @@ following an [OWASP password storage profile](https://cheatsheetseries.owasp.org
 Verification accepts this issued profile. If you have stored hashes from
 another profile, use the provider that owns those credentials during migration.
 
+## Password login
+
+Call `verifyPasswordLogin(backend, context, input)` from a trusted server
+handler with exactly one `email` or `phone` and the submitted `password`.
+Supply a trusted `realmId`, an optional dialing `phoneRegion`, and an
+`authorize` callback that applies pre-authentication origin, CSRF, shared
+rate limits and the configured CAPTCHA policy. The persistence adapter
+implements `findPasswordLogin` on the selected realm's repositories.
+
+Generate `dummyPasswordHash` once with the same hasher and cost profile as
+the stored credentials, using an unrelated random password. Absent and
+ineligible accounts go through dummy verification. Use consistent public
+responses for account-dependent failures and keep lookup and provider
+details server-side. See the [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html).
+
+Success returns the realm and user identifiers for the next server-side
+authentication step. Complete any required MFA and check current account,
+identifier and credential state before issuing a session.
+
 ## Opaque bearer tokens
 
 `generateOpaqueToken()` returns a bearer secret as 64 lowercase hexadecimal

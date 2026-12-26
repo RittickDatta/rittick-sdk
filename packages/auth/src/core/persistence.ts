@@ -1,6 +1,7 @@
 import type { AuthorizationScope } from "./authorization-policy.js";
-import type { NormalizedIdentity } from "./identity.js";
+import type { ContactIdentity, NormalizedIdentity } from "./identity.js";
 import type {
+  AccountIdentity,
   AuthRealmId,
   PasswordCredential,
   PasswordHash,
@@ -30,8 +31,23 @@ export type PersistenceResult<Value> =
       readonly value?: never;
     };
 
+/** First-factor lookup data from the same current persistence snapshot. */
+export interface PasswordLoginRecord {
+  readonly account: AccountIdentity;
+  readonly identity: ContactIdentity;
+  readonly credential: PasswordCredential | null;
+}
+
 /** A read surface bound to one authentication realm. */
 export interface AuthRepositories {
+  /**
+   * Read the committed owner of this comparison key, their matched contact,
+   * account state and current password credential from a single snapshot.
+   * Never resolve a competing pending claim as an owner.
+   */
+  findPasswordLogin?(
+    identifier: Pick<NormalizedIdentity, "kind" | "normalizedValue">,
+  ): Promise<PersistenceResult<PasswordLoginRecord | null>>;
   findUser(userId: UserId): Promise<PersistenceResult<User | null>>;
   findPasswordCredential(userId: UserId): Promise<PersistenceResult<PasswordCredential | null>>;
   findSessionByTokenHash(tokenHash: TokenDigest): Promise<PersistenceResult<Session | null>>;
